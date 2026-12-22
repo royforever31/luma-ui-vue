@@ -16,11 +16,12 @@ withDefaults(defineProps<{
   <button
     :type="type"
     class="icon-btn"
-    :class="{ 'icon-btn--surface': surface, 'has-dot': dot }"
+    :class="{ 'icon-btn--surface': surface }"
     :aria-label="label"
     :disabled="disabled"
     :data-tip="tooltip"
   >
     <LumaIcon :name="icon" />
+    <span v-if="dot" class="icon-btn__dot" aria-hidden="true"></span>
   </button>
 </template>

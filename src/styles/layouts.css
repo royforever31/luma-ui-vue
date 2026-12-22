@@ -1251,7 +1251,7 @@ body.preview-open {
   height: 15px;
 }
 
-.stat-mini b {
+.stat-mini > div > b {
   display: block;
   color: var(--ink-900);
   font-size: 17px;
@@ -1261,7 +1261,7 @@ body.preview-open {
   font-variant-numeric: tabular-nums;
 }
 
-.stat-mini span {
+.stat-mini > div > span {
   display: block;
   margin-top: 1px;
   color: var(--text-tertiary);

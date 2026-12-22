@@ -406,7 +406,7 @@
   font-size: 13px;
 }
 
-.user-menu__profile b {
+.user-menu__profile > div > b {
   display: block;
   color: var(--ink-900);
   font-size: 12.5px;
@@ -414,7 +414,7 @@
   line-height: 1.35;
 }
 
-.user-menu__profile span {
+.user-menu__profile > div > span {
   display: block;
   color: var(--text-tertiary);
   font-size: 10.5px;

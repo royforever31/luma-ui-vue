@@ -2,6 +2,8 @@ import { describe, expect, it } from "vitest";
 import { mount } from "@vue/test-utils";
 import { nextTick } from "vue";
 import LumaButton from "@/components/ui/LumaButton.vue";
+import LumaIconButton from "@/components/ui/LumaIconButton.vue";
+import LumaSplitButton from "@/components/ui/LumaSplitButton.vue";
 import LumaSegmented from "@/components/ui/LumaSegmented.vue";
 import LumaTabs from "@/components/ui/LumaTabs.vue";
 import LumaCheckbox from "@/components/form/LumaCheckbox.vue";
@@ -28,6 +30,27 @@ describe("LumaButton", () => {
     const wrapper = mount(LumaButton, { slots: { default: "确认" } });
     await wrapper.trigger("click");
     expect(wrapper.emitted("click")).toHaveLength(1);
+  });
+});
+
+describe("LumaIconButton & LumaSplitButton", () => {
+  it("renders notification dot as child element so tooltip pseudo-elements stay free", () => {
+    const wrapper = mount(LumaIconButton, { props: { icon: "bell", label: "通知", dot: true, tooltip: "3 条未读通知" } });
+    expect(wrapper.find(".icon-btn__dot").exists()).toBe(true);
+    expect(wrapper.classes()).not.toContain("has-dot");
+    expect(wrapper.attributes("data-tip")).toBe("3 条未读通知");
+  });
+
+  it("split button renders direct buttons and toggles menu", async () => {
+    const wrapper = mount(LumaSplitButton, { attachTo: document.body, props: { label: "导出" }, slots: { default: `<button class="menu__item">导出 CSV</button>` } });
+    const root = wrapper.find(".split.dropdown");
+    expect(root.exists()).toBe(true);
+    expect(root.findAll(":scope > button")).toHaveLength(2);
+    const caret = wrapper.find(".split__caret");
+    await caret.trigger("click");
+    expect(root.classes()).toContain("is-open");
+    expect(wrapper.find(".menu").isVisible()).toBe(true);
+    wrapper.unmount();
   });
 });
 

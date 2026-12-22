@@ -26,6 +26,7 @@ import LumaUploadInline from "@/components/form/LumaUploadInline.vue";
 import LumaAvatarUpload from "@/components/form/LumaAvatarUpload.vue";
 import LumaUploadQueue, { type QueueRow } from "@/components/form/LumaUploadQueue.vue";
 import LumaDropdown from "@/components/overlay/LumaDropdown.vue";
+import LumaSplitButton from "@/components/ui/LumaSplitButton.vue";
 import LumaModal from "@/components/overlay/LumaModal.vue";
 import LumaDrawer from "@/components/overlay/LumaDrawer.vue";
 import LumaAlert from "@/components/feedback/LumaAlert.vue";
@@ -320,20 +321,14 @@ onBeforeUnmount(() => window.removeEventListener("scroll", onScrollSpy));
                           <LumaButton variant="outline">周</LumaButton>
                           <LumaButton variant="outline">月</LumaButton>
                         </div>
-                        <div class="split">
-                          <LumaButton icon="download" data-toast-title="已开始导出" data-toast-message="正在生成当前视图的 CSV 文件。" data-toast-tone="green">导出</LumaButton>
-                          <LumaDropdown menu-class="menu--sm" aria-label="更多导出格式">
-                            <template #trigger="{ toggle, open }">
-                              <LumaButton variant="primary" class="split__caret" icon="chevron-down" :aria-expanded="open ? 'true' : 'false'" aria-label="更多导出格式" @click="toggle" />
-                            </template>
-                            <template #default="{ close }">
-                              <button class="menu__item" type="button" @click="close(); toast('已导出 CSV', '当前视图已导出为 CSV 文件。', 'green')"><LumaIcon name="file" />导出 CSV</button>
-                              <button class="menu__item" type="button" @click="close(); toast('已导出 Excel', '当前视图已导出为 XLSX 文件。', 'green')"><LumaIcon name="table" />导出 Excel</button>
-                              <div class="menu__sep"></div>
-                              <button class="menu__item" type="button" @click="close(); toast('已复制链接', '分享链接已复制到剪贴板。', 'brand')"><LumaIcon name="link" />复制分享链接</button>
-                            </template>
-                          </LumaDropdown>
-                        </div>
+                        <LumaSplitButton label="导出" icon="download" aria-label="更多导出格式" @primary="toast('已开始导出', '正在生成当前视图的 CSV 文件。', 'green')">
+                          <template #default="{ close }">
+                            <button class="menu__item" type="button" @click="close(); toast('已导出 CSV', '当前视图已导出为 CSV 文件。', 'green')"><LumaIcon name="file" />导出 CSV</button>
+                            <button class="menu__item" type="button" @click="close(); toast('已导出 Excel', '当前视图已导出为 XLSX 文件。', 'green')"><LumaIcon name="table" />导出 Excel</button>
+                            <div class="menu__sep"></div>
+                            <button class="menu__item" type="button" @click="close(); toast('已复制链接', '分享链接已复制到剪贴板。', 'brand')"><LumaIcon name="link" />复制分享链接</button>
+                          </template>
+                        </LumaSplitButton>
                       </div>
                       <span class="field__label" style="margin-top:14px">全宽按钮</span>
                       <LumaButton variant="outline" block icon="plus" style="margin-top:8px" data-toast-title="邀请已复制" data-toast-message="把链接发给队友即可加入工作区。" data-toast-tone="brand">邀请成员加入工作区</LumaButton>

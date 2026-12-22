@@ -68,14 +68,6 @@
   margin-top: 12px;
 }
 
-.split > .dropdown {
-  margin-left: -1px;
-  display: inline-flex;
-}
-
-.split > .dropdown .split__caret {
-  margin-left: 0;
-}
 
 .list-item .status-dot {
   margin: 0 2px 0 4px;

@@ -2120,12 +2120,12 @@ body.docs::before {
   box-shadow: var(--glow-brand-sm);
 }
 
-.motion-demo.is-playing .motion-ball {
+.motion-panel.is-playing .motion-ball {
   animation: motion-slide var(--dur-demo, 220ms) var(--ease-demo, var(--ease-out)) both;
 }
 
-.motion-demo.is-playing .motion-row:nth-child(2) .motion-ball { animation-delay: 60ms; }
-.motion-demo.is-playing .motion-row:nth-child(3) .motion-ball { animation-delay: 120ms; }
+.motion-panel.is-playing .motion-row:nth-child(2) .motion-ball { animation-delay: 60ms; }
+.motion-panel.is-playing .motion-row:nth-child(3) .motion-ball { animation-delay: 120ms; }
 
 @keyframes motion-slide {
   from { left: 6px; }

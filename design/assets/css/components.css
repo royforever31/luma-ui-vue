@@ -274,8 +274,13 @@
   color: var(--brand-deep);
 }
 
-.icon-btn.has-dot::after {
-  content: "";
+.icon-btn.has-dot {
+  background-image: radial-gradient(circle at calc(100% - 9px) 8px, var(--red) 0 3px, var(--surface) 3.2px 5px, transparent 5.2px);
+  background-repeat: no-repeat;
+}
+
+
+.icon-btn__dot {
   position: absolute;
   top: 5px;
   right: 6px;
@@ -284,6 +289,7 @@
   border-radius: 50%;
   background: var(--red);
   box-shadow: 0 0 0 2px var(--surface);
+  pointer-events: none;
 }
 
 /* 按钮组与分裂按钮 */
