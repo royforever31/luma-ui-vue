@@ -79,11 +79,15 @@ export function useLayoutEnhancements(rootRef: Ref<HTMLElement | null>) {
     if (!root) return;
     $all(root, ".browser.is-fullscreen").forEach((browser) => {
       browser.classList.remove("is-fullscreen");
+      browser.removeAttribute("role");
+      browser.removeAttribute("aria-modal");
+      browser.removeAttribute("aria-label");
       const expand = $one<HTMLElement>(browser, "[data-expand]");
       if (expand) {
         expand.setAttribute("aria-expanded", "false");
         const label = $one<HTMLElement>(expand, "span");
         if (label) label.textContent = "全屏预览";
+        expand.focus({ preventScroll: true });
       }
     });
     document.body.classList.remove("preview-open");
@@ -131,11 +135,16 @@ export function useLayoutEnhancements(rootRef: Ref<HTMLElement | null>) {
         closeFullscreen();
         if (willOpen) {
           browser.classList.add("is-fullscreen");
+          browser.setAttribute("role", "dialog");
+          browser.setAttribute("aria-modal", "true");
+          browser.setAttribute("aria-label", "布局全屏预览");
           document.body.classList.add("preview-open");
           expand.setAttribute("aria-expanded", "true");
           const label = expand.querySelector<HTMLElement>("span");
           if (label) label.textContent = "退出全屏";
           browser.scrollIntoView({ block: "start" });
+          browser.setAttribute("tabindex", "-1");
+          browser.focus({ preventScroll: true });
         }
         return;
       }

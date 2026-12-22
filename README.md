@@ -2,6 +2,8 @@
 
 基于原始 **「柔光渐层」** 静态设计稿，使用 **Vue 3 + Vite + TypeScript** 构建的组件库与展示应用。原始设计稿完整归档在 [`design/`](./design)，其中包含 4 个静态页面、设计 Token、组件样式、图标与交互脚本，可直接双击 `design/index.html` 查看视觉基准。
 
+当前版本在原有 9 类组件基础上新增 **高级表单 / 高级组件 / 页面模式** 三大分类（共 12 类、45+ Vue 组件），并提供 **12 套新增业务页面模板**：CRUD 列表、多步表单向导、分析报表、结果与异常页、通知中心、发布日历、素材画廊、个人与团队、登录注册与 OTP、帮助中心、任务看板与移动端布局。
+
 ## 快速开始
 
 ```bash
@@ -22,7 +24,8 @@ npm run typecheck # vue-tsc 类型检查
 | `/` | 总览：品牌 Hero、设计原则、六色基因、柔光卡片解剖与板块入口 |
 | `/foundations` | 设计基础：主色 / 语义色阶、字体、间距与圆角、光影、动效、90 个图标与无障碍 |
 | `/components` | 组件库：9 大分类、交互演示、日期时间与上传多形态、KPI 图表同步动效、表格、浮层 |
-| `/layouts` | 页面布局：运营控制台、数据列表、项目详情、设置与表单、登录与认证、定价与营销；支持全屏预览 |
+| `/layouts` | 页面布局：运营控制台、数据列表、项目详情、设置与表单、登录与认证、定价与营销；支持搜索 / 分类筛选与全屏预览（已修复全屏定位与独立滚动） |
+| `/templates` | 更多页面模板：12 套新增业务模板，支持 3 档视口预览、2 档密度切换、全屏预览与模板搜索 |
 
 顶部栏包含 **外观菜单**（6 套主色 + 浅色 / 深色 / 系统主题）与快速明暗切换；主题状态通过 URL 参数、`localStorage` 与 `data-*` 属性同步。
 
@@ -30,7 +33,7 @@ npm run typecheck # vue-tsc 类型检查
 
 - **Vue 3**：Composition API + `<script setup>` + TypeScript
 - **Vite 6**：开发服务器与生产构建
-- **Vue Router 4**：路由与锚点滚动
+- **Vue Router 4**：路由与锚点滚动（含 `/templates?template=xxx` 模板直达）
 - **Vitest + @vue/test-utils + jsdom**：组件单元测试
 - **样式体系**：延续原设计稿的 CSS 变量 / BEM 类名与紧凑 32px 体系，不引入第三方 UI 库或 CSS 框架
 
@@ -51,12 +54,13 @@ npm run typecheck # vue-tsc 类型检查
 │  │  └─ useLayoutEnhancements.ts # 布局页静态区域交互桥接
 │  ├─ directives/clickOutside.ts
 │  ├─ components/
-│  │  ├─ ui/                    # Button / IconButton / Badge / Chip / Avatar / Segmented / Tabs / Breadcrumbs / Steps / Icon
-│  │  ├─ form/                  # Input / Textarea / Select / Stepper / Slider / Switch / Checkbox / RadioGroup / DateRange / TimePicker / TimeRange / Upload*
-│  │  ├─ overlay/               # Dropdown / Modal / Drawer
-│  │  ├─ feedback/              # Alert / Progress / Spinner / ToastHost
-│  │  ├─ data/                  # KpiCard / KpiExt / DataTable / Pagination
-│  │  └─ layout/                # AppTopbar / AppearanceMenu / UserMenu / PageLoader
+│  │  ├─ ui/                    # Button / IconButton / SplitButton / Badge / Chip / Avatar / Tag / StatusDot / Kbd / Divider / Card / Empty / Skeleton / Tooltip / Segmented / Tabs / Breadcrumbs / Steps / Menu / Collapse
+│  │  ├─ form/                  # Input / Textarea / Select / MultiSelect / AutoComplete / Cascader / NumberInput / SearchInput / DatePicker / DateRange / TimePicker / TimeRange / DateTimePicker / Stepper / Slider / RangeSlider / ColorPicker / Switch / Checkbox / RadioGroup / Form / FormItem / Upload* / UploadGallery
+│  │  ├─ overlay/               # Dropdown / Popover / Popconfirm / Modal / Drawer / ImagePreview / CommandPalette / Tour
+│  │  ├─ feedback/              # Alert / Progress / ProgressCircle / Spinner / ToastHost / NotificationHost / Result
+│  │  ├─ data/                  # KpiCard / KpiExt / Statistic / Countdown / Timeline / Descriptions / Tree / Transfer / Carousel / DataTable / Pagination
+│  │  ├─ layout/                # AppTopbar / AppearanceMenu / UserMenu / PageLoader / BrowserFrame / MobileTabBar
+│  │  └─ templates/             # 12 套页面模板（CRUD / Wizard / Analytics / Result / Notifications / Calendar / Gallery / ProfileTeam / Auth / HelpSearch / Kanban / Mobile）
 │  ├─ utils/                    # formatBytes / count-up helpers
 │  └─ views/                    # HomeView / FoundationsView / ComponentsView / LayoutsView
 └─ tests/unit/                  # Vitest 组件测试
@@ -88,15 +92,22 @@ npm run typecheck # vue-tsc 类型检查
 - **布局模板**：6 套完整业务页面，包含用户菜单（侧栏贴底等宽 / 6 色切换 / 主题切换）、标签页、筛选表格、计费切换、全屏预览等。
 - **无障碍**：键盘标签页方向键、ARIA 属性、焦点环、`prefers-reduced-motion` 降级。
 
+### 新增能力（本轮完善）
+
+- **高级表单**：`LumaForm` + `LumaFormItem` 校验体系（必填 / 长度 / 正则 / 自定义校验）、单日期、日期时间组合、数字输入、全局搜索、自动完成、多选、级联选择、双滑块、颜色选择、穿梭框、图片墙上传（上传中 / 失败重试 / 预览）。
+- **高级组件**：Tooltip、Popover、Popconfirm、Notification（持久通知栈）、CommandPalette（⌘K 命令面板）、ImagePreview（灯箱）、Carousel、Tour（新手引导高亮）、ProgressCircle、Statistic、Countdown、Timeline、Descriptions、Tree、Transfer、Result、Empty、Skeleton、Menu、Collapse、Tag、StatusDot、Kbd、Divider。
+- **组件形态增强**：Tabs 支持下划线 / 胶囊 / 卡片 / 垂直 / 可关闭 / 可新增；Steps 支持垂直 / 错误 / 可点击；Pagination 支持简洁模式 / 每页条数 / 跳页 / 总数；DataTable 支持排序、列设置、批量操作栏、加载态、展开行、固定表头与分页；Modal 支持 sm / md / lg / fullscreen；Drawer 支持四方向与尺寸；Alert 支持 Banner；Toast 支持操作按钮；Progress 支持条纹动画；Button 支持 pressed 状态。
+- **全屏预览修复**：修复了页面入场动画残留 `transform` 导致 `position: fixed` 全屏层相对 `.site` 定位的问题；新增 `BrowserFrame` 组件通过 Teleport 挂载到 body，锁定滚动并恢复焦点与 Esc 退出。
+
 ## 测试
 
 ```bash
 npm run typecheck   # vue-tsc --noEmit
-npm test            # 14 项组件 / 交互单元测试
+npm test            # 32 项组件 / 交互单元测试
 npm run build       # 生产构建
 ```
 
-浏览器端回归覆盖：4 个路由 × 6 主色 × 浅色/深色 × 320–1440 宽度无横向溢出、主题切换、日期时间、上传、KPI 图表同步、表格筛选、弹窗抽屉、布局用户菜单、计费切换、全屏预览与无控制台报错。
+浏览器端回归覆盖：5 个路由 × 6 主色 × 浅色/深色 × 320–1440 宽度无横向溢出、主题切换、日期时间、上传多形态、KPI 图表同步、表格筛选 / 排序 / 批量 / 列设置、弹窗抽屉尺寸方向、命令面板、图片预览、通知中心、向导校验、画廊预览、看板推进、布局搜索筛选、6 套布局与模板库全屏预览（视口固定 + 独立滚动 + 焦点恢复）及无控制台报错。
 
 ## 二次开发
 

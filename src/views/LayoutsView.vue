@@ -1,10 +1,50 @@
 <script setup lang="ts">
-import { onBeforeUnmount, onMounted, ref } from "vue";
+import { nextTick, onBeforeUnmount, onMounted, ref, watch } from "vue";
+import { useRouter } from "vue-router";
 import UserMenu from "@/components/layout/UserMenu.vue";
+import LumaSearchInput from "@/components/form/LumaSearchInput.vue";
+import LumaEmpty from "@/components/ui/LumaEmpty.vue";
+import LumaButton from "@/components/ui/LumaButton.vue";
 import { useLayoutEnhancements } from "@/composables/useLayoutEnhancements";
 
 const root = ref<HTMLElement | null>(null);
+const router = useRouter();
 useLayoutEnhancements(root);
+
+const layoutQuery = ref("");
+const layoutCat = ref("all");
+const layoutCats = [
+  { key: "all", label: "全部布局" },
+  { key: "app", label: "后台应用" },
+  { key: "detail", label: "详情与设置" },
+  { key: "marketing", label: "认证与营销" }
+];
+const layoutMeta: Record<string, { cat: string; keywords: string }> = {
+  "layout-dashboard": { cat: "app", keywords: "运营控制台 dashboard 侧边栏 工作台 KPI 图表 发布计划" },
+  "layout-table": { cat: "app", keywords: "数据列表 素材库 顶部导航 筛选 表格 画廊 table" },
+  "layout-detail": { cat: "detail", keywords: "项目详情 面包屑 标签页 评论 主辅双栏 detail" },
+  "layout-settings": { cat: "detail", keywords: "设置 表单 个人资料 侧栏 开关 保存 settings" },
+  "layout-auth": { cat: "marketing", keywords: "登录 认证 注册 找回密码 SSO auth login" },
+  "layout-marketing": { cat: "marketing", keywords: "定价 营销 套餐 计费 FAQ marketing pricing" }
+};
+const noLayoutResults = ref(false);
+const matchCount = ref(6);
+function updateLayoutVisibility() {
+  const q = layoutQuery.value.trim().toLowerCase();
+  let count = 0;
+  Object.entries(layoutMeta).forEach(([id, meta]) => {
+    const el = document.getElementById(id) as HTMLElement | null;
+    if (!el) return;
+    const match = (layoutCat.value === "all" || meta.cat === layoutCat.value) && (!q || `${meta.keywords} ${id}`.toLowerCase().includes(q));
+    el.hidden = !match;
+    if (match) count++;
+  });
+  matchCount.value = count;
+  noLayoutResults.value = count === 0;
+}
+watch([layoutQuery, layoutCat], () => nextTick(updateLayoutVisibility));
+function resetLayoutFilter() { layoutQuery.value = ""; layoutCat.value = "all"; }
+function goTemplates() { router.push("/templates"); }
 
 let spyHandler: (() => void) | null = null;
 onMounted(() => {
@@ -106,6 +146,23 @@ onBeforeUnmount(() => {
         <a class="subnav__link" href="#layout-auth">05 登录与认证</a>
         <a class="subnav__link" href="#layout-marketing">06 定价与营销</a>
       </nav>
+
+      <div class="card layouts-filter">
+        <div class="layouts-filter__search">
+          <LumaSearchInput v-model="layoutQuery" placeholder="搜索布局，例如：看板、登录、表格、设置…" />
+        </div>
+        <div class="layouts-filter__cats" role="group" aria-label="布局分类筛选">
+          <button v-for="cat in layoutCats" :key="cat.key" class="layouts-filter__cat" :class="{ 'is-active': layoutCat === cat.key }" type="button" :aria-pressed="layoutCat === cat.key ? 'true' : 'false'" @click="layoutCat = cat.key">{{ cat.label }}</button>
+        </div>
+        <span class="layouts-filter__meta">显示 {{ matchCount }} / 6 套</span>
+        <LumaButton variant="outline" icon="box" @click="goTemplates">更多模板 · 12 套</LumaButton>
+      </div>
+      <div v-if="noLayoutResults" class="card layouts-filter-empty">
+        <LumaEmpty icon="layout" title="没有匹配的布局模板" description="试试搜索其他关键词，或前往模板库查看 12 套新增业务模板。">
+          <LumaButton variant="outline" @click="resetLayoutFilter">重置筛选</LumaButton>
+          <LumaButton icon="arrow-right" @click="goTemplates">浏览更多模板</LumaButton>
+        </LumaEmpty>
+      </div>
 
       <div class="layouts-list">
 

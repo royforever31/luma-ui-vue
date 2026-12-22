@@ -10,6 +10,7 @@ import "./styles/components.css";
 import "./styles/docs.css";
 import "./styles/layouts.css";
 import "./styles/theme.css";
+import "./styles/components-extra.css";
 import "./styles/app.css";
 
 initTheme();

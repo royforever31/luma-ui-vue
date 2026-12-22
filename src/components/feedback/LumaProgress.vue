@@ -4,13 +4,15 @@ withDefaults(defineProps<{
   tone?: string;
   small?: boolean;
   large?: boolean;
-}>(), { tone: "brand", small: false, large: false });
+  striped?: boolean;
+  animated?: boolean;
+}>(), { tone: "brand", small: false, large: false, striped: false, animated: false });
 </script>
 
 <template>
   <div
     class="progress"
-    :class="{ 'progress--sm': small, 'progress--lg': large }"
+    :class="{ 'progress--sm': small, 'progress--lg': large, 'progress--striped': striped, 'progress--animated': animated }"
     :data-tone="tone"
     role="progressbar"
     :aria-valuenow="value"

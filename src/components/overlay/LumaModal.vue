@@ -9,7 +9,8 @@ const props = withDefaults(defineProps<{
   icon?: string;
   tone?: string;
   width?: string;
-}>(), { tone: "brand", icon: "users", width: "min(520px, calc(100vw - 28px))" });
+  size?: "sm" | "md" | "lg" | "fullscreen";
+}>(), { tone: "brand", icon: "users", width: "min(520px, calc(100vw - 28px))", size: "md" });
 
 const emit = defineEmits<{ "update:open": [value: boolean] }>();
 const dialog = ref<HTMLDialogElement | null>(null);
@@ -48,7 +49,8 @@ onBeforeUnmount(() => {
     <dialog
       ref="dialog"
       class="modal"
-      :style="{ width }"
+      :class="[`modal--${size}`, { 'is-fullscreen': size === 'fullscreen' }]"
+      :style="{ width: size === 'md' && !width.startsWith('min(440') ? undefined : width }"
       :aria-labelledby="title ? 'luma-modal-title' : undefined"
       @cancel="onCancel"
       @click="onBackdrop"

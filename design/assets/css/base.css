@@ -501,7 +501,11 @@ html.is-loaded .page-loader {
 }
 
 html.is-loaded .site {
-  animation: page-reveal .38s var(--ease-out) both;
+  animation: page-reveal .38s var(--ease-out) backwards;
+}
+
+html.is-loaded .site {
+  transform: none;
 }
 
 @keyframes loader-orbit {

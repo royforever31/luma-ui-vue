@@ -12,6 +12,7 @@ const props = withDefaults(defineProps<{
   block?: boolean;
   type?: "button" | "submit" | "reset";
   iconOnly?: boolean;
+  pressed?: boolean;
 }>(), {
   variant: "primary",
   loading: false,
@@ -36,9 +37,10 @@ function onClick(event: MouseEvent) {
   <button
     :type="type"
     class="btn"
-    :class="[`btn--${variant}`, { 'is-loading': loading, 'btn--block': block, 'btn--icon': iconOnly }]"
+    :class="[`btn--${variant}`, { 'is-loading': loading, 'btn--block': block, 'btn--icon': iconOnly, 'is-pressed': pressed }]"
     :disabled="disabled || loading"
     :aria-busy="loading || undefined"
+    :aria-pressed="pressed === undefined ? undefined : (pressed ? 'true' : 'false')"
     @click="onClick"
   >
     <LumaIcon v-if="icon && !loading" :name="icon" />

@@ -7,6 +7,7 @@ const router = createRouter({
     { path: "/foundations", name: "foundations", component: () => import("@/views/FoundationsView.vue"), meta: { title: "设计基础 · Luma", page: "foundations" } },
     { path: "/components", name: "components", component: () => import("@/views/ComponentsView.vue"), meta: { title: "组件库 · Luma", page: "components" } },
     { path: "/layouts", name: "layouts", component: () => import("@/views/LayoutsView.vue"), meta: { title: "页面布局 · Luma", page: "layouts" } },
+    { path: "/templates", name: "templates", component: () => import("@/views/TemplatesView.vue"), meta: { title: "更多页面模板 · Luma", page: "layouts" } },
     { path: "/:pathMatch(.*)*", redirect: "/" }
   ],
   scrollBehavior(to, _from, savedPosition) {

@@ -17,9 +17,11 @@ const links = [
   { to: "/", label: "总览", icon: "sparkles", match: "home" },
   { to: "/foundations", label: "设计基础", icon: "ruler", match: "foundations" },
   { to: "/components", label: "组件库", icon: "layers", match: "components" },
-  { to: "/layouts", label: "页面布局", icon: "layout", match: "layouts" }
+  { to: "/layouts", label: "页面布局", icon: "layout", match: "layouts" },
+  { to: "/templates", label: "模板库", icon: "box", match: "templates" }
 ];
 function active(match: string) { return route.name === match || (match === "home" && route.name === "home"); }
+function openCommand() { window.dispatchEvent(new CustomEvent("luma:open-command")); }
 </script>
 
 <template>
@@ -48,6 +50,7 @@ function active(match: string) { return route.name === match || (match === "home
         </RouterLink>
       </nav>
       <div class="topbar__right">
+        <button class="icon-btn icon-btn--surface topbar__search-trigger" type="button" aria-label="搜索页面与组件" data-tip="搜索 ⌘K" @click="openCommand"><LumaIcon name="search" /></button>
         <AppearanceMenu />
         <span class="topbar__version"><i></i>v1.0 · 柔光渐层</span>
         <RouterLink class="btn btn--outline btn--sm topbar__cta" to="/layouts">

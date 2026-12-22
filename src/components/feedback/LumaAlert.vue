@@ -8,7 +8,8 @@ const props = withDefaults(defineProps<{
   title?: string;
   description?: string;
   closable?: boolean;
-}>(), { tone: "brand", icon: "info", closable: true });
+  banner?: boolean;
+}>(), { tone: "brand", icon: "info", closable: true, banner: false });
 
 const emit = defineEmits<{ close: [] }>();
 const hiding = ref(false);
@@ -23,7 +24,7 @@ function dismiss() {
 </script>
 
 <template>
-  <div class="alert" :class="{ 'is-hiding': hiding }" :data-tone="tone" role="status">
+  <div class="alert" :class="{ 'is-hiding': hiding, 'alert--banner': banner }" :data-tone="tone" role="status">
     <span class="alert__icon"><LumaIcon :name="icon" /></span>
     <div class="alert__body">
       <div class="alert__title"><slot name="title">{{ title }}</slot></div>

@@ -2,11 +2,16 @@ import { reactive, readonly } from "vue";
 
 export type Tone = "brand" | "blue" | "green" | "gold" | "red" | "pink" | "neutral";
 
+export interface ToastAction {
+  label: string;
+  onClick?: () => void;
+}
 export interface ToastOptions {
   title?: string;
   message?: string;
   tone?: Tone;
   duration?: number;
+  action?: ToastAction;
 }
 
 export interface ToastItem {
@@ -15,6 +20,7 @@ export interface ToastItem {
   message: string;
   tone: Tone;
   leaving: boolean;
+  action?: ToastAction;
 }
 
 export const TOAST_ICONS: Record<string, string> = {
@@ -37,7 +43,8 @@ export function showToast(options: ToastOptions = {}): number {
     title: options.title || "操作完成",
     message: options.message || "",
     tone: options.tone || "brand",
-    leaving: false
+    leaving: false,
+    action: options.action
   };
   while (items.length >= 4) items.shift();
   items.push(toast);

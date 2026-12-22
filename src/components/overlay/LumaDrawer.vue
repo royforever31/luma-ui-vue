@@ -8,7 +8,9 @@ const props = withDefaults(defineProps<{
   description?: string;
   icon?: string;
   tone?: string;
-}>(), { tone: "blue", icon: "sliders" });
+  placement?: "right" | "left" | "top" | "bottom";
+  size?: "sm" | "md" | "lg";
+}>(), { tone: "blue", icon: "sliders", placement: "right", size: "md" });
 
 const emit = defineEmits<{ "update:open": [value: boolean] }>();
 const dialog = ref<HTMLDialogElement | null>(null);
@@ -38,7 +40,7 @@ onBeforeUnmount(() => {
 
 <template>
   <Teleport to="body">
-    <dialog ref="dialog" class="drawer" :aria-labelledby="'luma-drawer-title'" @cancel="onCancel" @click="onBackdrop">
+    <dialog ref="dialog" class="drawer" :class="[`drawer--${placement}`, `drawer--${size}`]" :aria-labelledby="'luma-drawer-title'" @cancel="onCancel" @click="onBackdrop">
       <div class="drawer__surface">
         <div class="drawer__head">
           <span v-if="icon" class="icon-tile icon-tile--lg" :data-tone="tone"><LumaIcon :name="icon" /></span>

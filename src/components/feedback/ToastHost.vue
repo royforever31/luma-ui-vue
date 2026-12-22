@@ -19,6 +19,7 @@ const { toasts, icons, dismissToast } = useToast();
       <div class="toast__body">
         <div class="toast__title">{{ toast.title }}</div>
         <div v-if="toast.message" class="toast__desc">{{ toast.message }}</div>
+        <button v-if="toast.action" class="toast__action" type="button" @click="toast.action.onClick?.(); dismissToast(toast.id)">{{ toast.action.label }}</button>
       </div>
       <button class="toast__close" type="button" aria-label="关闭提示" @click="dismissToast(toast.id)">
         <LumaIcon name="x" />
