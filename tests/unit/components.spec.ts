@@ -1,0 +1,166 @@
+import { describe, expect, it } from "vitest";
+import { mount } from "@vue/test-utils";
+import { nextTick } from "vue";
+import LumaButton from "@/components/ui/LumaButton.vue";
+import LumaSegmented from "@/components/ui/LumaSegmented.vue";
+import LumaTabs from "@/components/ui/LumaTabs.vue";
+import LumaCheckbox from "@/components/form/LumaCheckbox.vue";
+import LumaStepper from "@/components/form/LumaStepper.vue";
+import LumaSelect from "@/components/form/LumaSelect.vue";
+import LumaSlider from "@/components/form/LumaSlider.vue";
+import LumaDateRange from "@/components/form/LumaDateRange.vue";
+import LumaTimeRange from "@/components/form/LumaTimeRange.vue";
+import LumaDataTable from "@/components/data/LumaDataTable.vue";
+import LumaPagination from "@/components/data/LumaPagination.vue";
+import LumaKpiExt from "@/components/data/LumaKpiExt.vue";
+import { showToast } from "@/composables/toast";
+
+describe("LumaButton", () => {
+  it("renders variants and blocks click while loading", async () => {
+    const wrapper = mount(LumaButton, { props: { variant: "gold", loading: true }, slots: { default: "保存" } });
+    expect(wrapper.classes()).toContain("btn--gold");
+    expect(wrapper.classes()).toContain("is-loading");
+    await wrapper.trigger("click");
+    expect(wrapper.emitted("click")).toBeUndefined();
+  });
+
+  it("emits click when enabled", async () => {
+    const wrapper = mount(LumaButton, { slots: { default: "确认" } });
+    await wrapper.trigger("click");
+    expect(wrapper.emitted("click")).toHaveLength(1);
+  });
+});
+
+describe("LumaSegmented", () => {
+  it("switches active option and emits v-model", async () => {
+    const wrapper = mount(LumaSegmented, {
+      props: { modelValue: "7d", options: [{ value: "7d", label: "近 7 天" }, { value: "30d", label: "近 30 天" }] }
+    });
+    const buttons = wrapper.findAll(".segmented__btn");
+    expect(buttons[0].classes()).toContain("is-active");
+    await buttons[1].trigger("click");
+    expect(wrapper.emitted("update:modelValue")?.[0]).toEqual(["30d"]);
+  });
+});
+
+describe("LumaTabs", () => {
+  it("supports click and keyboard navigation", async () => {
+    const wrapper = mount(LumaTabs, {
+      attachTo: document.body,
+      props: { modelValue: "a", options: [{ value: "a", label: "概览" }, { value: "b", label: "素材" }, { value: "c", label: "设置" }] }
+    });
+    const tabs = wrapper.findAll('[role="tab"]');
+    await tabs[1].trigger("click");
+    expect(wrapper.emitted("update:modelValue")?.[0]).toEqual(["b"]);
+    await wrapper.setProps({ modelValue: "b" });
+    await tabs[1].trigger("keydown", { key: "End" });
+    expect(wrapper.emitted("update:modelValue")?.[1]).toEqual(["c"]);
+    wrapper.unmount();
+  });
+});
+
+describe("form controls", () => {
+  it("checkbox updates its model", async () => {
+    const wrapper = mount(LumaCheckbox, { props: { modelValue: false }, slots: { default: "自动同步" } });
+    await wrapper.find("input").setValue(true);
+    expect(wrapper.emitted("update:modelValue")?.[0]).toEqual([true]);
+  });
+
+  it("stepper respects min and max boundaries", async () => {
+    const wrapper = mount(LumaStepper, { props: { modelValue: 100, min: 0, max: 100 } });
+    const buttons = wrapper.findAll(".stepper__btn");
+    expect(buttons[1].attributes("disabled")).toBeDefined();
+    await buttons[0].trigger("click");
+    expect(wrapper.emitted("update:modelValue")?.[0]).toEqual([99]);
+  });
+
+  it("select opens menu and emits chosen option", async () => {
+    const wrapper = mount(LumaSelect, {
+      attachTo: document.body,
+      props: { modelValue: "all", options: [{ value: "all", label: "全部地区" }, { value: "east", label: "华东地区" }] }
+    });
+    await wrapper.find(".select-trigger").trigger("click");
+    await nextTick();
+    const items = wrapper.findAll(".menu__item");
+    expect(items).toHaveLength(2);
+    await items[1].trigger("click");
+    expect(wrapper.emitted("update:modelValue")?.[0]).toEqual(["east"]);
+    wrapper.unmount();
+  });
+
+  it("slider updates value and CSS fill percentage", async () => {
+    const wrapper = mount(LumaSlider, { props: { modelValue: 64, min: 0, max: 100 } });
+    const input = wrapper.find("input");
+    await input.setValue("80");
+    expect(wrapper.emitted("update:modelValue")?.[0]).toEqual([80]);
+    await wrapper.setProps({ modelValue: 80 });
+    expect(wrapper.find(".range").attributes("style")).toContain("80%");
+    expect(wrapper.find(".range-value").text()).toBe("80%");
+  });
+});
+
+describe("date and time components", () => {
+  it("date range applies preset", async () => {
+    const wrapper = mount(LumaDateRange, {
+      attachTo: document.body,
+      props: { modelValue: { start: "2025-05-06", end: "2025-06-15" } }
+    });
+    await wrapper.find("[data-range-open]").trigger("click");
+    expect(wrapper.find(".date-range__menu").isVisible()).toBe(true);
+    const preset = wrapper.findAll(".date-range__presets .chip")[0];
+    await preset.trigger("click");
+    expect(wrapper.emitted("update:modelValue")?.[0]).toEqual([{ start: "2025-05-18", end: "2025-05-24" }]);
+    wrapper.unmount();
+  });
+
+  it("time range calculates duration and validates order", async () => {
+    const wrapper = mount(LumaTimeRange, { props: { modelValue: { start: "09:30", end: "18:00" } } });
+    expect(wrapper.find(".time-range__hint b").text()).toContain("8 小时 30 分钟");
+    await wrapper.setProps({ modelValue: { start: "18:00", end: "09:00" } });
+    expect(wrapper.find(".time-range__hint b").text()).toContain("晚于");
+    expect(wrapper.find(".time-range__hint b").classes()).toContain("is-error");
+  });
+});
+
+describe("data components", () => {
+  it("data table filters rows, supports empty state and selection", async () => {
+    const wrapper = mount(LumaDataTable, {
+      props: {
+        columns: [{ key: "name", label: "素材" }, { key: "platform", label: "平台" }],
+        rows: [
+          { id: 1, name: "夏日气泡水", platform: "抖音" },
+          { id: 2, name: "通勤包开箱", platform: "小红书" }
+        ],
+        searchKeys: ["name", "platform"]
+      }
+    });
+    expect(wrapper.findAll("tbody tr")).toHaveLength(2);
+    const search = wrapper.find('input[type="search"]');
+    await search.setValue("气泡水");
+    expect(wrapper.findAll("tbody tr")).toHaveLength(1);
+    await search.setValue("不存在的关键词");
+    expect(wrapper.find(".table-empty").exists()).toBe(true);
+    await search.setValue("");
+    await wrapper.find('tbody input[type="checkbox"]').setValue(true);
+    expect(wrapper.emitted("selection-change")?.at(-1)).toEqual([[1]]);
+  });
+
+  it("pagination clamps and emits page changes", async () => {
+    const wrapper = mount(LumaPagination, { props: { modelValue: 1, total: 8 } });
+    const buttons = wrapper.findAll(".page-btn");
+    await buttons[buttons.length - 1].trigger("click");
+    expect(wrapper.emitted("update:modelValue")?.[0]).toEqual([2]);
+    expect(buttons[0].attributes("disabled")).toBeDefined();
+  });
+
+  it("extended KPI card exposes replay and renders sparkline", async () => {
+    const wrapper = mount(LumaKpiExt, { props: { kind: "spark", label: "近 7 天净成交", value: "¥36,820", bottomLeft: "较上周" } });
+    expect(wrapper.find(".kpi-ext__spark").exists()).toBe(true);
+    expect(typeof (wrapper.vm as unknown as { replay: () => void }).replay).toBe("function");
+  });
+
+  it("toast helper creates an id without throwing", () => {
+    const id = showToast({ title: "测试提示", message: "内容", tone: "green", duration: 10 });
+    expect(typeof id).toBe("number");
+  });
+});

@@ -1,0 +1,82 @@
+/* Vue app helper classes bridging shared design system styles */
+
+.table-check {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  vertical-align: middle;
+}
+
+.data-table {
+  width: 100%;
+}
+
+.data-table .table-toolbar {
+  padding: 12px 16px 0;
+}
+
+.owner-cell {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+.cell-num {
+  font-variant-numeric: tabular-nums;
+}
+
+.status-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  flex: none;
+  border-radius: 50%;
+}
+
+.alert-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.alert-stack > .btn {
+  align-self: flex-start;
+}
+
+.skeleton-card {
+  padding: 16px;
+  border: 1px solid var(--line-soft);
+  border-radius: 16px;
+  background: var(--surface);
+}
+
+.skeleton--title {
+  width: 42%;
+  height: 16px;
+  margin-bottom: 12px;
+}
+
+.skeleton--line {
+  width: 100%;
+  height: 10px;
+  margin-top: 8px;
+}
+
+.modal-form .field + .field {
+  margin-top: 12px;
+}
+
+.split > .dropdown {
+  margin-left: -1px;
+  display: inline-flex;
+}
+
+.split > .dropdown .split__caret {
+  margin-left: 0;
+}
+
+.list-item .status-dot {
+  margin: 0 2px 0 4px;
+}

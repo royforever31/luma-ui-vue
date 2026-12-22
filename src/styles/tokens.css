@@ -1,0 +1,747 @@
+/* ==========================================================================
+   Luma Design System · 柔光渐层
+   tokens.css — 设计变量（主色方案 / 明暗主题 / 色彩 / 渐变 / 字体 / 间距 / 光影）
+   ========================================================================== */
+
+:root {
+  color-scheme: light;
+
+  /* ==========================================================================
+     一、主色方案（默认：松石青 teal）
+     切换方式：<html data-primary="teal | terracotta | ocean | moss | graphite | violet">
+     ========================================================================== */
+  --primary-50: #ECF9FA;
+  --primary-100: #D3F3F5;
+  --primary-200: #A9E8EC;
+  --primary-300: #72D5DC;
+  --primary-400: #3AB8C2;
+  --primary-500: #16929D;
+  --primary-600: #0F7B84;
+  --primary-700: #0C626A;
+  --primary-800: #0C4E55;
+  --primary-900: #0B3E44;
+  --primary-rgb: 15, 123, 132;
+  --primary-spark: #3C8A9E;
+  --primary-spark-rgb: 60, 138, 158;
+
+  /* ---------- 原色阶 · 紫（保留为「月光紫」方案与经典参考） ---------- */
+  --violet-50: #F5F3FE;
+  --violet-100: #ECE8FD;
+  --violet-200: #D9D2FB;
+  --violet-300: #BBAEF7;
+  --violet-400: #9988F3;
+  --violet-500: #7D6CF2;
+  --violet-600: #6C5CE0;
+  --violet-700: #5848CC;
+  --violet-800: #4738AB;
+  --violet-900: #372B85;
+
+  /* ---------- 色系 · 蓝（信息） ---------- */
+  --indigo-50: #F1F3FE;
+  --indigo-100: #E4E9FD;
+  --indigo-200: #CCD5FA;
+  --indigo-300: #A8B6F6;
+  --indigo-400: #8294EF;
+  --indigo-500: #6880F2;
+  --indigo-600: #5568DF;
+  --indigo-700: #3F4FC4;
+  --indigo-800: #33409F;
+  --indigo-900: #28327B;
+
+  /* ---------- 色系 · 青（成功） ---------- */
+  --mint-50: #EEF8F4;
+  --mint-100: #DAF0E8;
+  --mint-200: #B5E1D3;
+  --mint-300: #80CDB5;
+  --mint-400: #4EB795;
+  --mint-500: #2EA985;
+  --mint-600: #1F8A68;
+  --mint-700: #166B51;
+  --mint-800: #124F3D;
+  --mint-900: #0D392D;
+
+  /* ---------- 色系 · 金（提醒 / 高亮） ---------- */
+  --amber-50: #FDF7EC;
+  --amber-100: #FAECD5;
+  --amber-200: #F4D8AA;
+  --amber-300: #ECBD78;
+  --amber-400: #E2A044;
+  --amber-500: #D28D32;
+  --amber-600: #C47A27;
+  --amber-700: #9C5B16;
+  --amber-800: #764411;
+  --amber-900: #55310D;
+
+  /* ---------- 色系 · 玫（危险） ---------- */
+  --rose-50: #FDF1F4;
+  --rose-100: #FBE0E6;
+  --rose-200: #F6C2CD;
+  --rose-300: #F09AAD;
+  --rose-400: #EC6E88;
+  --rose-500: #E25A77;
+  --rose-600: #D4536E;
+  --rose-700: #AB3654;
+  --rose-800: #842A42;
+  --rose-900: #601F31;
+
+  /* ---------- 色系 · 粉（特殊 / 强调） ---------- */
+  --blush-50: #FCF2F8;
+  --blush-100: #F8E2F0;
+  --blush-200: #F2C6E1;
+  --blush-300: #EA9FCB;
+  --blush-400: #E07DB4;
+  --blush-500: #D36CA4;
+  --blush-600: #C65F9A;
+  --blush-700: #9D4279;
+  --blush-800: #7A3460;
+  --blush-900: #572547;
+
+  /* ---------- 色相 RGB（供透明混色使用） ---------- */
+  --blue-rgb: 85, 104, 223;
+  --green-rgb: 31, 138, 104;
+  --gold-rgb: 196, 122, 39;
+  --red-rgb: 212, 83, 110;
+  --pink-rgb: 198, 95, 154;
+
+  /* ==========================================================================
+     二、中性色与表面（浅色）
+     ========================================================================== */
+  --ink-900: #1D1D33;
+  --ink-800: #2B2B45;
+  --ink-700: #3F3F5A;
+  --ink-600: #5F5F78;
+  --ink-500: #74748D;
+  --ink-400: #9393AA;
+  --ink-300: #B4B4C8;
+  --ink-200: #D4D4E3;
+  --ink-100: #E6E6F2;
+  --white: #FFFFFF;
+
+  --surface: #FFFFFF;
+  --surface-2: #FBFBFE;
+  --surface-3: #F7F7FC;
+  --surface-4: #F2F2F9;
+  --surface-glass: rgba(255, 255, 255, .62);
+  --surface-float: rgba(255, 255, 255, .97);
+  --surface-input: #FFFFFF;
+  --surface-input-disabled: #F7F7FB;
+  --surface-input-readonly: #FBFBFE;
+  --surface-seg: #EEEEF8;
+  --surface-seg-active: linear-gradient(180deg, #FFFFFF 0%, #FBFBFF 100%);
+  --surface-table-head: rgba(248, 248, 253, .86);
+  --surface-table-foot: rgba(251, 251, 254, .72);
+  --surface-addon: linear-gradient(180deg, #FAFAFE 0%, #F5F5FB 100%);
+  --surface-hover: rgba(95, 95, 120, .075);
+  --surface-hover-soft: rgba(95, 95, 120, .045);
+  --surface-row-hover: rgba(var(--primary-rgb), .035);
+  --surface-chip: rgba(255, 255, 255, .82);
+  --surface-chip-hover: #FFFFFF;
+  --surface-upload: linear-gradient(155deg, rgba(var(--primary-rgb), .055) 0%, rgba(var(--primary-rgb), .02) 46%, rgba(255, 255, 255, .82) 100%);
+  --surface-upload-hover: linear-gradient(155deg, rgba(var(--primary-rgb), .11) 0%, rgba(var(--primary-rgb), .04) 46%, rgba(255, 255, 255, .92) 100%);
+  --surface-upload-icon: rgba(255, 255, 255, .82);
+  --surface-chip-x: rgba(255, 255, 255, .74);
+  --surface-card: linear-gradient(165deg, #FFFFFF 0%, #FCFCFF 60%, #F8F7FE 100%);
+  --surface-card-flat: linear-gradient(165deg, #FFFFFF 0%, #FBFBFE 100%);
+  --surface-modal: linear-gradient(168deg, #FFFFFF 0%, #FCFBFF 60%, #F7F5FE 100%);
+  --surface-code: rgba(var(--primary-rgb), .07);
+  --surface-code-border: rgba(var(--primary-rgb), .13);
+  --surface-alert: linear-gradient(155deg, var(--tone-soft) 0%, var(--tone-soft-2) 46%, var(--surface) 100%);
+  --surface-alert-icon: rgba(255, 255, 255, .68);
+  --surface-hover-white: rgba(255, 255, 255, .72);
+  --tooltip-bg: #1D1D33;
+  --tooltip-text: #FFFFFF;
+  --modal-ring: rgba(var(--primary-rgb), .10);
+
+  --canvas: #F5F5FC;
+  --canvas-2: #EFEFF9;
+  --line-soft: #F0F0F8;
+  --line: #E8E8F3;
+  --line-strong: #D8D8E9;
+  --line-stronger: #C6C6DC;
+  --float-border: rgba(255, 255, 255, .9);
+  --glass-border: rgba(255, 255, 255, .82);
+  --track: #E6E6F2;
+  --track-soft: #EAEAF5;
+  --skeleton-a: #ECECF6;
+  --skeleton-b: #F8F8FE;
+  --overlay: rgba(29, 29, 51, .34);
+
+  /* ==========================================================================
+     三、语义色（六种色相，稳定含义）
+     ========================================================================== */
+  --brand: var(--primary-600);
+  --brand-bright: var(--primary-500);
+  --brand-deep: var(--primary-700);
+  --brand-soft: rgba(var(--primary-rgb), .13);
+  --brand-soft-2: rgba(var(--primary-rgb), .05);
+  --brand-line: rgba(var(--primary-rgb), .25);
+  --brand-line-strong: rgba(var(--primary-rgb), .38);
+  --brand-glow: rgba(var(--primary-rgb), .26);
+
+  --blue: #5568DF;
+  --blue-bright: #6880F2;
+  --blue-deep: #3F4FC4;
+  --blue-soft: rgba(var(--blue-rgb), .13);
+  --blue-soft-2: rgba(var(--blue-rgb), .05);
+  --blue-line: rgba(var(--blue-rgb), .25);
+  --blue-line-strong: rgba(var(--blue-rgb), .38);
+  --blue-glow: rgba(var(--blue-rgb), .24);
+
+  --green: #1F8A68;
+  --green-bright: #2EA985;
+  --green-deep: #166B51;
+  --green-soft: rgba(var(--green-rgb), .13);
+  --green-soft-2: rgba(var(--green-rgb), .05);
+  --green-line: rgba(var(--green-rgb), .25);
+  --green-line-strong: rgba(var(--green-rgb), .38);
+  --green-glow: rgba(var(--green-rgb), .22);
+
+  --gold: #C47A27;
+  --gold-bright: #E2A044;
+  --gold-deep: #9C5B16;
+  --gold-soft: rgba(var(--gold-rgb), .14);
+  --gold-soft-2: rgba(var(--gold-rgb), .05);
+  --gold-line: rgba(var(--gold-rgb), .27);
+  --gold-line-strong: rgba(var(--gold-rgb), .40);
+  --gold-glow: rgba(var(--gold-rgb), .22);
+
+  --red: #D4536E;
+  --red-bright: #EC6E88;
+  --red-deep: #AB3654;
+  --red-soft: rgba(var(--red-rgb), .13);
+  --red-soft-2: rgba(var(--red-rgb), .05);
+  --red-line: rgba(var(--red-rgb), .25);
+  --red-line-strong: rgba(var(--red-rgb), .38);
+  --red-glow: rgba(var(--red-rgb), .22);
+
+  --pink: #C65F9A;
+  --pink-bright: #E07DB4;
+  --pink-deep: #9D4279;
+  --pink-soft: rgba(var(--pink-rgb), .13);
+  --pink-soft-2: rgba(var(--pink-rgb), .05);
+  --pink-line: rgba(var(--pink-rgb), .25);
+  --pink-line-strong: rgba(var(--pink-rgb), .38);
+  --pink-glow: rgba(var(--pink-rgb), .22);
+
+  --primary: var(--brand);
+  --info: var(--blue);
+  --success: var(--green);
+  --warning: var(--gold);
+  --danger: var(--red);
+  --special: var(--pink);
+
+  /* ---------- 默认色调上下文（可被 [data-tone] 覆盖） ---------- */
+  --tone: var(--brand);
+  --tone-bright: var(--brand-bright);
+  --tone-deep: var(--brand-deep);
+  --tone-soft: var(--brand-soft);
+  --tone-soft-2: var(--brand-soft-2);
+  --tone-line: var(--brand-line);
+  --tone-line-strong: var(--brand-line-strong);
+  --tone-glow: var(--brand-glow);
+  --tone-s500: var(--primary-500);
+  --tone-s600: var(--primary-600);
+  --tone-s700: var(--primary-700);
+
+  /* ---------- 文字 ---------- */
+  --text-strong: var(--ink-900);
+  --text: var(--ink-800);
+  --text-secondary: var(--ink-600);
+  --text-tertiary: var(--ink-500);
+  --text-muted: var(--ink-400);
+  --text-on-color: #FFFFFF;
+
+  /* ==========================================================================
+     四、渐变配方（浅色）
+     ========================================================================== */
+  --grad-brand: linear-gradient(135deg, var(--primary-600) 0%, var(--primary-700) 100%);
+  --grad-brand-soft: linear-gradient(155deg, var(--brand-soft) 0%, var(--brand-soft-2) 48%, var(--surface) 100%);
+  --grad-tone: linear-gradient(155deg, var(--tone-soft) 0%, var(--tone-soft-2) 46%, var(--surface) 100%);
+  --grad-tone-strong: linear-gradient(155deg, var(--tone-soft) 0%, var(--tone-soft-2) 46%, var(--surface-3) 100%);
+  --grad-tone-solid: linear-gradient(135deg, var(--tone-s500) 0%, var(--tone-s600) 55%, var(--tone-s700) 100%);
+  --grad-warm: linear-gradient(155deg, rgba(var(--gold-rgb), .17) 0%, rgba(var(--gold-rgb), .05) 48%, var(--surface) 100%);
+  --grad-warm-strong: linear-gradient(155deg, rgba(var(--gold-rgb), .25) 0%, rgba(var(--gold-rgb), .08) 48%, var(--surface-2) 100%);
+  --grad-paper: linear-gradient(160deg, #FFFFFF 0%, #FCFCFF 54%, #F7F6FD 100%);
+  --grad-card: linear-gradient(165deg, #FFFFFF 0%, #FCFCFF 60%, #F8F7FE 100%);
+  --grad-canvas: linear-gradient(180deg, #F8F8FE 0%, #F2F2FB 100%);
+  --grad-sheen: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, .44) 50%, transparent 100%);
+  --grad-danger: linear-gradient(135deg, #C24664 0%, #B43855 52%, #9A2D47 100%);
+  --grad-gold: linear-gradient(135deg, #F8E3BF 0%, #F0CE97 55%, #E8BC78 100%);
+  --grad-green: linear-gradient(135deg, #2EA985 0%, #1F8A68 52%, #166B51 100%);
+  --grad-art: linear-gradient(152deg, var(--primary-600) 0%, var(--primary-700) 48%, var(--primary-900) 100%);
+  --grad-aurora:
+    radial-gradient(55% 72% at 10% 6%, rgba(var(--primary-rgb), .28) 0%, transparent 64%),
+    radial-gradient(46% 62% at 90% 10%, rgba(var(--primary-spark-rgb), .20) 0%, transparent 66%),
+    radial-gradient(52% 64% at 72% 98%, rgba(var(--primary-rgb), .14) 0%, transparent 68%),
+    linear-gradient(150deg, #FFFFFF 0%, #FAFAFF 46%, #F5F5FC 100%);
+  --grad-hero-text: linear-gradient(112deg, var(--primary-700) 0%, var(--primary-500) 42%, var(--primary-spark) 92%);
+
+  /* ---------- 字体 ---------- */
+  --font-sans: "SF Pro Text", "SF Pro Display", -apple-system, BlinkMacSystemFont,
+    "PingFang SC", "HarmonyOS Sans SC", "MiSans", "Noto Sans SC", "Segoe UI",
+    "Microsoft YaHei", sans-serif;
+  --font-mono: "SF Mono", "JetBrains Mono", "Fira Code", ui-monospace, SFMono-Regular,
+    Menlo, Consolas, monospace;
+
+  --fs-display: clamp(42px, 5.2vw, 68px);
+  --fs-h1: clamp(32px, 3.8vw, 46px);
+  --fs-h2: clamp(24px, 2.6vw, 32px);
+  --fs-h3: 20px;
+  --fs-h4: 16px;
+  --fs-body: 14px;
+  --fs-sm: 13px;
+  --fs-xs: 12px;
+  --fs-2xs: 11px;
+  --lh-tight: 1.15;
+  --lh-title: 1.3;
+  --lh-body: 1.65;
+  --tracking-tight: -0.03em;
+  --tracking-snug: -0.015em;
+  --tracking-wide: 0.06em;
+
+  /* ---------- 间距（4pt 基准） ---------- */
+  --s-0: 0;
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-5: 20px;
+  --s-6: 24px;
+  --s-7: 28px;
+  --s-8: 32px;
+  --s-10: 40px;
+  --s-12: 48px;
+  --s-16: 64px;
+  --s-20: 80px;
+  --s-24: 96px;
+
+  /* ---------- 圆角 ---------- */
+  --r-xs: 6px;
+  --r-sm: 9px;
+  --r-btn: 12px;
+  --r-input: 12px;
+  --r-md: 14px;
+  --r-lg: 18px;
+  --r-xl: 22px;
+  --r-2xl: 28px;
+  --r-3xl: 36px;
+  --r-full: 999px;
+
+  /* ---------- 控件尺寸（默认统一 32px，紧凑后台优先） ---------- */
+  --ctl-h-sm: 32px;
+  --ctl-font-sm: 13px;
+  --ctl-pad-sm: 10px;
+  --ctl-radius-sm: 10px;
+  --ctl-icon-sm: 15px;
+  --menu-item-sm: 32px;
+
+  /* ---------- 阴影与光晕（无内高光线） ---------- */
+  --shadow-xs: 0 1px 2px rgba(35, 32, 80, .05);
+  --shadow-sm: 0 1px 2px rgba(35, 32, 80, .04), 0 5px 14px rgba(50, 40, 110, .05);
+  --shadow-md: 0 2px 4px rgba(35, 32, 80, .04), 0 10px 28px rgba(50, 40, 110, .075);
+  --shadow-lg: 0 6px 14px rgba(35, 32, 80, .05), 0 22px 54px rgba(50, 40, 110, .12);
+  --shadow-xl: 0 14px 30px rgba(35, 32, 80, .08), 0 40px 92px rgba(50, 40, 110, .17);
+  --glow-brand: 0 8px 22px rgba(var(--primary-rgb), .26);
+  --glow-brand-sm: 0 4px 12px rgba(var(--primary-rgb), .22);
+  --glow-brand-hover: 0 10px 26px rgba(var(--primary-rgb), .34);
+
+  /* ---------- 焦点 ---------- */
+  --focus-ring: 0 0 0 3px rgba(var(--primary-rgb), .30);
+  --focus-line: 0 0 0 1.5px var(--brand);
+  --ring-danger: 0 0 0 3px rgba(var(--red-rgb), .22);
+  --ring-success: 0 0 0 3px rgba(var(--green-rgb), .20);
+
+  /* ---------- 动效 ---------- */
+  --ease-out: cubic-bezier(.22, 1, .36, 1);
+  --ease-in-out: cubic-bezier(.65, 0, .35, 1);
+  --ease-spring: cubic-bezier(.34, 1.56, .64, 1);
+  --dur-fast: 140ms;
+  --dur: 220ms;
+  --dur-slow: 380ms;
+  --dur-slower: 640ms;
+
+  /* ---------- 层级 ---------- */
+  --z-base: 1;
+  --z-sticky: 20;
+  --z-subnav: 40;
+  --z-topbar: 80;
+  --z-toast: 300;
+}
+
+/* ==========================================================================
+   主色方案
+   ========================================================================== */
+[data-primary="teal"] {
+  --primary-50: #ECF9FA;
+  --primary-100: #D3F3F5;
+  --primary-200: #A9E8EC;
+  --primary-300: #72D5DC;
+  --primary-400: #3AB8C2;
+  --primary-500: #16929D;
+  --primary-600: #0F7B84;
+  --primary-700: #0C626A;
+  --primary-800: #0C4E55;
+  --primary-900: #0B3E44;
+  --primary-rgb: 15, 123, 132;
+  --primary-spark: #3C8A9E;
+  --primary-spark-rgb: 60, 138, 158;
+}
+
+[data-primary="terracotta"] {
+  --primary-50: #FCF4F0;
+  --primary-100: #F9E5DC;
+  --primary-200: #F2C9B9;
+  --primary-300: #E7A48A;
+  --primary-400: #D98161;
+  --primary-500: #C96743;
+  --primary-600: #B45332;
+  --primary-700: #934027;
+  --primary-800: #74331F;
+  --primary-900: #5A2819;
+  --primary-rgb: 180, 83, 50;
+  --primary-spark: #B87B2F;
+  --primary-spark-rgb: 184, 123, 47;
+}
+
+[data-primary="ocean"] {
+  --primary-50: #EFF4FA;
+  --primary-100: #DCE8F4;
+  --primary-200: #BDD3E9;
+  --primary-300: #92B5D8;
+  --primary-400: #6795C1;
+  --primary-500: #4A7CAC;
+  --primary-600: #2F5F8F;
+  --primary-700: #274D75;
+  --primary-800: #203E5E;
+  --primary-900: #1A324B;
+  --primary-rgb: 47, 95, 143;
+  --primary-spark: #5C8BC9;
+  --primary-spark-rgb: 92, 139, 201;
+}
+
+[data-primary="moss"] {
+  --primary-50: #F6F8F0;
+  --primary-100: #EBF1DF;
+  --primary-200: #D7E2C1;
+  --primary-300: #B8CB97;
+  --primary-400: #95B06B;
+  --primary-500: #76954A;
+  --primary-600: #5C7A36;
+  --primary-700: #495F2C;
+  --primary-800: #3A4C25;
+  --primary-900: #2E3D1F;
+  --primary-rgb: 92, 122, 54;
+  --primary-spark: #8E7F38;
+  --primary-spark-rgb: 142, 127, 56;
+}
+
+[data-primary="graphite"] {
+  --primary-50: #F6F7F9;
+  --primary-100: #EAECF0;
+  --primary-200: #D5D8E0;
+  --primary-300: #B4B9C6;
+  --primary-400: #8D93A5;
+  --primary-500: #6A7185;
+  --primary-600: #42495C;
+  --primary-700: #343A4B;
+  --primary-800: #292E3D;
+  --primary-900: #1F2330;
+  --primary-rgb: 66, 73, 92;
+  --primary-spark: #7A88A8;
+  --primary-spark-rgb: 122, 136, 168;
+}
+
+[data-primary="violet"] {
+  --primary-50: #F5F3FE;
+  --primary-100: #ECE8FD;
+  --primary-200: #D9D2FB;
+  --primary-300: #BBAEF7;
+  --primary-400: #9988F3;
+  --primary-500: #7D6CF2;
+  --primary-600: #6C5CE0;
+  --primary-700: #5848CC;
+  --primary-800: #4738AB;
+  --primary-900: #372B85;
+  --primary-rgb: 108, 92, 224;
+  --primary-spark: #C65F9A;
+  --primary-spark-rgb: 198, 95, 154;
+}
+
+/* ==========================================================================
+   深色模式（<html data-theme="dark">）
+   ========================================================================== */
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  /* ---------- 中性色 ---------- */
+  --ink-900: #F2F3FA;
+  --ink-800: #E2E4F0;
+  --ink-700: #C9CDDF;
+  --ink-600: #A6ACC6;
+  --ink-500: #8D93B0;
+  --ink-400: #6F7592;
+  --ink-300: #565C77;
+  --ink-200: #3B405A;
+  --ink-100: #2B3048;
+
+  /* ---------- 表面与线条 ---------- */
+  --surface: #171B2D;
+  --surface-2: #1B1F33;
+  --surface-3: #20253C;
+  --surface-4: #252B45;
+  --surface-glass: rgba(23, 27, 45, .64);
+  --surface-float: rgba(23, 27, 45, .97);
+  --surface-input: #121626;
+  --surface-input-disabled: #141829;
+  --surface-input-readonly: #141829;
+  --surface-seg: #111423;
+  --surface-seg-active: linear-gradient(180deg, #272D48 0%, #20253C 100%);
+  --surface-table-head: rgba(18, 22, 38, .88);
+  --surface-table-foot: rgba(18, 22, 38, .65);
+  --surface-addon: linear-gradient(180deg, #1D2238 0%, #181C30 100%);
+  --surface-hover: rgba(255, 255, 255, .07);
+  --surface-hover-soft: rgba(255, 255, 255, .04);
+  --surface-row-hover: rgba(var(--primary-rgb), .08);
+  --surface-chip: rgba(255, 255, 255, .05);
+  --surface-chip-hover: rgba(255, 255, 255, .085);
+  --surface-upload: linear-gradient(155deg, rgba(var(--primary-rgb), .13) 0%, rgba(var(--primary-rgb), .04) 46%, rgba(23, 27, 45, .82) 100%);
+  --surface-upload-hover: linear-gradient(155deg, rgba(var(--primary-rgb), .22) 0%, rgba(var(--primary-rgb), .08) 46%, rgba(27, 31, 51, .92) 100%);
+  --surface-upload-icon: rgba(255, 255, 255, .07);
+  --surface-alert-icon: rgba(255, 255, 255, .08);
+  --tooltip-bg: #F2F3FA;
+  --tooltip-text: #171B2D;
+  --modal-ring: rgba(var(--primary-rgb), .24);
+  --surface-chip-x: rgba(255, 255, 255, .06);
+  --surface-card: linear-gradient(165deg, #1B1F33 0%, #181C2F 60%, #141829 100%);
+  --surface-card-flat: linear-gradient(165deg, #1B1F33 0%, #161A2B 100%);
+  --surface-modal: linear-gradient(168deg, #1D2137 0%, #191D30 58%, #141828 100%);
+  --surface-code: rgba(var(--primary-rgb), .16);
+  --surface-code-border: rgba(var(--primary-rgb), .28);
+  --surface-alert: linear-gradient(155deg, var(--tone-soft) 0%, var(--tone-soft-2) 46%, var(--surface) 100%);
+  --surface-hover-white: rgba(255, 255, 255, .07);
+
+  --canvas: #0E101C;
+  --canvas-2: #0A0C16;
+  --line-soft: #1B1F33;
+  --line: #272C45;
+  --line-strong: #363C58;
+  --line-stronger: #4A5170;
+  --float-border: rgba(255, 255, 255, .09);
+  --glass-border: rgba(255, 255, 255, .10);
+  --track: #2B3049;
+  --track-soft: #262B42;
+  --skeleton-a: #20253D;
+  --skeleton-b: #2C3250;
+  --overlay: rgba(4, 6, 12, .64);
+
+  /* ---------- 语义色（深色下提亮，用于文字 / 图标 / 柔光底） ---------- */
+  --brand: var(--primary-400);
+  --brand-bright: var(--primary-300);
+  --brand-deep: var(--primary-200);
+  --brand-soft: rgba(var(--primary-rgb), .24);
+  --brand-soft-2: rgba(var(--primary-rgb), .09);
+  --brand-line: rgba(var(--primary-rgb), .36);
+  --brand-line-strong: rgba(var(--primary-rgb), .56);
+  --brand-glow: rgba(var(--primary-rgb), .34);
+
+  --blue: #9BAAF7;
+  --blue-bright: #B9C4FB;
+  --blue-deep: #DCE2FE;
+  --blue-soft: rgba(130, 148, 239, .22);
+  --blue-soft-2: rgba(130, 148, 239, .09);
+  --blue-line: rgba(130, 148, 239, .36);
+  --blue-line-strong: rgba(154, 170, 246, .56);
+  --blue-glow: rgba(104, 128, 242, .38);
+
+  --green: #62C6A4;
+  --green-bright: #8AD9BC;
+  --green-deep: #C0F0DE;
+  --green-soft: rgba(78, 183, 149, .20);
+  --green-soft-2: rgba(78, 183, 149, .08);
+  --green-line: rgba(78, 183, 149, .35);
+  --green-line-strong: rgba(112, 209, 177, .55);
+  --green-glow: rgba(46, 169, 133, .36);
+
+  --gold: #E7B36A;
+  --gold-bright: #F2CB92;
+  --gold-deep: #F8DEB9;
+  --gold-soft: rgba(226, 160, 68, .20);
+  --gold-soft-2: rgba(226, 160, 68, .08);
+  --gold-line: rgba(226, 160, 68, .36);
+  --gold-line-strong: rgba(236, 189, 120, .56);
+  --gold-glow: rgba(226, 160, 68, .34);
+
+  --red: #F08CA1;
+  --red-bright: #F7AFBD;
+  --red-deep: #FBD2DA;
+  --red-soft: rgba(236, 110, 136, .20);
+  --red-soft-2: rgba(236, 110, 136, .08);
+  --red-line: rgba(236, 110, 136, .36);
+  --red-line-strong: rgba(246, 154, 172, .56);
+  --red-glow: rgba(236, 110, 136, .36);
+
+  --pink: #E797C6;
+  --pink-bright: #F2B5D7;
+  --pink-deep: #F9D5E9;
+  --pink-soft: rgba(224, 125, 180, .20);
+  --pink-soft-2: rgba(224, 125, 180, .08);
+  --pink-line: rgba(224, 125, 180, .36);
+  --pink-line-strong: rgba(234, 159, 203, .56);
+  --pink-glow: rgba(224, 125, 180, .34);
+
+  /* ---------- 渐变 ---------- */
+  --grad-brand-soft: linear-gradient(155deg, var(--brand-soft) 0%, var(--brand-soft-2) 48%, var(--surface) 100%);
+  --grad-tone: linear-gradient(155deg, var(--tone-soft) 0%, var(--tone-soft-2) 46%, var(--surface) 100%);
+  --grad-tone-strong: linear-gradient(155deg, var(--tone-soft) 0%, var(--tone-soft-2) 46%, var(--surface-3) 100%);
+  --grad-warm: linear-gradient(155deg, rgba(var(--gold-rgb), .24) 0%, rgba(var(--gold-rgb), .08) 48%, var(--surface) 100%);
+  --grad-warm-strong: linear-gradient(155deg, rgba(var(--gold-rgb), .34) 0%, rgba(var(--gold-rgb), .12) 48%, var(--surface-2) 100%);
+  --grad-paper: linear-gradient(160deg, #1B1F33 0%, #191D30 54%, #151929 100%);
+  --grad-card: linear-gradient(165deg, #1B1F33 0%, #181C2F 60%, #141829 100%);
+  --grad-canvas: linear-gradient(180deg, #10121F 0%, #0A0C16 100%);
+  --grad-aurora:
+    radial-gradient(55% 72% at 10% 6%, rgba(var(--primary-rgb), .38) 0%, transparent 64%),
+    radial-gradient(46% 62% at 90% 10%, rgba(var(--primary-spark-rgb), .24) 0%, transparent 66%),
+    radial-gradient(52% 64% at 72% 98%, rgba(var(--primary-rgb), .20) 0%, transparent 68%),
+    linear-gradient(150deg, #1B1F34 0%, #151829 46%, #0F1220 100%);
+  --grad-hero-text: linear-gradient(112deg, var(--primary-100) 0%, var(--primary-300) 52%, var(--primary-spark) 100%);
+  --grad-art: linear-gradient(152deg, var(--primary-600) 0%, var(--primary-700) 48%, var(--primary-900) 100%);
+
+  /* ---------- 阴影 / 光晕 / 焦点 ---------- */
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, .35);
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, .32), 0 6px 16px rgba(0, 0, 0, .28);
+  --shadow-md: 0 2px 6px rgba(0, 0, 0, .36), 0 14px 34px rgba(0, 0, 0, .36);
+  --shadow-lg: 0 8px 18px rgba(0, 0, 0, .38), 0 28px 64px rgba(0, 0, 0, .46);
+  --shadow-xl: 0 18px 36px rgba(0, 0, 0, .46), 0 48px 110px rgba(0, 0, 0, .58);
+  --glow-brand: 0 8px 24px rgba(var(--primary-rgb), .36);
+  --glow-brand-sm: 0 4px 14px rgba(var(--primary-rgb), .30);
+  --glow-brand-hover: 0 10px 30px rgba(var(--primary-rgb), .46);
+  --focus-ring: 0 0 0 3px rgba(var(--primary-rgb), .46);
+  --ring-danger: 0 0 0 3px rgba(var(--red-rgb), .34);
+  --ring-success: 0 0 0 3px rgba(var(--green-rgb), .30);
+}
+
+/* ==========================================================================
+   色调上下文：在任意容器上声明 data-tone，内部组件自动继承语义色
+   ========================================================================== */
+[data-tone="brand"] {
+  --tone: var(--brand);
+  --tone-bright: var(--brand-bright);
+  --tone-deep: var(--brand-deep);
+  --tone-soft: var(--brand-soft);
+  --tone-soft-2: var(--brand-soft-2);
+  --tone-line: var(--brand-line);
+  --tone-line-strong: var(--brand-line-strong);
+  --tone-glow: var(--brand-glow);
+  --tone-s500: var(--primary-500);
+  --tone-s600: var(--primary-600);
+  --tone-s700: var(--primary-700);
+  --grad-tone: linear-gradient(155deg, var(--tone-soft) 0%, var(--tone-soft-2) 46%, var(--surface) 100%);
+  --grad-tone-strong: linear-gradient(155deg, var(--tone-soft) 0%, var(--tone-soft-2) 46%, var(--surface-3) 100%);
+  --grad-tone-solid: linear-gradient(135deg, var(--tone-s500) 0%, var(--tone-s600) 55%, var(--tone-s700) 100%);
+}
+[data-tone="blue"] {
+  --tone: var(--blue);
+  --tone-bright: var(--blue-bright);
+  --tone-deep: var(--blue-deep);
+  --tone-soft: var(--blue-soft);
+  --tone-soft-2: var(--blue-soft-2);
+  --tone-line: var(--blue-line);
+  --tone-line-strong: var(--blue-line-strong);
+  --tone-glow: var(--blue-glow);
+  --tone-s500: #6880F2;
+  --tone-s600: #5568DF;
+  --tone-s700: #3F4FC4;
+  --grad-tone: linear-gradient(155deg, var(--tone-soft) 0%, var(--tone-soft-2) 46%, var(--surface) 100%);
+  --grad-tone-strong: linear-gradient(155deg, var(--tone-soft) 0%, var(--tone-soft-2) 46%, var(--surface-3) 100%);
+  --grad-tone-solid: linear-gradient(135deg, var(--tone-s500) 0%, var(--tone-s600) 55%, var(--tone-s700) 100%);
+}
+[data-tone="green"] {
+  --tone: var(--green);
+  --tone-bright: var(--green-bright);
+  --tone-deep: var(--green-deep);
+  --tone-soft: var(--green-soft);
+  --tone-soft-2: var(--green-soft-2);
+  --tone-line: var(--green-line);
+  --tone-line-strong: var(--green-line-strong);
+  --tone-glow: var(--green-glow);
+  --tone-s500: #2EA985;
+  --tone-s600: #1F8A68;
+  --tone-s700: #166B51;
+  --grad-tone: linear-gradient(155deg, var(--tone-soft) 0%, var(--tone-soft-2) 46%, var(--surface) 100%);
+  --grad-tone-strong: linear-gradient(155deg, var(--tone-soft) 0%, var(--tone-soft-2) 46%, var(--surface-3) 100%);
+  --grad-tone-solid: linear-gradient(135deg, var(--tone-s500) 0%, var(--tone-s600) 55%, var(--tone-s700) 100%);
+}
+[data-tone="gold"] {
+  --tone: var(--gold);
+  --tone-bright: var(--gold-bright);
+  --tone-deep: var(--gold-deep);
+  --tone-soft: var(--gold-soft);
+  --tone-soft-2: var(--gold-soft-2);
+  --tone-line: var(--gold-line);
+  --tone-line-strong: var(--gold-line-strong);
+  --tone-glow: var(--gold-glow);
+  --tone-s500: #E0A144;
+  --tone-s600: #C47A27;
+  --tone-s700: #9C5B16;
+  --grad-tone: linear-gradient(155deg, var(--tone-soft) 0%, var(--tone-soft-2) 46%, var(--surface) 100%);
+  --grad-tone-strong: linear-gradient(155deg, var(--tone-soft) 0%, var(--tone-soft-2) 46%, var(--surface-3) 100%);
+  --grad-tone-solid: linear-gradient(135deg, var(--tone-s500) 0%, var(--tone-s600) 55%, var(--tone-s700) 100%);
+}
+[data-tone="red"] {
+  --tone: var(--red);
+  --tone-bright: var(--red-bright);
+  --tone-deep: var(--red-deep);
+  --tone-soft: var(--red-soft);
+  --tone-soft-2: var(--red-soft-2);
+  --tone-line: var(--red-line);
+  --tone-line-strong: var(--red-line-strong);
+  --tone-glow: var(--red-glow);
+  --tone-s500: #D4536E;
+  --tone-s600: #C24664;
+  --tone-s700: #9A2D47;
+  --grad-tone: linear-gradient(155deg, var(--tone-soft) 0%, var(--tone-soft-2) 46%, var(--surface) 100%);
+  --grad-tone-strong: linear-gradient(155deg, var(--tone-soft) 0%, var(--tone-soft-2) 46%, var(--surface-3) 100%);
+  --grad-tone-solid: linear-gradient(135deg, var(--tone-s500) 0%, var(--tone-s600) 55%, var(--tone-s700) 100%);
+}
+[data-tone="pink"] {
+  --tone: var(--pink);
+  --tone-bright: var(--pink-bright);
+  --tone-deep: var(--pink-deep);
+  --tone-soft: var(--pink-soft);
+  --tone-soft-2: var(--pink-soft-2);
+  --tone-line: var(--pink-line);
+  --tone-line-strong: var(--pink-line-strong);
+  --tone-glow: var(--pink-glow);
+  --tone-s500: #D36CA4;
+  --tone-s600: #C65F9A;
+  --tone-s700: #9D4279;
+  --grad-tone: linear-gradient(155deg, var(--tone-soft) 0%, var(--tone-soft-2) 46%, var(--surface) 100%);
+  --grad-tone-strong: linear-gradient(155deg, var(--tone-soft) 0%, var(--tone-soft-2) 46%, var(--surface-3) 100%);
+  --grad-tone-solid: linear-gradient(135deg, var(--tone-s500) 0%, var(--tone-s600) 55%, var(--tone-s700) 100%);
+}
+[data-tone="neutral"] {
+  --tone: var(--ink-500);
+  --tone-bright: var(--ink-400);
+  --tone-deep: var(--ink-700);
+  --tone-soft: rgba(95, 95, 120, .10);
+  --tone-soft-2: rgba(95, 95, 120, .04);
+  --tone-line: rgba(95, 95, 120, .18);
+  --tone-line-strong: rgba(95, 95, 120, .30);
+  --tone-glow: rgba(50, 40, 110, .12);
+  --tone-s500: #8C8CA6;
+  --tone-s600: #6E6E88;
+  --tone-s700: #55556E;
+  --grad-tone: linear-gradient(155deg, var(--tone-soft) 0%, var(--tone-soft-2) 46%, var(--surface) 100%);
+  --grad-tone-strong: linear-gradient(155deg, var(--tone-soft) 0%, var(--tone-soft-2) 46%, var(--surface-3) 100%);
+  --grad-tone-solid: linear-gradient(135deg, var(--tone-s500) 0%, var(--tone-s600) 55%, var(--tone-s700) 100%);
+}
+[data-theme="dark"] [data-tone="neutral"] {
+  --tone: var(--ink-400);
+  --tone-bright: var(--ink-300);
+  --tone-deep: var(--ink-600);
+  --tone-soft: rgba(255, 255, 255, .08);
+  --tone-soft-2: rgba(255, 255, 255, .035);
+  --tone-line: rgba(255, 255, 255, .14);
+  --tone-line-strong: rgba(255, 255, 255, .24);
+  --tone-glow: rgba(0, 0, 0, .28);
+}

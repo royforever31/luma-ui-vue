@@ -1,0 +1,2209 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Luma 柔光渐层组件库：按钮、表单、选择控件、导航、KPI、表格、反馈、浮层、加载与容器等常见组件的可交互 HTML 示例。">
+  <title>组件库 · Luma 柔光渐层</title>
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <meta name="theme-color" content="#F5F5FC">
+  <script src="assets/js/theme-init.js"></script>
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/components.css">
+  <link rel="stylesheet" href="assets/css/docs.css">
+  <link rel="stylesheet" href="assets/css/theme.css">
+</head>
+<body class="docs" data-page="components">
+  <div class="page-loader" data-page-loader aria-hidden="true">
+    <div class="page-loader__inner">
+      <span class="page-loader__mark">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M5.5 14.5a6.8 6.8 0 0 1 11.4-5"/><path d="M18.8 14.5a6.8 6.8 0 0 1-9 5.7" opacity=".55"/><circle cx="12" cy="12" r="2.1" fill="currentColor" stroke="none"/></svg>
+      </span>
+      <span class="page-loader__word">Luma<small>柔光渐层</small></span>
+      <span class="page-loader__bar" aria-hidden="true"><i></i></span>
+      <span class="page-loader__hint">正在准备工作台…</span>
+    </div>
+  </div>
+  <a class="skip-link" href="#main">跳到主要内容</a>
+
+  <header class="topbar">
+    <div class="topbar__inner">
+      <a class="brand" href="index.html" aria-label="Luma 设计系统首页">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M5.5 14.5a6.8 6.8 0 0 1 11.4-5"/><path d="M18.8 14.5a6.8 6.8 0 0 1-9 5.7" opacity=".55"/><circle cx="12" cy="12" r="2.1" fill="currentColor" stroke="none"/></svg>
+        </span>
+        <span class="brand-word">Luma<small>柔光渐层</small></span>
+      </a>
+      <nav class="mainnav" aria-label="主导航">
+        <a class="mainnav__link" href="index.html">
+          <svg class="icon" aria-hidden="true"><use href="#i-sparkles"></use></svg>总览
+        </a>
+        <a class="mainnav__link" href="foundations.html">
+          <svg class="icon" aria-hidden="true"><use href="#i-ruler"></use></svg>设计基础
+        </a>
+        <a class="mainnav__link is-active" href="components.html" aria-current="page">
+          <svg class="icon" aria-hidden="true"><use href="#i-layers"></use></svg>组件库
+        </a>
+        <a class="mainnav__link" href="layouts.html">
+          <svg class="icon" aria-hidden="true"><use href="#i-layout"></use></svg>页面布局
+        </a>
+      </nav>
+      <div class="topbar__right">
+        <span class="topbar__version"><i></i>v1.0 · 柔光渐层</span>
+        <a class="btn btn--outline btn--sm topbar__cta" href="layouts.html">
+          <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg>去看布局
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="site" id="main">
+    <div class="page">
+
+      <!-- ============================== HERO ============================== -->
+      <section class="page-hero">
+        <span class="eyebrow">Components · 组件库</span>
+        <h1 class="display display--md">一套会呼吸的<br><span class="text-gradient">组件语言。</span></h1>
+        <p class="lead">所有组件共享同一组 Token：同一束光、同一条描边、同一种节奏。下文的<strong>按钮、表单、浮层、表格与上传</strong>均可直接点击体验，全部由原生 HTML / CSS / JS 驱动。</p>
+        <div class="hero-meta">
+          <span class="meta-pill"><svg class="icon" aria-hidden="true"><use href="#i-layers"></use></svg><b>9</b> 大组件分类</span>
+          <span class="meta-pill"><svg class="icon" aria-hidden="true"><use href="#i-box"></use></svg><b>70+</b> 组件示例</span>
+          <span class="meta-pill"><svg class="icon" aria-hidden="true"><use href="#i-mouse-pointer"></use></svg><b>可交互</b> 下拉 / 弹窗 / 抽屉 / 上传</span>
+          <span class="meta-pill"><svg class="icon" aria-hidden="true"><use href="#i-palette"></use></svg><b>data-tone</b> 一键换色</span>
+        </div>
+      </section>
+
+      <div class="comp-layout">
+        <!-- 侧边目录 -->
+        <aside class="docs-rail" data-spy aria-label="组件分类目录">
+          <div class="docs-rail__title">组件目录</div>
+          <div class="docs-rail__group">
+            <a class="docs-rail__link" href="#buttons"><span class="docs-rail__no">01</span>按钮<span class="docs-rail__count">3</span></a>
+            <a class="docs-rail__link" href="#forms"><span class="docs-rail__no">02</span>表单输入<span class="docs-rail__count">3</span></a>
+            <a class="docs-rail__link" href="#selection"><span class="docs-rail__no">03</span>选择控件<span class="docs-rail__count">2</span></a>
+            <a class="docs-rail__link" href="#navigation"><span class="docs-rail__no">04</span>导航与层级<span class="docs-rail__count">3</span></a>
+            <a class="docs-rail__link" href="#data"><span class="docs-rail__no">05</span>数据展示<span class="docs-rail__count">4</span></a>
+            <a class="docs-rail__link" href="#feedback"><span class="docs-rail__no">06</span>反馈提示<span class="docs-rail__count">3</span></a>
+            <a class="docs-rail__link" href="#overlays"><span class="docs-rail__no">07</span>浮层与弹窗<span class="docs-rail__count">2</span></a>
+            <a class="docs-rail__link" href="#states"><span class="docs-rail__no">08</span>加载与空态<span class="docs-rail__count">2</span></a>
+            <a class="docs-rail__link" href="#containers"><span class="docs-rail__no">09</span>容器与卡片<span class="docs-rail__count">3</span></a>
+          </div>
+        </aside>
+
+        <div class="comp-main">
+
+          <!-- ======================= 01 按钮 ======================= -->
+          <section class="comp-section" id="buttons" aria-labelledby="buttons-title">
+            <header class="comp-head">
+              <div class="comp-head__main">
+                <span class="comp-no">01</span>
+                <div>
+                  <h2 class="comp-title" id="buttons-title">按钮 Button</h2>
+                  <p class="comp-sub">主操作、描边、幽灵、鎏金、危险与文字链接；默认统一 32px，统一中性边缘阴影与 3px 焦点环。</p>
+                </div>
+              </div>
+              <span class="comp-count">3 组示例</span>
+            </header>
+
+            <div class="demo-grid">
+              <article class="demo demo--full">
+                <header class="demo__head">
+                  <div>
+                    <h3 class="demo__title">按钮家族</h3>
+                    <p class="demo__desc">按语义选择变体：主按钮每屏至多一个，鎏金按钮用于高亮重点，危险按钮只用于不可逆操作。</p>
+                  </div>
+                  <span class="demo__meta">6 variants · 32px</span>
+                </header>
+                <div class="demo__stage">
+                  <div class="demo-group">
+                    <span class="demo-group__label">语义变体</span>
+                    <div class="demo__row">
+                      <button class="btn btn--primary" type="button" data-toast-title="主操作已触发" data-toast-message="这是主按钮的轻提示反馈。" data-toast-tone="brand">
+                        <svg class="icon" aria-hidden="true"><use href="#i-play"></use></svg>主要按钮
+                      </button>
+                      <button class="btn btn--outline" type="button">
+                        <svg class="icon" aria-hidden="true"><use href="#i-edit"></use></svg>描边按钮
+                      </button>
+                      <button class="btn btn--ghost" type="button">幽灵按钮</button>
+                      <button class="btn btn--gold" type="button" data-toast-title="重点操作" data-toast-message="鎏金按钮用于需要被一眼看到的关键行动。" data-toast-tone="gold">
+                        <svg class="icon" aria-hidden="true"><use href="#i-sparkles"></use></svg>鎏金按钮
+                      </button>
+                      <button class="btn btn--danger" type="button">
+                        <svg class="icon" aria-hidden="true"><use href="#i-trash"></use></svg>危险按钮
+                      </button>
+                      <button class="btn btn--link" type="button">文字链接<svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></button>
+                    </div>
+                  </div>
+                  <div class="demo__divider"></div>
+                  <div class="demo__grid-2">
+                    <div class="demo-group">
+                      <span class="demo-group__label">尺寸 · 默认统一 32px</span>
+                      <div class="demo__row">
+                        <button class="btn btn--primary" type="button">默认 32</button>
+                      </div>
+                    </div>
+                    <div class="demo-group">
+                      <span class="demo-group__label">状态</span>
+                      <div class="demo__row">
+                        <button class="btn btn--primary is-loading" type="button">加载中</button>
+                        <button class="btn btn--outline" type="button" disabled>已禁用</button>
+                        <button class="btn btn--outline" type="button" disabled>
+                          <svg class="icon" aria-hidden="true"><use href="#i-lock"></use></svg>无权限
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </article>
+
+              <article class="demo">
+                <header class="demo__head">
+                  <div>
+                    <h3 class="demo__title">图标按钮与提示</h3>
+                    <p class="demo__desc">仅图标按钮必须提供 aria-label；悬停或键盘聚焦可查看 Tooltip。</p>
+                  </div>
+                  <span class="demo__meta">hover / focus</span>
+                </header>
+                <div class="demo__stage">
+                  <div class="demo__row demo__row--between">
+                    <div class="demo__row demo__row--gap-sm">
+                      <button class="icon-btn icon-btn--surface" type="button" aria-label="搜索" data-tip="搜索">
+                        <svg class="icon" aria-hidden="true"><use href="#i-search"></use></svg>
+                      </button>
+                      <span data-tip="通知 · 3 条未读">
+                        <button class="icon-btn icon-btn--surface has-dot" type="button" aria-label="通知">
+                          <svg class="icon" aria-hidden="true"><use href="#i-bell"></use></svg>
+                        </button>
+                      </span>
+                      <button class="icon-btn icon-btn--surface" type="button" aria-label="设置" data-tip="设置">
+                        <svg class="icon" aria-hidden="true"><use href="#i-settings"></use></svg>
+                      </button>
+                      <button class="icon-btn icon-btn--surface" type="button" aria-label="更多" data-tip="更多操作">
+                        <svg class="icon" aria-hidden="true"><use href="#i-more-horizontal"></use></svg>
+                      </button>
+                    </div>
+                    <button class="btn btn--outline btn--icon" type="button" aria-label="添加素材" data-tip="添加素材">
+                      <svg class="icon" aria-hidden="true"><use href="#i-plus"></use></svg>
+                    </button>
+                  </div>
+                  <div class="demo__row">
+                    <button class="icon-btn" type="button" aria-label="收藏" data-tip-pos="bottom" data-tip="收藏">
+                      <svg class="icon" aria-hidden="true"><use href="#i-star"></use></svg>
+                    </button>
+                    <button class="icon-btn" type="button" aria-label="喜欢" data-tip-pos="bottom" data-tip="喜欢">
+                      <svg class="icon" aria-hidden="true"><use href="#i-heart"></use></svg>
+                    </button>
+                    <button class="icon-btn" type="button" aria-label="分享" data-tip-pos="bottom" data-tip="分享">
+                      <svg class="icon" aria-hidden="true"><use href="#i-send"></use></svg>
+                    </button>
+                    <button class="icon-btn" type="button" aria-label="复制链接" data-tip-pos="bottom" data-tip="复制链接">
+                      <svg class="icon" aria-hidden="true"><use href="#i-link"></use></svg>
+                    </button>
+                    <span class="demo__note">悬停任意图标查看提示</span>
+                  </div>
+                </div>
+              </article>
+
+              <article class="demo">
+                <header class="demo__head">
+                  <div>
+                    <h3 class="demo__title">按钮组与分裂菜单</h3>
+                    <p class="demo__desc">按钮组用于互斥的轻量切换；分裂按钮把「主操作」与「更多格式」拆开。</p>
+                  </div>
+                  <span class="demo__meta">dropdown</span>
+                </header>
+                <div class="demo__stage">
+                  <div class="demo-group">
+                    <span class="demo-group__label">组合操作</span>
+                    <div class="demo__row">
+                      <div class="btn-group" role="group" aria-label="时间粒度">
+                        <button class="btn btn--outline btn--sm" type="button">日</button>
+                        <button class="btn btn--outline btn--sm" type="button">周</button>
+                        <button class="btn btn--outline btn--sm" type="button">月</button>
+                      </div>
+                      <div class="split dropdown" data-dropdown>
+                        <button class="btn btn--primary btn--sm" type="button">
+                          <svg class="icon" aria-hidden="true"><use href="#i-download"></use></svg>导出
+                        </button>
+                        <button class="btn btn--primary btn--sm split__caret" type="button" data-dropdown-trigger aria-haspopup="menu" aria-expanded="false" aria-label="更多导出格式">
+                          <svg class="icon" aria-hidden="true"><use href="#i-chevron-down"></use></svg>
+                        </button>
+                        <div class="menu" role="menu">
+                          <div class="menu__label">导出格式</div>
+                          <button class="menu__item" type="button" role="menuitem" data-toast-title="已开始导出 CSV" data-toast-message="文件生成后会自动下载到本地。" data-toast-tone="green">
+                            <svg class="icon" aria-hidden="true"><use href="#i-file"></use></svg>导出 CSV<span class="menu__meta">.csv</span>
+                          </button>
+                          <button class="menu__item" type="button" role="menuitem" data-toast-title="已开始导出 Excel" data-toast-message="文件生成后会自动下载到本地。" data-toast-tone="green">
+                            <svg class="icon" aria-hidden="true"><use href="#i-table"></use></svg>导出 Excel<span class="menu__meta">.xlsx</span>
+                          </button>
+                          <button class="menu__item" type="button" role="menuitem" data-toast-title="已生成分享图片" data-toast-message="已复制高清图片到剪贴板。" data-toast-tone="brand">
+                            <svg class="icon" aria-hidden="true"><use href="#i-image"></use></svg>导出图片<span class="menu__meta">.png</span>
+                          </button>
+                          <div class="menu__sep"></div>
+                          <button class="menu__item menu__item--danger" type="button" role="menuitem">
+                            <svg class="icon" aria-hidden="true"><use href="#i-trash"></use></svg>清空导出记录
+                          </button>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="demo__divider"></div>
+                  <div class="demo-group">
+                    <span class="demo-group__label">全宽按钮</span>
+                    <button class="btn btn--outline btn--block" type="button" data-toast-title="邀请链接已复制" data-toast-message="把链接发给队友，对方即可加入工作区。" data-toast-tone="brand">
+                      <svg class="icon" aria-hidden="true"><use href="#i-plus"></use></svg>邀请成员加入工作区
+                    </button>
+                  </div>
+                </div>
+              </article>
+            </div>
+          </section>
+
+          <!-- ======================= 02 表单 ======================= -->
+          <section class="comp-section" id="forms" aria-labelledby="forms-title">
+            <header class="comp-head">
+              <div class="comp-head__main">
+                <span class="comp-no">02</span>
+                <div>
+                  <h2 class="comp-title" id="forms-title">表单输入 Form</h2>
+                  <p class="comp-sub">输入框、选择器与下拉菜单默认统一 32px；标签在上、提示在下。错误与成功状态同时提供图标与文案，不只依赖颜色。</p>
+                </div>
+              </div>
+              <span class="comp-count">4 组示例</span>
+            </header>
+
+            <div class="demo-grid">
+              <article class="demo demo--full">
+                <header class="demo__head">
+                  <div>
+                    <h3 class="demo__title">输入框与字段</h3>
+                    <p class="demo__desc">覆盖前置图标、前后缀、密码可见性、校验态、禁用态、日期选择与全局搜索。日期选择器可点击展开。</p>
+                  </div>
+                  <span class="demo__meta">8 states</span>
+                </header>
+                <div class="demo__stage">
+                  <div class="field-grid">
+                    <div class="field">
+                      <label class="field__label" for="f-name"><span class="field__label-text">素材名称<span class="field__req">*</span></span><span class="field__optional">必填</span></label>
+                      <input class="input" id="f-name" type="text" placeholder="例如：夏日气泡水 · 15s 种草">
+                      <span class="field__hint">支持中英文与数字，最多 30 个字符。</span>
+                    </div>
+
+                    <div class="field">
+                      <label class="field__label" for="f-workspace">工作区域名</label>
+                      <div class="input-group">
+                        <span class="input-addon">https://</span>
+                        <input class="input" id="f-workspace" type="text" value="luma-studio" aria-label="工作区域名">
+                        <span class="input-addon">.luma.app</span>
+                      </div>
+                      <span class="field__hint">修改后旧链接将保留 30 天跳转。</span>
+                    </div>
+
+                    <div class="field">
+                      <label class="field__label" for="f-password">访问口令</label>
+                      <div class="input-wrap input-wrap--leading input-wrap--trailing">
+                        <svg class="input__icon icon" aria-hidden="true"><use href="#i-lock"></use></svg>
+                        <input class="input" id="f-password" type="password" value="luma-2025" autocomplete="new-password">
+                        <button class="input__action" type="button" data-password-toggle aria-label="显示密码">
+                          <svg class="icon" aria-hidden="true"><use href="#i-eye"></use></svg>
+                        </button>
+                      </div>
+                      <span class="field__hint">点击右侧图标显示或隐藏口令。</span>
+                    </div>
+
+                    <div class="field">
+                      <label class="field__label" for="f-email">邮箱地址</label>
+                      <div class="input-wrap input-wrap--trailing">
+                        <input class="input input--invalid" id="f-email" type="email" value="linxia@luma" aria-invalid="true" aria-describedby="f-email-err">
+                        <span class="input__icon" style="left:auto;right:12px;color:var(--red)">
+                          <svg class="icon" aria-hidden="true"><use href="#i-alert-circle"></use></svg>
+                        </span>
+                      </div>
+                      <span class="field__hint field__hint--error" id="f-email-err">
+                        <svg class="icon" aria-hidden="true"><use href="#i-alert-circle"></use></svg>邮箱格式不完整，请检查后重试。
+                      </span>
+                    </div>
+
+                    <div class="field">
+                      <label class="field__label" for="f-phone">已绑定手机</label>
+                      <div class="input-wrap input-wrap--trailing">
+                        <input class="input input--valid" id="f-phone" type="text" value="138 **** 6621">
+                        <span class="input__icon" style="left:auto;right:12px;color:var(--green)">
+                          <svg class="icon" aria-hidden="true"><use href="#i-check-circle"></use></svg>
+                        </span>
+                      </div>
+                      <span class="field__hint field__hint--success">
+                        <svg class="icon" aria-hidden="true"><use href="#i-check-circle"></use></svg>验证通过，可用于登录与安全验证。
+                      </span>
+                    </div>
+
+                    <div class="field">
+                      <label class="field__label" for="f-id">成员编号</label>
+                      <input class="input" id="f-id" type="text" value="LM-000812" disabled>
+                      <span class="field__hint">由系统自动生成，不可修改。</span>
+                    </div>
+
+                    <div class="field">
+                      <span class="field__label" id="date-field-label">上线日期</span>
+                      <div class="dropdown" style="display:block" data-select>
+                        <button class="select-trigger" type="button" data-dropdown-trigger aria-haspopup="dialog" aria-expanded="false" aria-labelledby="date-field-label">
+                          <span class="select-trigger__lead">
+                            <svg class="icon" aria-hidden="true"><use href="#i-calendar"></use></svg>
+                            <span class="select-label" data-date-label>5 月 20 日</span>
+                          </span>
+                          <svg class="icon" aria-hidden="true"><use href="#i-chevron-down"></use></svg>
+                        </button>
+                        <div class="menu calendar-menu" role="dialog" aria-label="选择上线日期">
+                          <div class="calendar" data-calendar>
+                            <div class="calendar__head">
+                              <span>2025 年 5 月</span>
+                              <span class="calendar__nav" aria-hidden="true">
+                                <span class="icon-btn icon-btn--sm" style="pointer-events:none"><svg class="icon" aria-hidden="true"><use href="#i-chevron-left"></use></svg></span>
+                                <span class="icon-btn icon-btn--sm" style="pointer-events:none"><svg class="icon" aria-hidden="true"><use href="#i-chevron-right"></use></svg></span>
+                              </span>
+                            </div>
+                            <div class="calendar__grid" role="grid">
+                              <span class="calendar__dow">一</span><span class="calendar__dow">二</span><span class="calendar__dow">三</span><span class="calendar__dow">四</span><span class="calendar__dow">五</span><span class="calendar__dow">六</span><span class="calendar__dow">日</span>
+                              <button class="calendar__day is-muted" type="button" disabled>28</button>
+                              <button class="calendar__day is-muted" type="button" disabled>29</button>
+                              <button class="calendar__day is-muted" type="button" disabled>30</button>
+                              <button class="calendar__day" type="button" data-date="2025-05-01" data-label="5 月 1 日">1</button>
+                              <button class="calendar__day" type="button" data-date="2025-05-02" data-label="5 月 2 日">2</button>
+                              <button class="calendar__day" type="button" data-date="2025-05-03" data-label="5 月 3 日">3</button>
+                              <button class="calendar__day" type="button" data-date="2025-05-04" data-label="5 月 4 日">4</button>
+                              <button class="calendar__day" type="button" data-date="2025-05-05" data-label="5 月 5 日">5</button>
+                              <button class="calendar__day" type="button" data-date="2025-05-06" data-label="5 月 6 日">6</button>
+                              <button class="calendar__day" type="button" data-date="2025-05-07" data-label="5 月 7 日">7</button>
+                              <button class="calendar__day" type="button" data-date="2025-05-08" data-label="5 月 8 日">8</button>
+                              <button class="calendar__day" type="button" data-date="2025-05-09" data-label="5 月 9 日">9</button>
+                              <button class="calendar__day" type="button" data-date="2025-05-10" data-label="5 月 10 日">10</button>
+                              <button class="calendar__day" type="button" data-date="2025-05-11" data-label="5 月 11 日">11</button>
+                              <button class="calendar__day" type="button" data-date="2025-05-12" data-label="5 月 12 日">12</button>
+                              <button class="calendar__day" type="button" data-date="2025-05-13" data-label="5 月 13 日">13</button>
+                              <button class="calendar__day" type="button" data-date="2025-05-14" data-label="5 月 14 日">14</button>
+                              <button class="calendar__day" type="button" data-date="2025-05-15" data-label="5 月 15 日">15</button>
+                              <button class="calendar__day" type="button" data-date="2025-05-16" data-label="5 月 16 日">16</button>
+                              <button class="calendar__day" type="button" data-date="2025-05-17" data-label="5 月 17 日">17</button>
+                              <button class="calendar__day" type="button" data-date="2025-05-18" data-label="5 月 18 日">18</button>
+                              <button class="calendar__day" type="button" data-date="2025-05-19" data-label="5 月 19 日">19</button>
+                              <button class="calendar__day is-selected" type="button" data-date="2025-05-20" data-label="5 月 20 日" aria-pressed="true">20</button>
+                              <button class="calendar__day" type="button" data-date="2025-05-21" data-label="5 月 21 日">21</button>
+                              <button class="calendar__day" type="button" data-date="2025-05-22" data-label="5 月 22 日">22</button>
+                              <button class="calendar__day" type="button" data-date="2025-05-23" data-label="5 月 23 日">23</button>
+                              <button class="calendar__day is-today" type="button" data-date="2025-05-24" data-label="5 月 24 日">24</button>
+                              <button class="calendar__day" type="button" data-date="2025-05-25" data-label="5 月 25 日">25</button>
+                              <button class="calendar__day" type="button" data-date="2025-05-26" data-label="5 月 26 日">26</button>
+                              <button class="calendar__day" type="button" data-date="2025-05-27" data-label="5 月 27 日">27</button>
+                              <button class="calendar__day" type="button" data-date="2025-05-28" data-label="5 月 28 日">28</button>
+                              <button class="calendar__day" type="button" data-date="2025-05-29" data-label="5 月 29 日">29</button>
+                              <button class="calendar__day" type="button" data-date="2025-05-30" data-label="5 月 30 日">30</button>
+                              <button class="calendar__day" type="button" data-date="2025-05-31" data-label="5 月 31 日">31</button>
+                              <button class="calendar__day is-muted" type="button" disabled>1</button>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                      <span class="field__hint">点击展开日历并选择日期。</span>
+                    </div>
+
+                    <div class="field">
+                      <label class="field__label" for="f-search">全局搜索</label>
+                      <div class="search-box">
+                        <svg class="input__icon icon" aria-hidden="true"><use href="#i-search"></use></svg>
+                        <input class="input" id="f-search" type="search" placeholder="搜索素材、计划或成员…" aria-label="全局搜索">
+                        <span class="kbd">⌘K</span>
+                      </div>
+                      <span class="field__hint">支持名称、标签与编号，键盘按 / 快速聚焦。</span>
+                    </div>
+                  </div>
+                </div>
+              </article>
+
+              <article class="demo">
+                <header class="demo__head">
+                  <div>
+                    <h3 class="demo__title">文本域、步进器与下拉选择</h3>
+                    <p class="demo__desc">文本域带实时字数统计；步进器在到达边界时自动禁用对应按钮。</p>
+                  </div>
+                  <span class="demo__meta">interactive</span>
+                </header>
+                <div class="demo__stage">
+                  <div class="field">
+                    <div class="field__label">
+                      <label class="field__label-text" for="brief-demo">投放备注<span class="field__optional">可选</span></label>
+                      <span class="field__count" data-counter-for="brief-demo">0 / 180</span>
+                    </div>
+                    <textarea class="input textarea" id="brief-demo" maxlength="180" data-counter placeholder="补充目标人群、卖点或排期注意事项…">面向 22–30 岁通勤人群，突出「0 糖 0 脂」与便携瓶身；周末加投种草笔记。</textarea>
+                    <span class="field__hint"><svg class="icon" aria-hidden="true"><use href="#i-info"></use></svg>仅团队成员可见，保存后自动同步到发布计划。</span>
+                  </div>
+                  <div class="demo__grid-2">
+                    <div class="field">
+                      <span class="field__label" id="budget-label">单次预算</span>
+                      <div class="stepper" data-min="0" data-max="200" role="group" aria-labelledby="budget-label">
+                        <button class="stepper__btn" type="button" data-step="-1" aria-label="减少预算"><svg class="icon" aria-hidden="true"><use href="#i-minus"></use></svg></button>
+                        <span class="stepper__value" aria-live="polite">12</span>
+                        <button class="stepper__btn" type="button" data-step="1" aria-label="增加预算"><svg class="icon" aria-hidden="true"><use href="#i-plus"></use></svg></button>
+                      </div>
+                      <span class="field__hint">单位：千元</span>
+                    </div>
+                    <div class="field">
+                      <span class="field__label" id="region-label">投放区域</span>
+                      <div class="dropdown dropdown--end" style="display:block" data-select>
+                        <button class="select-trigger" type="button" data-dropdown-trigger aria-haspopup="listbox" aria-expanded="false" aria-labelledby="region-label">
+                          <span class="select-label">全部地区</span>
+                          <svg class="icon" aria-hidden="true"><use href="#i-chevron-down"></use></svg>
+                        </button>
+                        <div class="menu" role="listbox" style="width:100%">
+                          <button class="menu__item is-selected" type="button" role="option" data-value="all" data-label="全部地区"><svg class="icon" aria-hidden="true"><use href="#i-globe"></use></svg>全部地区<svg class="icon menu__check" aria-hidden="true"><use href="#i-check"></use></svg></button>
+                          <button class="menu__item" type="button" role="option" data-value="east" data-label="华东地区"><svg class="icon" aria-hidden="true"><use href="#i-globe"></use></svg>华东地区<svg class="icon menu__check" aria-hidden="true"><use href="#i-check"></use></svg></button>
+                          <button class="menu__item" type="button" role="option" data-value="south" data-label="华南地区"><svg class="icon" aria-hidden="true"><use href="#i-globe"></use></svg>华南地区<svg class="icon menu__check" aria-hidden="true"><use href="#i-check"></use></svg></button>
+                          <button class="menu__item" type="button" role="option" data-value="north" data-label="华北地区"><svg class="icon" aria-hidden="true"><use href="#i-globe"></use></svg>华北地区<svg class="icon menu__check" aria-hidden="true"><use href="#i-check"></use></svg></button>
+                        </div>
+                      </div>
+                      <span class="field__hint">用于预估各城市曝光量。</span>
+                    </div>
+                  </div>
+                </div>
+              </article>
+
+              <article class="demo demo--full">
+                <header class="demo__head">
+                  <div>
+                    <h3 class="demo__title">日期与时间 Date &amp; Time</h3>
+                    <p class="demo__desc">覆盖日期范围、单时间与开始–结束时间范围；日期区间支持快捷预设与区间高亮，时间选择实时计算时长。</p>
+                  </div>
+                  <span class="demo__meta">date range · time · start / end</span>
+                </header>
+                <div class="demo__stage">
+                  <div class="demo__grid-2">
+                    <div class="field">
+                      <span class="field__label">活动周期 · 开始 / 结束</span>
+                      <div class="dropdown date-range" data-date-range data-start="2025-05-06" data-end="2025-06-15">
+                        <div class="date-range__inputs">
+                          <button class="select-trigger" type="button" data-range-open aria-haspopup="dialog" aria-expanded="false" aria-label="选择开始日期">
+                            <span class="select-trigger__lead"><svg class="icon" aria-hidden="true"><use href="#i-calendar"></use></svg><span data-range-label="start">2025-05-06</span></span>
+                            <svg class="icon" aria-hidden="true"><use href="#i-chevron-down"></use></svg>
+                          </button>
+                          <span class="date-range__sep">至</span>
+                          <button class="select-trigger" type="button" data-range-open aria-haspopup="dialog" aria-expanded="false" aria-label="选择结束日期">
+                            <span class="select-trigger__lead"><svg class="icon" aria-hidden="true"><use href="#i-calendar"></use></svg><span data-range-label="end">2025-06-15</span></span>
+                            <svg class="icon" aria-hidden="true"><use href="#i-chevron-down"></use></svg>
+                          </button>
+                        </div>
+                        <div class="menu date-range__menu" role="dialog" aria-label="选择日期范围">
+                          <div class="date-range__presets">
+                            <button class="chip" type="button" data-range-preset="7" aria-pressed="false">近 7 天</button>
+                            <button class="chip" type="button" data-range-preset="month" aria-pressed="false">本月</button>
+                            <button class="chip" type="button" data-range-preset="prev" aria-pressed="false">上月</button>
+                            <button class="chip" type="button" data-range-clear>清除</button>
+                          </div>
+                          <div class="calendar" data-range-calendar>
+                            <div class="calendar__head">
+                              <span data-range-month>2025 年 5 月</span>
+                              <span class="calendar__nav">
+                                <button class="icon-btn icon-btn--sm" type="button" data-range-nav="prev" aria-label="上个月"><svg class="icon" aria-hidden="true"><use href="#i-chevron-left"></use></svg></button>
+                                <button class="icon-btn icon-btn--sm" type="button" data-range-nav="next" aria-label="下个月"><svg class="icon" aria-hidden="true"><use href="#i-chevron-right"></use></svg></button>
+                              </span>
+                            </div>
+                            <div class="calendar__grid" data-range-grid role="grid"></div>
+                          </div>
+                        </div>
+                      </div>
+                      <span class="field__hint">点击日期选择开始与结束，支持快捷预设。</span>
+                    </div>
+                    <div class="field">
+                      <span class="field__label">单个时间</span>
+                      <div class="dropdown time-picker" data-time-picker data-time-options="08:00|20:00|30">
+                        <button class="select-trigger" type="button" data-time-open aria-haspopup="listbox" aria-expanded="false" aria-label="选择时间">
+                          <span class="select-trigger__lead"><svg class="icon" aria-hidden="true"><use href="#i-clock"></use></svg><span data-time-label>09:30</span></span>
+                          <svg class="icon" aria-hidden="true"><use href="#i-chevron-down"></use></svg>
+                        </button>
+                        <div class="menu menu--sm time-menu" role="listbox" aria-label="选择时间"></div>
+                      </div>
+                      <span class="field__hint">每 30 分钟一个可选时段，支持 08:00–20:00。</span>
+                    </div>
+                  </div>
+                  <div class="demo__divider"></div>
+                  <div class="field time-range" data-time-range>
+                    <span class="field__label">开始–结束时间</span>
+                    <div class="time-range__inputs">
+                      <div class="dropdown time-picker" data-time-picker data-time-options="08:00|20:00|30">
+                        <button class="select-trigger" type="button" data-time-open aria-haspopup="listbox" aria-expanded="false" aria-label="选择开始时间">
+                          <span class="select-trigger__lead"><svg class="icon" aria-hidden="true"><use href="#i-clock"></use></svg><span data-time-label="start">09:30</span></span>
+                          <svg class="icon" aria-hidden="true"><use href="#i-chevron-down"></use></svg>
+                        </button>
+                        <div class="menu menu--sm time-menu" role="listbox" aria-label="开始时间"></div>
+                      </div>
+                      <span class="time-range__sep">至</span>
+                      <div class="dropdown time-picker" data-time-picker data-time-options="08:00|20:00|30">
+                        <button class="select-trigger" type="button" data-time-open aria-haspopup="listbox" aria-expanded="false" aria-label="选择结束时间">
+                          <span class="select-trigger__lead"><svg class="icon" aria-hidden="true"><use href="#i-clock"></use></svg><span data-time-label="end">18:00</span></span>
+                          <svg class="icon" aria-hidden="true"><use href="#i-chevron-down"></use></svg>
+                        </button>
+                        <div class="menu menu--sm time-menu" role="listbox" aria-label="结束时间"></div>
+                      </div>
+                    </div>
+                    <span class="time-range__hint">自动计算：<b data-time-duration>时长 8 小时 30 分钟</b></span>
+                  </div>
+                </div>
+              </article>
+
+              <article class="demo demo--full">
+                <header class="demo__head">
+                  <div>
+                    <h3 class="demo__title">文件上传 Upload</h3>
+                    <p class="demo__desc">覆盖拖拽区、行内按钮、头像 / 封面图片与带进度的上传队列四种布局形态。</p>
+                  </div>
+                  <span class="demo__meta">dropzone · inline · avatar · queue</span>
+                </header>
+                <div class="demo__stage">
+                  <div class="upload-demo-grid">
+                    <div class="upload-demo-card upload-demo-card--wide">
+                      <div class="upload-demo-card__head"><b>拖拽上传 Dropzone</b><span>默认布局</span></div>
+                      <div data-upload-wrap>
+                        <label class="upload" data-upload>
+                          <input class="upload__input" type="file" multiple aria-label="上传素材文件">
+                          <span class="upload__icon"><svg class="icon" aria-hidden="true"><use href="#i-upload"></use></svg></span>
+                          <span class="upload__title"><em>点击上传</em>，或将文件拖到这里</span>
+                          <span class="upload__hint">支持 PNG、JPG、PDF、MP4，单个文件不超过 50 MB</span>
+                        </label>
+                        <div class="upload__list" data-upload-list></div>
+                      </div>
+                    </div>
+
+                    <div class="upload-demo-card">
+                      <div class="upload-demo-card__head"><b>行内按钮 Inline</b><span>compact</span></div>
+                      <div class="upload-inline" data-upload-wrap>
+                        <label class="btn btn--outline btn--sm upload-trigger" data-upload>
+                          <input class="upload__input" type="file" multiple aria-label="添加附件">
+                          <svg class="icon" aria-hidden="true"><use href="#i-upload"></use></svg>添加附件
+                        </label>
+                        <span class="upload-inline__hint">PDF / DOCX / XLSX，≤ 20 MB</span>
+                        <div class="upload__list upload__list--sample" aria-label="示例附件">
+                          <span class="file-chip">
+                            <svg class="icon" aria-hidden="true"><use href="#i-file"></use></svg>
+                            <b style="font-weight:600">投放简报_brief.pdf</b>
+                            <small>2.1 MB</small>
+                            <button type="button" aria-label="移除 投放简报_brief.pdf"><svg class="icon" aria-hidden="true"><use href="#i-x"></use></svg></button>
+                          </span>
+                          <span class="file-chip">
+                            <svg class="icon" aria-hidden="true"><use href="#i-file"></use></svg>
+                            <b style="font-weight:600">排期表_0524.xlsx</b>
+                            <small>846 KB</small>
+                            <button type="button" aria-label="移除 排期表_0524.xlsx"><svg class="icon" aria-hidden="true"><use href="#i-x"></use></svg></button>
+                          </span>
+                        </div>
+                        <div class="upload__list" data-upload-list></div>
+                      </div>
+                    </div>
+
+                    <div class="upload-demo-card">
+                      <div class="upload-demo-card__head"><b>头像与封面 Image</b><span>preview</span></div>
+                      <div class="uploader" data-avatar-upload>
+                        <span class="uploader__preview" data-avatar-preview aria-hidden="true">林</span>
+                        <div class="uploader__body">
+                          <span class="uploader__title">个人头像</span>
+                          <span class="uploader__meta" data-avatar-name data-default-text="支持 JPG / PNG，建议 1:1，≤ 2 MB">支持 JPG / PNG，建议 1:1，≤ 2 MB</span>
+                          <div class="uploader__actions">
+                            <label class="btn btn--outline btn--sm upload-trigger">上传图片<input class="upload__input" type="file" accept="image/*" aria-label="上传个人头像"></label>
+                            <button class="btn btn--ghost btn--sm" type="button" data-avatar-remove>移除</button>
+                          </div>
+                        </div>
+                      </div>
+                      <div class="demo__divider" style="margin:1px 0"></div>
+                      <div class="uploader" data-avatar-upload>
+                        <span class="uploader__preview uploader__preview--wide" data-avatar-preview aria-hidden="true"><svg class="icon" aria-hidden="true"><use href="#i-image"></use></svg></span>
+                        <div class="uploader__body">
+                          <span class="uploader__title">活动封面图</span>
+                          <span class="uploader__meta" data-avatar-name data-default-text="建议 16:9，PNG / JPG，≤ 5 MB">建议 16:9，PNG / JPG，≤ 5 MB</span>
+                          <div class="uploader__actions">
+                            <label class="btn btn--outline btn--sm upload-trigger">上传封面<input class="upload__input" type="file" accept="image/*" aria-label="上传活动封面"></label>
+                            <button class="btn btn--ghost btn--sm" type="button" data-avatar-remove>移除</button>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="upload-demo-card upload-demo-card--wide">
+                      <div class="upload-demo-card__head"><b>上传队列 Progress list</b><span>进度 / 状态 / 移除</span></div>
+                      <div class="upload-inline" data-progress-wrap>
+                        <label class="btn btn--primary btn--sm upload-trigger">
+                          <input class="upload__input" type="file" multiple data-progress-upload aria-label="添加文件到上传队列">
+                          <svg class="icon" aria-hidden="true"><use href="#i-upload"></use></svg>选择文件并上传
+                        </label>
+                        <span class="upload-inline__hint">选择文件后将在下方模拟上传进度与完成状态。</span>
+                        <div class="upload-queue" data-progress-list>
+                          <div class="upload-row is-done">
+                            <span class="upload-row__icon"><svg class="icon" aria-hidden="true"><use href="#i-file"></use></svg></span>
+                            <div class="upload-row__body">
+                              <div class="upload-row__top"><b>夏日气泡水_主视觉.png</b><small>4.2 MB</small></div>
+                              <div class="progress" data-tone="green" role="progressbar" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100"><span class="progress__bar" style="width:100%"></span></div>
+                            </div>
+                            <span class="upload-row__state is-done">已完成</span>
+                            <button class="icon-btn upload-row__remove" type="button" data-upload-row-remove aria-label="移除 夏日气泡水_主视觉.png"><svg class="icon" aria-hidden="true"><use href="#i-x"></use></svg></button>
+                          </div>
+                          <div class="upload-row">
+                            <span class="upload-row__icon"><svg class="icon" aria-hidden="true"><use href="#i-file"></use></svg></span>
+                            <div class="upload-row__body">
+                              <div class="upload-row__top"><b>投放排期表_v2.pdf</b><small>1.8 MB</small></div>
+                              <div class="progress" data-tone="brand" role="progressbar" aria-valuenow="62" aria-valuemin="0" aria-valuemax="100"><span class="progress__bar" style="width:62%"></span></div>
+                            </div>
+                            <span class="upload-row__state">上传中</span>
+                            <button class="icon-btn upload-row__remove" type="button" data-upload-row-remove aria-label="移除 投放排期表_v2.pdf"><svg class="icon" aria-hidden="true"><use href="#i-x"></use></svg></button>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <p class="demo__note">文件仅保存在浏览器内存中，用于演示不同上传形态、选择、进度与移除交互，不会真正上传。</p>
+                </div>
+              </article>
+            </div>
+          </section>
+
+          <!-- ======================= 03 选择控件 ======================= -->
+          <section class="comp-section" id="selection" aria-labelledby="selection-title">
+            <header class="comp-head">
+              <div class="comp-head__main">
+                <span class="comp-no">03</span>
+                <div>
+                  <h2 class="comp-title" id="selection-title">选择控件 Selection</h2>
+                  <p class="comp-sub">复选框、单选框、开关、滑块、分段控制与标签，用最少的视觉噪音表达“选了什么”。</p>
+                </div>
+              </div>
+              <span class="comp-count">2 组示例</span>
+            </header>
+
+            <div class="demo-grid">
+              <article class="demo demo--full">
+                <header class="demo__head">
+                  <div>
+                    <h3 class="demo__title">复选框、单选框与开关</h3>
+                    <p class="demo__desc">选中态统一使用品牌渐变与柔光描边；半选、禁用与说明文案均有完整样式。</p>
+                  </div>
+                  <span class="demo__meta">check / radio / switch</span>
+                </header>
+                <div class="demo__stage">
+                  <div class="choice-panels">
+                    <div class="choice-panel">
+                      <h4>复选框 Checkbox</h4>
+                      <div class="check-stack">
+                        <label class="check">
+                          <input class="check__input" type="checkbox" checked><span class="check__box" aria-hidden="true"><svg class="check__mark" viewBox="0 0 16 16" aria-hidden="true"><path class="check__tick" d="M3.4 8.5l2.9 2.9 6.3-6.5"/><path class="check__dash" d="M4.2 8h7.6"/></svg></span>
+                          <span class="check__text">自动同步数据</span>
+                        </label>
+                        <label class="check">
+                          <input class="check__input" type="checkbox"><span class="check__box" aria-hidden="true"><svg class="check__mark" viewBox="0 0 16 16" aria-hidden="true"><path class="check__tick" d="M3.4 8.5l2.9 2.9 6.3-6.5"/><path class="check__dash" d="M4.2 8h7.6"/></svg></span>
+                          <span class="check__text">发布后发送邮件通知</span>
+                        </label>
+                        <label class="check">
+                          <input class="check__input" type="checkbox"><span class="check__box" aria-hidden="true"><svg class="check__mark" viewBox="0 0 16 16" aria-hidden="true"><path class="check__tick" d="M3.4 8.5l2.9 2.9 6.3-6.5"/><path class="check__dash" d="M4.2 8h7.6"/></svg></span>
+                          <span class="check__text">生成周报摘要<small>每周一 09:00 汇总上周表现</small></span>
+                        </label>
+                        <label class="check">
+                          <input class="check__input" type="checkbox" data-indeterminate><span class="check__box" aria-hidden="true"><svg class="check__mark" viewBox="0 0 16 16" aria-hidden="true"><path class="check__tick" d="M3.4 8.5l2.9 2.9 6.3-6.5"/><path class="check__dash" d="M4.2 8h7.6"/></svg></span>
+                          <span class="check__text">部分素材已选（半选）</span>
+                        </label>
+                        <label class="check">
+                          <input class="check__input" type="checkbox" checked disabled><span class="check__box" aria-hidden="true"><svg class="check__mark" viewBox="0 0 16 16" aria-hidden="true"><path class="check__tick" d="M3.4 8.5l2.9 2.9 6.3-6.5"/><path class="check__dash" d="M4.2 8h7.6"/></svg></span>
+                          <span class="check__text">已锁定系统字段</span>
+                        </label>
+                      </div>
+                    </div>
+
+                    <div class="choice-panel choice-panel--divide">
+                      <h4>单选框 Radio</h4>
+                      <div class="check-stack" role="radiogroup" aria-label="投放节奏">
+                        <label class="check">
+                          <input class="check__input check__input--radio" type="radio" name="pace" checked><span class="check__box" aria-hidden="true"><svg class="check__mark" viewBox="0 0 16 16" aria-hidden="true"><path class="check__tick" d="M3.4 8.5l2.9 2.9 6.3-6.5"/><path class="check__dash" d="M4.2 8h7.6"/></svg></span>
+                          <span class="check__text">按天投放<small>每天固定时段集中曝光</small></span>
+                        </label>
+                        <label class="check">
+                          <input class="check__input check__input--radio" type="radio" name="pace"><span class="check__box" aria-hidden="true"><svg class="check__mark" viewBox="0 0 16 16" aria-hidden="true"><path class="check__tick" d="M3.4 8.5l2.9 2.9 6.3-6.5"/><path class="check__dash" d="M4.2 8h7.6"/></svg></span>
+                          <span class="check__text">持续投放</span>
+                        </label>
+                        <label class="check">
+                          <input class="check__input check__input--radio" type="radio" name="pace"><span class="check__box" aria-hidden="true"><svg class="check__mark" viewBox="0 0 16 16" aria-hidden="true"><path class="check__tick" d="M3.4 8.5l2.9 2.9 6.3-6.5"/><path class="check__dash" d="M4.2 8h7.6"/></svg></span>
+                          <span class="check__text">匀速投放<small>按小时均匀分配预算</small></span>
+                        </label>
+                        <label class="check">
+                          <input class="check__input check__input--radio" type="radio" name="pace" disabled><span class="check__box" aria-hidden="true"><svg class="check__mark" viewBox="0 0 16 16" aria-hidden="true"><path class="check__tick" d="M3.4 8.5l2.9 2.9 6.3-6.5"/><path class="check__dash" d="M4.2 8h7.6"/></svg></span>
+                          <span class="check__text">智能托管（即将上线）</span>
+                        </label>
+                      </div>
+                    </div>
+
+                    <div class="choice-panel choice-panel--divide">
+                      <h4>开关 Switch</h4>
+                      <div class="switch-row">
+                        <div>
+                          <div class="switch-row__title">自动发布</div>
+                          <div class="switch-row__desc">审核通过后按计划时间发布</div>
+                        </div>
+                        <label class="switch" aria-label="自动发布">
+                          <input class="switch__input" type="checkbox" checked>
+                          <span class="switch__track"></span>
+                        </label>
+                      </div>
+                      <div class="switch-row">
+                        <div>
+                          <div class="switch-row__title">数据回传</div>
+                          <div class="switch-row__desc">每 30 分钟同步一次成交数据</div>
+                        </div>
+                        <label class="switch" aria-label="数据回传">
+                          <input class="switch__input" type="checkbox" checked>
+                          <span class="switch__track"></span>
+                        </label>
+                      </div>
+                      <div class="switch-row">
+                        <div>
+                          <div class="switch-row__title">仅工作日运行</div>
+                          <div class="switch-row__desc">周末暂停自动发布</div>
+                        </div>
+                        <label class="switch" aria-label="仅工作日运行">
+                          <input class="switch__input" type="checkbox">
+                          <span class="switch__track"></span>
+                        </label>
+                      </div>
+                      <div class="switch-row">
+                        <div>
+                          <div class="switch-row__title">预算熔断</div>
+                          <div class="switch-row__desc">消耗超限时自动暂停</div>
+                        </div>
+                        <label class="switch" aria-label="预算熔断（已锁定）">
+                          <input class="switch__input" type="checkbox" checked disabled>
+                          <span class="switch__track"></span>
+                        </label>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </article>
+
+              <article class="demo">
+                <header class="demo__head">
+                  <div>
+                    <h3 class="demo__title">分段控制与滑块</h3>
+                    <p class="demo__desc">分段控制用于 2–5 个互斥选项的轻量切换；滑块实时显示当前数值。</p>
+                  </div>
+                  <span class="demo__meta">segmented / range</span>
+                </header>
+                <div class="demo__stage">
+                  <div class="demo-group">
+                    <span class="demo-group__label">时间范围 · 点击切换</span>
+                    <div class="demo__row demo__row--between">
+                      <div class="segmented" data-segmented="range" role="group" aria-label="时间范围">
+                        <button class="segmented__btn is-active" type="button" data-value="7d" data-output="近 7 天" aria-pressed="true">近 7 天</button>
+                        <button class="segmented__btn" type="button" data-value="30d" data-output="近 30 天" aria-pressed="false">近 30 天</button>
+                        <button class="segmented__btn" type="button" data-value="90d" data-output="近 90 天" aria-pressed="false">近 90 天</button>
+                      </div>
+                      <span class="demo__note">当前：<b data-segment-output="range" style="color:var(--brand-deep)">近 7 天</b></span>
+                    </div>
+                  </div>
+                  <div class="demo-group">
+                    <span class="demo-group__label">视图密度</span>
+                    <div class="segmented segmented--sm" data-segmented="density" role="group" aria-label="视图密度">
+                      <button class="segmented__btn is-active" type="button" data-value="comfortable" aria-pressed="true"><svg class="icon" aria-hidden="true"><use href="#i-list"></use></svg>舒适</button>
+                      <button class="segmented__btn" type="button" data-value="compact" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-table"></use></svg>紧凑</button>
+                    </div>
+                  </div>
+                  <div class="demo__divider"></div>
+                  <div class="demo-group">
+                    <div class="field__label"><span>柔光强度</span><span class="field__count">实时预览</span></div>
+                    <div class="range-wrap">
+                      <input class="range" type="range" min="0" max="100" value="64" data-range data-suffix="%" aria-label="柔光强度">
+                      <span class="range-value" data-range-output>64%</span>
+                    </div>
+                  </div>
+                  <div class="demo-group">
+                    <div class="field__label"><span>预算分配</span><span class="field__count">单位：%</span></div>
+                    <div class="range-wrap" data-tone="gold">
+                      <input class="range" type="range" min="10" max="90" value="40" data-range data-suffix="%" aria-label="预算分配">
+                      <span class="range-value" data-range-output>40%</span>
+                    </div>
+                  </div>
+                </div>
+              </article>
+
+              <article class="demo">
+                <header class="demo__head">
+                  <div>
+                    <h3 class="demo__title">徽章、标签与头像</h3>
+                    <p class="demo__desc">状态同时用颜色、圆点与文案编码；筛选标签支持点击 × 移除。</p>
+                  </div>
+                  <span class="demo__meta">badge / chip / avatar</span>
+                </header>
+                <div class="demo__stage">
+                  <div class="demo-group">
+                    <span class="demo-group__label">状态徽章</span>
+                    <div class="demo__row demo__row--gap-sm">
+                      <span class="badge" data-tone="brand"><span class="badge__dot"></span>进行中</span>
+                      <span class="badge" data-tone="green"><span class="badge__dot"></span>已完成</span>
+                      <span class="badge" data-tone="gold"><span class="badge__dot"></span>待审核</span>
+                      <span class="badge" data-tone="red"><span class="badge__dot"></span>已逾期</span>
+                      <span class="badge" data-tone="blue"><span class="badge__dot"></span>新消息</span>
+                      <span class="badge" data-tone="neutral"><span class="badge__dot"></span>草稿</span>
+                      <span class="badge badge--solid" data-tone="brand"><svg class="icon" aria-hidden="true"><use href="#i-star"></use></svg>推荐</span>
+                      <span class="badge badge--outline" data-tone="blue">Beta</span>
+                      <span class="badge badge--lg" data-tone="green"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg>已发布</span>
+                    </div>
+                  </div>
+                  <div class="demo-group">
+                    <span class="demo-group__label">筛选标签 · 点击 × 移除</span>
+                    <div class="demo__row demo__row--gap-sm">
+                      <span class="chip is-active">已发布<span class="chip__count">42</span></span>
+                      <span class="chip">抖音<button class="chip__x" type="button" data-chip-remove aria-label="移除抖音"><svg class="icon" aria-hidden="true"><use href="#i-x"></use></svg></button></span>
+                      <span class="chip">视频素材<button class="chip__x" type="button" data-chip-remove aria-label="移除视频素材"><svg class="icon" aria-hidden="true"><use href="#i-x"></use></svg></button></span>
+                      <span class="chip">近 7 天<button class="chip__x" type="button" data-chip-remove aria-label="移除近 7 天"><svg class="icon" aria-hidden="true"><use href="#i-x"></use></svg></button></span>
+                    </div>
+                  </div>
+                  <div class="demo-group">
+                    <span class="demo-group__label">标签 Tag 与状态点</span>
+                    <div class="demo__row demo__row--gap-sm">
+                      <span class="tag"><svg class="icon" aria-hidden="true"><use href="#i-target"></use></svg>高转化</span>
+                      <span class="tag tag--soft" data-tone="gold"><svg class="icon" aria-hidden="true"><use href="#i-sparkles"></use></svg>重点计划</span>
+                      <span class="tag tag--soft" data-tone="green"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg>已同步</span>
+                      <span class="status" data-tone="green"><span class="status__dot status__dot--pulse"></span>在线</span>
+                      <span class="status" data-tone="gold"><span class="status__dot"></span>同步中</span>
+                      <span class="status" data-tone="red"><span class="status__dot"></span>需关注</span>
+                      <span class="status" data-tone="neutral"><span class="status__dot"></span>离线</span>
+                    </div>
+                  </div>
+                  <div class="demo__divider"></div>
+                  <div class="demo__row demo__row--between">
+                    <div class="demo__row demo__row--gap-sm">
+                      <span class="avatar avatar--sm avatar--round" data-tone="brand">林</span>
+                      <span class="avatar avatar--round" data-tone="blue">周</span>
+                      <span class="avatar avatar--round avatar--solid" data-tone="pink">苏</span>
+                      <span class="avatar avatar--lg avatar--round" data-tone="green">陈<span class="avatar__status"></span></span>
+                      <span class="avatar avatar--xl" data-tone="gold">许</span>
+                    </div>
+                    <div class="avatar-stack" aria-label="项目成员">
+                      <span class="avatar avatar--sm avatar--round" data-tone="brand">林</span>
+                      <span class="avatar avatar--sm avatar--round" data-tone="blue">周</span>
+                      <span class="avatar avatar--sm avatar--round" data-tone="pink">苏</span>
+                      <span class="avatar avatar--sm avatar--round" data-tone="green">陈</span>
+                      <span class="avatar-stack__more">+6</span>
+                    </div>
+                  </div>
+                </div>
+              </article>
+            </div>
+          </section>
+
+          <!-- ======================= 04 导航 ======================= -->
+          <section class="comp-section" id="navigation" aria-labelledby="navigation-title">
+            <header class="comp-head">
+              <div class="comp-head__main">
+                <span class="comp-no">04</span>
+                <div>
+                  <h2 class="comp-title" id="navigation-title">导航与层级 Navigation</h2>
+                  <p class="comp-sub">标签页切换内容视图，面包屑说明“我在哪”，步骤条展示“走到哪”，分页承接长列表。</p>
+                </div>
+              </div>
+              <span class="comp-count">3 组示例</span>
+            </header>
+
+            <div class="demo-grid">
+              <article class="demo demo--full">
+                <header class="demo__head">
+                  <div>
+                    <h3 class="demo__title">标签页 Tabs</h3>
+                    <p class="demo__desc">下划线标签页用于页面级视图切换；胶囊标签页用于局部筛选。支持方向键切换。</p>
+                  </div>
+                  <span class="demo__meta">click / ← →</span>
+                </header>
+                <div class="demo__stage">
+                  <div class="tabs" data-tabs="demo-tabs" role="tablist" aria-label="项目视图">
+                    <button class="tab is-active" type="button" role="tab" id="dtab-overview" aria-selected="true" aria-controls="dpanel-overview" data-tab="overview">
+                      <svg class="icon" aria-hidden="true"><use href="#i-pie"></use></svg>概览
+                    </button>
+                    <button class="tab" type="button" role="tab" id="dtab-assets" aria-selected="false" aria-controls="dpanel-assets" data-tab="assets" tabindex="-1">
+                      素材<span class="tab__count">12</span>
+                    </button>
+                    <button class="tab" type="button" role="tab" id="dtab-activity" aria-selected="false" aria-controls="dpanel-activity" data-tab="activity" tabindex="-1">
+                      动态<span class="tab__count">3</span>
+                    </button>
+                    <button class="tab" type="button" role="tab" id="dtab-settings" aria-selected="false" aria-controls="dpanel-settings" data-tab="settings" tabindex="-1">
+                      <svg class="icon" aria-hidden="true"><use href="#i-sliders"></use></svg>设置
+                    </button>
+                  </div>
+
+                  <div class="tab-panel is-active" role="tabpanel" id="dpanel-overview" aria-labelledby="dtab-overview" data-tab-group="demo-tabs" data-tab-panel="overview">
+                    <div class="demo__row demo__row--between" style="gap:14px; flex-wrap:wrap">
+                      <div class="card card--tone" data-tone="brand" style="padding:14px 16px; border-radius:14px; flex:1 1 260px">
+                        <span class="card__eyebrow">Campaign Overview</span>
+                        <div style="font-size:14px; font-weight:700; color:var(--ink-900); letter-spacing:-.015em">春日气泡水 · 新品推广计划</div>
+                        <p style="margin-top:4px; font-size:12px; color:var(--text-tertiary); line-height:1.6">已发布 84 条内容，完成率 100.00%，当前投产 ROI 为 4.08。</p>
+                      </div>
+                      <div class="demo__row demo__row--gap-sm">
+                        <span class="badge" data-tone="green"><span class="badge__dot"></span>进行中</span>
+                        <span class="tag"><svg class="icon" aria-hidden="true"><use href="#i-calendar"></use></svg>05.06 – 06.15</span>
+                        <span class="tag"><svg class="icon" aria-hidden="true"><use href="#i-users"></use></svg>6 人协作</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="tab-panel" role="tabpanel" id="dpanel-assets" aria-labelledby="dtab-assets" data-tab-group="demo-tabs" data-tab-panel="assets" hidden>
+                    <div class="card" style="padding:14px 16px; border-radius:14px">
+                      <div class="demo__row demo__row--between" style="margin-bottom:10px">
+                        <b style="font-size:13px; color:var(--ink-900)">已加入计划的素材</b>
+                        <span class="badge" data-tone="green">8 个已过审</span>
+                      </div>
+                      <div class="demo__row demo__row--gap-sm">
+                        <span class="tag"><svg class="icon" aria-hidden="true"><use href="#i-image"></use></svg>夏日气泡水 · 15s</span>
+                        <span class="tag"><svg class="icon" aria-hidden="true"><use href="#i-image"></use></svg>通勤包开箱</span>
+                        <span class="tag"><svg class="icon" aria-hidden="true"><use href="#i-image"></use></svg>早八人早餐</span>
+                        <span class="tag tag--soft" data-tone="gold"><svg class="icon" aria-hidden="true"><use href="#i-clock"></use></svg>还有 4 个审核中</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="tab-panel" role="tabpanel" id="dpanel-activity" aria-labelledby="dtab-activity" data-tab-group="demo-tabs" data-tab-panel="activity" hidden>
+                    <div class="card" style="padding:14px 16px; border-radius:14px">
+                      <div class="timeline">
+                        <div class="timeline__item">
+                          <span class="timeline__dot" data-tone="brand"></span>
+                          <div class="timeline__title"><b>林夏</b> 调整了投放预算，增加 ¥2,000</div>
+                          <div class="timeline__meta">5 分钟前 · 预算</div>
+                        </div>
+                        <div class="timeline__item">
+                          <span class="timeline__dot" data-tone="green"></span>
+                          <div class="timeline__title"><b>周予</b> 通过了 3 个素材的审核</div>
+                          <div class="timeline__meta">27 分钟前 · 素材</div>
+                        </div>
+                        <div class="timeline__item">
+                          <span class="timeline__dot" data-tone="gold"></span>
+                          <div class="timeline__title"><b>系统</b> 生成了本周经营摘要</div>
+                          <div class="timeline__meta">1 小时前 · 自动任务</div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="tab-panel" role="tabpanel" id="dpanel-settings" aria-labelledby="dtab-settings" data-tab-group="demo-tabs" data-tab-panel="settings" hidden>
+                    <div class="card" style="padding:14px 16px; border-radius:14px">
+                      <div class="switch-row" style="border-bottom:0; padding:0">
+                        <div>
+                          <div class="switch-row__title">自动发布已开启</div>
+                          <div class="switch-row__desc">审核通过后按计划时间发布，时区 Asia/Shanghai。</div>
+                        </div>
+                        <span class="badge" data-tone="green"><span class="badge__dot"></span>运行中</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="demo__divider"></div>
+                  <div class="demo-group">
+                    <span class="demo-group__label">胶囊标签页</span>
+                    <div class="demo__row demo__row--between">
+                      <div class="tabs tabs--pill" data-tabs="pill-demo" role="tablist" aria-label="素材类型">
+                        <button class="tab is-active" type="button" role="tab" aria-selected="true" data-tab="all">全部</button>
+                        <button class="tab" type="button" role="tab" aria-selected="false" data-tab="video">视频</button>
+                        <button class="tab" type="button" role="tab" aria-selected="false" data-tab="post">图文</button>
+                      </div>
+                      <span class="demo__note">与分段控制的区别：标签页切换的是内容区域。</span>
+                    </div>
+                  </div>
+                </div>
+              </article>
+
+              <article class="demo demo--full">
+                <header class="demo__head">
+                  <div>
+                    <h3 class="demo__title">面包屑与分页</h3>
+                    <p class="demo__desc">面包屑层级不超过 4 级；完整分页用于数据表格，紧凑分页用于卡片列表。</p>
+                  </div>
+                  <span class="demo__meta">clickable</span>
+                </header>
+                <div class="demo__stage">
+                  <div class="demo__grid-2">
+                    <div class="demo-group">
+                      <span class="demo-group__label">面包屑 Breadcrumbs</span>
+                      <nav class="breadcrumbs" aria-label="面包屑示例一">
+                        <span>工作台</span>
+                        <svg class="icon" aria-hidden="true"><use href="#i-chevron-right"></use></svg>
+                        <span>项目</span>
+                        <svg class="icon" aria-hidden="true"><use href="#i-chevron-right"></use></svg>
+                        <span>春日气泡水推广</span>
+                        <svg class="icon" aria-hidden="true"><use href="#i-chevron-right"></use></svg>
+                        <span class="breadcrumbs__current">概览</span>
+                      </nav>
+                      <nav class="breadcrumbs" aria-label="面包屑示例二" style="margin-top:12px">
+                        <svg class="icon" aria-hidden="true"><use href="#i-home"></use></svg>
+                        <span>首页</span>
+                        <svg class="icon" aria-hidden="true"><use href="#i-chevron-right"></use></svg>
+                        <span class="breadcrumbs__current">素材库</span>
+                      </nav>
+                      <p class="demo__note" style="margin-top:12px">当前页用加粗墨色标识，不使用链接样式；上级页面保持可点击。</p>
+                    </div>
+                    <div class="demo-group">
+                      <span class="demo-group__label">分页 Pagination</span>
+                      <div class="demo__col">
+                        <nav class="pagination" data-pagination aria-label="完整分页">
+                          <button class="page-btn" type="button" data-page-prev aria-label="上一页" disabled><svg class="icon" aria-hidden="true"><use href="#i-chevron-left"></use></svg></button>
+                          <button class="page-btn is-active" type="button" data-page="1" aria-current="page">1</button>
+                          <button class="page-btn" type="button" data-page="2">2</button>
+                          <button class="page-btn" type="button" data-page="3">3</button>
+                          <span class="page-ellipsis">…</span>
+                          <button class="page-btn" type="button" data-page="8">8</button>
+                          <button class="page-btn" type="button" data-page-next aria-label="下一页"><svg class="icon" aria-hidden="true"><use href="#i-chevron-right"></use></svg></button>
+                        </nav>
+                        <nav class="pagination" data-pagination="simple" data-current-page="2" data-page-count="12" aria-label="紧凑分页">
+                          <button class="page-btn" type="button" data-page-prev aria-label="上一页"><svg class="icon" aria-hidden="true"><use href="#i-chevron-left"></use></svg></button>
+                          <span class="demo__note u-num" data-pagination-label style="padding:0 6px">第 2 / 12 页</span>
+                          <button class="page-btn" type="button" data-page-next aria-label="下一页"><svg class="icon" aria-hidden="true"><use href="#i-chevron-right"></use></svg></button>
+                        </nav>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </article>
+
+              <article class="demo demo--full">
+                <header class="demo__head">
+                  <div>
+                    <h3 class="demo__title">步骤条 Steps</h3>
+                    <p class="demo__desc">已完成步骤使用柔光底与勾选图标，当前步骤使用品牌渐变光晕，后续步骤保持纸白。</p>
+                  </div>
+                  <span class="demo__meta">4 steps</span>
+                </header>
+                <div class="demo__stage">
+                  <div class="steps" role="list" aria-label="投放计划进度">
+                    <div class="step is-done" role="listitem">
+                      <span class="step__dot"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></span>
+                      <div class="step__body">
+                        <span class="step__title">确认目标</span>
+                        <span class="step__desc">已确认预算与人群</span>
+                      </div>
+                      <span class="step__line"></span>
+                    </div>
+                    <div class="step is-done" role="listitem">
+                      <span class="step__dot"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></span>
+                      <div class="step__body">
+                        <span class="step__title">制作素材</span>
+                        <span class="step__desc">12 个素材已过审</span>
+                      </div>
+                      <span class="step__line"></span>
+                    </div>
+                    <div class="step is-active" role="listitem" aria-current="step">
+                      <span class="step__dot">3</span>
+                      <div class="step__body">
+                        <span class="step__title">投放测试</span>
+                        <span class="step__desc">当前阶段 · 预计 2 天</span>
+                      </div>
+                      <span class="step__line"></span>
+                    </div>
+                    <div class="step" role="listitem">
+                      <span class="step__dot">4</span>
+                      <div class="step__body">
+                        <span class="step__title">放量复盘</span>
+                        <span class="step__desc">根据 ROI 调整预算</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </article>
+            </div>
+          </section>
+
+          <!-- ======================= 05 数据展示 ======================= -->
+          <section class="comp-section" id="data" aria-labelledby="data-title">
+            <header class="comp-head">
+              <div class="comp-head__main">
+                <span class="comp-no">05</span>
+                <div>
+                  <h2 class="comp-title" id="data-title">数据展示 Data</h2>
+                  <p class="comp-sub">柔光渐层从大屏 KPI 卡片出发：六种语义色相、同色系图标徽章、155° 柔光底，让数据清晰、层次柔和不抢眼。</p>
+                </div>
+              </div>
+              <span class="comp-count">4 组示例</span>
+            </header>
+
+            <div class="demo-grid">
+              <!-- 6 张经典 KPI -->
+              <article class="demo demo--full">
+                <header class="demo__head">
+                  <div>
+                    <h3 class="demo__title">柔光 KPI 卡片</h3>
+                    <p class="demo__desc">六张原始大屏指标卡：整体消耗、整体成交金额、净成交金额、投产 ROI（鎏金高亮）、24h 退款率与有效素材。</p>
+                  </div>
+                  <span class="demo__meta">origin · 6 tones</span>
+                </header>
+                <div class="demo__stage">
+                  <div class="kpi-grid kpi-grid--6">
+                    <div class="kpi" data-tone="brand">
+                      <div class="kpi__top">
+                        <span class="kpi__label">整体消耗</span>
+                        <span class="kpi__icon"><svg class="icon" aria-hidden="true"><use href="#i-card"></use></svg></span>
+                      </div>
+                      <div class="kpi__value">¥1,945.93</div>
+                      <div class="kpi__note">素材交易明细合计</div>
+                    </div>
+                    <div class="kpi" data-tone="blue">
+                      <div class="kpi__top">
+                        <span class="kpi__label">整体成交金额</span>
+                        <span class="kpi__icon"><svg class="icon" aria-hidden="true"><use href="#i-trending-up"></use></svg></span>
+                      </div>
+                      <div class="kpi__value">¥7,948.80</div>
+                      <div class="kpi__note">Top 10 素材贡献 63.00%</div>
+                    </div>
+                    <div class="kpi" data-tone="green">
+                      <div class="kpi__top">
+                        <span class="kpi__label">净成交金额</span>
+                        <span class="kpi__icon"><svg class="icon" aria-hidden="true"><use href="#i-wallet"></use></svg></span>
+                      </div>
+                      <div class="kpi__value">¥7,741.65</div>
+                      <div class="kpi__note">退款 ¥207.15（2.61%）</div>
+                    </div>
+                    <div class="kpi kpi--hl" data-tone="gold">
+                      <div class="kpi__top">
+                        <span class="kpi__label">投产 ROI</span>
+                        <span class="kpi__icon"><svg class="icon" aria-hidden="true"><use href="#i-target"></use></svg></span>
+                      </div>
+                      <div class="kpi__value">4.08</div>
+                      <div class="kpi__note">整体成交 ÷ 整体消耗 · 不扣退款</div>
+                    </div>
+                    <div class="kpi" data-tone="red">
+                      <div class="kpi__top">
+                        <span class="kpi__label">24h 退款率</span>
+                        <span class="kpi__icon"><svg class="icon" aria-hidden="true"><use href="#i-refresh"></use></svg></span>
+                      </div>
+                      <div class="kpi__value">3.60%</div>
+                      <div class="kpi__note">24h 净成交 ¥7,662.33</div>
+                    </div>
+                    <div class="kpi" data-tone="pink">
+                      <div class="kpi__top">
+                        <span class="kpi__label">有效素材</span>
+                        <span class="kpi__icon"><svg class="icon" aria-hidden="true"><use href="#i-layers"></use></svg></span>
+                      </div>
+                      <div class="kpi__value">121</div>
+                      <div class="kpi__note">有成交 64 个 · 零成交 57 个</div>
+                    </div>
+                  </div>
+                  <div class="demo__row demo__row--between">
+                    <p class="demo__note">数值 21–25px、字重 740，注释最多两行；悬停时卡片轻微上浮 2px。</p>
+                    <div class="demo__row demo__row--gap-sm">
+                      <span class="badge badge--outline" data-tone="gold">金色高亮核心指标</span>
+                      <span class="badge badge--outline" data-tone="brand"><span class="badge__dot"></span>6 种语义色相</span>
+                    </div>
+                  </div>
+                </div>
+              </article>
+
+              <!-- 扩展指标卡 -->
+              <article class="demo demo--full">
+                <header class="demo__head">
+                  <div>
+                    <h3 class="demo__title">扩展指标卡</h3>
+                    <p class="demo__desc">在 KPI 基础上加入迷你趋势图、圆环进度与柱状分布，适合放入看板与周报摘要。</p>
+                  </div>
+                  <span class="demo__meta">spark / ring / bars</span>
+                </header>
+                <div class="demo__stage">
+                  <div class="demo__grid-3">
+                    <div class="kpi-ext" data-tone="blue">
+                      <div class="kpi-ext__top">
+                        <div>
+                          <span class="kpi-ext__label">近 7 天净成交</span>
+                          <div class="kpi-ext__value" style="margin-top:6px">¥36,820<small>+12.4%</small></div>
+                        </div>
+                        <span class="kpi__icon"><svg class="icon" aria-hidden="true"><use href="#i-trending-up"></use></svg></span>
+                      </div>
+                      <svg class="kpi-ext__spark" viewBox="0 0 220 54" preserveAspectRatio="none" aria-hidden="true">
+                        <defs>
+                          <linearGradient id="extSparkBlue" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0%" class="svg-stop-blue-a" stop-opacity=".28"></stop>
+                            <stop offset="100%" class="svg-stop-blue-a" stop-opacity="0"></stop>
+                          </linearGradient>
+                        </defs>
+                        <path class="kpi-ext__spark-area" d="M0 44 C18 42 28 34 46 36 C64 38 74 24 94 27 C114 30 126 18 146 20 C166 22 184 10 220 8 L220 54 L0 54 Z" fill="url(#extSparkBlue)"></path>
+                        <path class="svg-blue-line kpi-ext__spark-line" d="M0 44 C18 42 28 34 46 36 C64 38 74 24 94 27 C114 30 126 18 146 20 C166 22 184 10 220 8" fill="none" stroke-width="2.4" stroke-linecap="round"></path>
+                        <circle class="svg-point-blue kpi-ext__spark-dot" cx="220" cy="8" r="4" stroke-width="2.2"></circle>
+                      </svg>
+                      <div class="kpi-ext__bottom">
+                        <span>较上周 +¥4,062</span>
+                        <span class="kpi__delta" data-tone="green"><svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg>12.4%</span>
+                      </div>
+                    </div>
+
+                    <div class="kpi-ext" data-tone="green">
+                      <div class="kpi-ext__top">
+                        <span class="kpi-ext__label">目标完成度</span>
+                        <span class="kpi__icon"><svg class="icon" aria-hidden="true"><use href="#i-check-circle"></use></svg></span>
+                      </div>
+                      <div class="kpi-ext__ring-row">
+                        <div class="ring" role="img" aria-label="目标完成度 82%">
+                          <svg viewBox="0 0 112 112" aria-hidden="true">
+                            <defs>
+                              <linearGradient id="ringExtGreen" x1="0" y1="0" x2="1" y2="1">
+                                <stop offset="0%" class="svg-stop-green-a"></stop>
+                                <stop offset="100%" class="svg-stop-green-b"></stop>
+                              </linearGradient>
+                            </defs>
+                            <circle class="ring__track" cx="56" cy="56" r="44"></circle>
+                            <circle class="ring__bar" cx="56" cy="56" r="44" stroke="url(#ringExtGreen)" stroke-dasharray="276.5" stroke-dashoffset="49.8"></circle>
+                          </svg>
+                          <span class="ring__value">82%<small>完成度</small></span>
+                        </div>
+                        <div class="kpi-ext__ring-copy">
+                          <b><span data-countup data-target="69">69</span> / <span data-countup data-target="84">84</span> 条已发布</b>
+                          <span>距离本周目标还差 15 条，按当前节奏预计周五达成。</span>
+                        </div>
+                      </div>
+                      <div class="kpi-ext__bottom">
+                        <span>今日已发布 84 条</span>
+                        <span class="badge" data-tone="green"><span class="badge__dot"></span>达标</span>
+                      </div>
+                    </div>
+
+                    <div class="kpi-ext" data-tone="gold">
+                      <div class="kpi-ext__top">
+                        <div>
+                          <span class="kpi-ext__label">预算使用</span>
+                          <div class="kpi-ext__value" style="margin-top:6px">72%<small>剩余 ¥8.4k</small></div>
+                        </div>
+                        <span class="kpi__icon"><svg class="icon" aria-hidden="true"><use href="#i-wallet"></use></svg></span>
+                      </div>
+                      <div class="bar-chart" aria-hidden="true">
+                        <i style="--h:38%"></i><i style="--h:52%"></i><i style="--h:46%"></i><i style="--h:64%"></i><i style="--h:58%"></i><i style="--h:76%"></i><i style="--h:70%"></i><i style="--h:88%"></i><i style="--h:72%" class="is-muted"></i><i style="--h:64%" class="is-muted"></i>
+                      </div>
+                      <div class="kpi-ext__bottom">
+                        <span>按日匀速消耗</span>
+                        <span>日均 ¥2.8k</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </article>
+
+              <!-- 数据表格 -->
+              <article class="demo demo--full">
+                <header class="demo__head">
+                  <div>
+                    <h3 class="demo__title">数据表格</h3>
+                    <p class="demo__desc">支持全选 / 半选、行选择与实时搜索。输入关键词试试，例如「气泡水」或「小红书」。</p>
+                  </div>
+                  <span class="demo__meta">select / search</span>
+                </header>
+                <div class="demo__stage demo__stage--flush" data-table-root>
+                  <div class="table-demo-head">
+                    <div class="table-demo-head__title">
+                      <b>素材表现明细</b>
+                      <span>共 5 条示例数据 · 点击表头可全选</span>
+                    </div>
+                    <div class="table-demo-search search-box">
+                      <svg class="input__icon icon" aria-hidden="true"><use href="#i-search"></use></svg>
+                      <input class="input" type="search" data-table-search placeholder="搜索素材或平台…" aria-label="搜索素材">
+                    </div>
+                  </div>
+                  <div class="table-wrap">
+                    <table class="table" data-filter-table>
+                      <thead>
+                        <tr>
+                          <th class="col-check"><input class="check__input" type="checkbox" data-check-all aria-label="全选素材"><span class="check__box" aria-hidden="true"><svg class="check__mark" viewBox="0 0 16 16" aria-hidden="true"><path class="check__tick" d="M3.4 8.5l2.9 2.9 6.3-6.5"/><path class="check__dash" d="M4.2 8h7.6"/></svg></span></th>
+                          <th>素材</th>
+                          <th>平台</th>
+                          <th>状态</th>
+                          <th class="num">消耗</th>
+                          <th class="num">ROI</th>
+                          <th class="num">成交金额</th>
+                          <th class="col-actions"><span class="sr-only">操作</span></th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr data-status="published" data-search="夏日气泡水 15s 种草 S-0241 视频 抖音 已发布">
+                          <td class="col-check"><input class="check__input" type="checkbox" data-row-check aria-label="选择 夏日气泡水"><span class="check__box" aria-hidden="true"><svg class="check__mark" viewBox="0 0 16 16" aria-hidden="true"><path class="check__tick" d="M3.4 8.5l2.9 2.9 6.3-6.5"/><path class="check__dash" d="M4.2 8h7.6"/></svg></span></td>
+                          <td>
+                            <div class="cell-main">
+                              <span class="thumb" data-tone="brand"><svg class="icon" aria-hidden="true"><use href="#i-image"></use></svg></span>
+                              <div><span class="cell-title">夏日气泡水 · 15s 种草</span><span class="cell-sub">S-0241 · 05-24 发布</span></div>
+                            </div>
+                          </td>
+                          <td><span class="tag">抖音</span></td>
+                          <td><span class="badge" data-tone="green"><span class="badge__dot"></span>已发布</span></td>
+                          <td class="num">¥420.00</td>
+                          <td class="num"><b style="color:var(--ink-900)">5.12</b></td>
+                          <td class="num">¥2,150.40</td>
+                          <td class="col-actions"><button class="icon-btn icon-btn--sm" type="button" aria-label="更多操作"><svg class="icon" aria-hidden="true"><use href="#i-more-horizontal"></use></svg></button></td>
+                        </tr>
+                        <tr data-status="published" data-search="通勤包里有什么 开箱 S-0238 图文 小红书 已发布">
+                          <td class="col-check"><input class="check__input" type="checkbox" data-row-check aria-label="选择 通勤包里有什么"><span class="check__box" aria-hidden="true"><svg class="check__mark" viewBox="0 0 16 16" aria-hidden="true"><path class="check__tick" d="M3.4 8.5l2.9 2.9 6.3-6.5"/><path class="check__dash" d="M4.2 8h7.6"/></svg></span></td>
+                          <td>
+                            <div class="cell-main">
+                              <span class="thumb" data-tone="blue"><svg class="icon" aria-hidden="true"><use href="#i-image"></use></svg></span>
+                              <div><span class="cell-title">通勤包里有什么 · 开箱</span><span class="cell-sub">S-0238 · 05-23 发布</span></div>
+                            </div>
+                          </td>
+                          <td><span class="tag">小红书</span></td>
+                          <td><span class="badge" data-tone="green"><span class="badge__dot"></span>已发布</span></td>
+                          <td class="num">¥286.50</td>
+                          <td class="num"><b style="color:var(--ink-900)">4.38</b></td>
+                          <td class="num">¥1,254.87</td>
+                          <td class="col-actions"><button class="icon-btn icon-btn--sm" type="button" aria-label="更多操作"><svg class="icon" aria-hidden="true"><use href="#i-more-horizontal"></use></svg></button></td>
+                        </tr>
+                        <tr data-status="review" data-search="早八人的早餐 场景 S-0235 视频 视频号 审核中">
+                          <td class="col-check"><input class="check__input" type="checkbox" data-row-check aria-label="选择 早八人的早餐"><span class="check__box" aria-hidden="true"><svg class="check__mark" viewBox="0 0 16 16" aria-hidden="true"><path class="check__tick" d="M3.4 8.5l2.9 2.9 6.3-6.5"/><path class="check__dash" d="M4.2 8h7.6"/></svg></span></td>
+                          <td>
+                            <div class="cell-main">
+                              <span class="thumb" data-tone="gold"><svg class="icon" aria-hidden="true"><use href="#i-image"></use></svg></span>
+                              <div><span class="cell-title">早八人的早餐 · 场景</span><span class="cell-sub">S-0235 · 审核中</span></div>
+                            </div>
+                          </td>
+                          <td><span class="tag">视频号</span></td>
+                          <td><span class="badge" data-tone="gold"><span class="badge__dot"></span>审核中</span></td>
+                          <td class="num">¥150.00</td>
+                          <td class="num"><b style="color:var(--ink-900)">3.26</b></td>
+                          <td class="num">¥489.00</td>
+                          <td class="col-actions"><button class="icon-btn icon-btn--sm" type="button" aria-label="更多操作"><svg class="icon" aria-hidden="true"><use href="#i-more-horizontal"></use></svg></button></td>
+                        </tr>
+                        <tr data-status="draft" data-search="周末露营清单 合集 S-0229 图文 小红书 草稿">
+                          <td class="col-check"><input class="check__input" type="checkbox" data-row-check aria-label="选择 周末露营清单"><span class="check__box" aria-hidden="true"><svg class="check__mark" viewBox="0 0 16 16" aria-hidden="true"><path class="check__tick" d="M3.4 8.5l2.9 2.9 6.3-6.5"/><path class="check__dash" d="M4.2 8h7.6"/></svg></span></td>
+                          <td>
+                            <div class="cell-main">
+                              <span class="thumb" data-tone="neutral"><svg class="icon" aria-hidden="true"><use href="#i-image"></use></svg></span>
+                              <div><span class="cell-title">周末露营清单 · 合集</span><span class="cell-sub">S-0229 · 草稿</span></div>
+                            </div>
+                          </td>
+                          <td><span class="tag">小红书</span></td>
+                          <td><span class="badge" data-tone="neutral"><span class="badge__dot"></span>草稿</span></td>
+                          <td class="num" style="color:var(--text-tertiary)">—</td>
+                          <td class="num" style="color:var(--text-tertiary)">—</td>
+                          <td class="num" style="color:var(--text-tertiary)">—</td>
+                          <td class="col-actions"><button class="icon-btn icon-btn--sm" type="button" aria-label="更多操作"><svg class="icon" aria-hidden="true"><use href="#i-more-horizontal"></use></svg></button></td>
+                        </tr>
+                        <tr data-status="attention" data-search="敏感肌防晒 测评 S-0224 视频 抖音 需关注">
+                          <td class="col-check"><input class="check__input" type="checkbox" data-row-check aria-label="选择 敏感肌防晒"><span class="check__box" aria-hidden="true"><svg class="check__mark" viewBox="0 0 16 16" aria-hidden="true"><path class="check__tick" d="M3.4 8.5l2.9 2.9 6.3-6.5"/><path class="check__dash" d="M4.2 8h7.6"/></svg></span></td>
+                          <td>
+                            <div class="cell-main">
+                              <span class="thumb" data-tone="red"><svg class="icon" aria-hidden="true"><use href="#i-image"></use></svg></span>
+                              <div><span class="cell-title">敏感肌防晒 · 测评</span><span class="cell-sub">S-0224 · 退款率偏高</span></div>
+                            </div>
+                          </td>
+                          <td><span class="tag">抖音</span></td>
+                          <td><span class="badge" data-tone="red"><span class="badge__dot"></span>需关注</span></td>
+                          <td class="num">¥512.40</td>
+                          <td class="num"><b style="color:var(--red-deep)">2.14</b></td>
+                          <td class="num">¥1,096.54</td>
+                          <td class="col-actions"><button class="icon-btn icon-btn--sm" type="button" aria-label="更多操作"><svg class="icon" aria-hidden="true"><use href="#i-more-horizontal"></use></svg></button></td>
+                        </tr>
+                        <tr class="table-empty" data-empty-row hidden>
+                          <td colspan="8">
+                            <div class="table-empty__inner">
+                              <svg class="icon" aria-hidden="true"><use href="#i-search"></use></svg>
+                              <span>没有找到匹配的素材，试试其他关键词。</span>
+                            </div>
+                          </td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                  <div class="table-foot">
+                    <span>已选 <b data-selected-count style="color:var(--ink-900)">0</b> 项 · 显示 <b data-visible-count style="color:var(--ink-900)">5</b> 条</span>
+                    <div class="pagination" aria-label="表格分页">
+                      <button class="page-btn" type="button" aria-label="上一页" disabled><svg class="icon" aria-hidden="true"><use href="#i-chevron-left"></use></svg></button>
+                      <button class="page-btn is-active" type="button" aria-current="page">1</button>
+                      <button class="page-btn" type="button">2</button>
+                      <button class="page-btn" type="button">3</button>
+                      <button class="page-btn" type="button" aria-label="下一页"><svg class="icon" aria-hidden="true"><use href="#i-chevron-right"></use></svg></button>
+                    </div>
+                  </div>
+                </div>
+              </article>
+
+              <!-- 列表与时间线 -->
+              <article class="demo demo--full">
+                <header class="demo__head">
+                  <div>
+                    <h3 class="demo__title">列表与时间线</h3>
+                    <p class="demo__desc">列表承载对象，时间线承载事件；两者都使用一致的头像、徽章与三级文字层次。</p>
+                  </div>
+                  <span class="demo__meta">list / timeline</span>
+                </header>
+                <div class="demo__stage">
+                  <div class="demo__grid-2">
+                    <div class="card" style="padding:16px; border-radius:16px">
+                      <div class="card__head" style="margin-bottom:12px">
+                        <div>
+                          <div class="card__title"><svg class="icon" aria-hidden="true"><use href="#i-users"></use></svg>团队成员</div>
+                          <p class="card__desc">灵犀工作室 · 6 人协作中</p>
+                        </div>
+                        <button class="btn btn--outline btn--sm" type="button" data-toast-title="邀请链接已复制" data-toast-message="把链接发给队友即可加入工作区。" data-toast-tone="brand">
+                          <svg class="icon" aria-hidden="true"><use href="#i-plus"></use></svg>邀请
+                        </button>
+                      </div>
+                      <div class="list">
+                        <div class="list-item">
+                          <span class="avatar avatar--round avatar--solid" data-tone="brand">林</span>
+                          <div class="list-item__body">
+                            <div class="list-item__title"><span>林夏</span><span class="badge badge--outline" data-tone="brand">管理员</span></div>
+                            <div class="list-item__desc">投放策略 · linxia@luma.app</div>
+                          </div>
+                          <span class="list-item__meta">在线</span>
+                        </div>
+                        <div class="list-item">
+                          <span class="avatar avatar--round" data-tone="blue">周</span>
+                          <div class="list-item__body">
+                            <div class="list-item__title"><span>周予</span><span class="badge badge--outline" data-tone="blue">编辑者</span></div>
+                            <div class="list-item__desc">内容制作 · zhouyu@luma.app</div>
+                          </div>
+                          <span class="list-item__meta">12 分钟前</span>
+                        </div>
+                        <div class="list-item">
+                          <span class="avatar avatar--round" data-tone="pink">苏</span>
+                          <div class="list-item__body">
+                            <div class="list-item__title"><span>苏禾</span><span class="badge badge--outline" data-tone="neutral">访客</span></div>
+                            <div class="list-item__desc">数据分析 · suhe@luma.app</div>
+                          </div>
+                          <span class="list-item__meta">昨天</span>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="card" style="padding:16px; border-radius:16px">
+                      <div class="card__head" style="margin-bottom:14px">
+                        <div>
+                          <div class="card__title"><svg class="icon" aria-hidden="true"><use href="#i-activity"></use></svg>最近动态</div>
+                          <p class="card__desc">项目内最近 24 小时的关键变化</p>
+                        </div>
+                        <button class="btn btn--link btn--sm" type="button" data-toast-title="已展开全部动态" data-toast-message="演示环境：这里会加载更早的活动记录。" data-toast-tone="brand">查看全部</button>
+                      </div>
+                      <div class="timeline">
+                        <div class="timeline__item">
+                          <span class="timeline__dot" data-tone="brand"></span>
+                          <div class="timeline__title"><b>林夏</b> 更新了「春日气泡水」的投放预算</div>
+                          <div class="timeline__meta">5 分钟前 · 预算 +¥2,000</div>
+                        </div>
+                        <div class="timeline__item">
+                          <span class="timeline__dot" data-tone="green"></span>
+                          <div class="timeline__title"><b>周予</b> 通过了 3 个素材的审核</div>
+                          <div class="timeline__meta">27 分钟前 · 内容审核</div>
+                        </div>
+                        <div class="timeline__item">
+                          <span class="timeline__dot" data-tone="gold"></span>
+                          <div class="timeline__title"><b>系统</b> 生成了本周经营摘要</div>
+                          <div class="timeline__meta">1 小时前 · 自动任务</div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </article>
+            </div>
+          </section>
+
+          <!-- ======================= 06 反馈提示 ======================= -->
+          <section class="comp-section" id="feedback" aria-labelledby="feedback-title">
+            <header class="comp-head">
+              <div class="comp-head__main">
+                <span class="comp-no">06</span>
+                <div>
+                  <h2 class="comp-title" id="feedback-title">反馈提示 Feedback</h2>
+                  <p class="comp-sub">提示条用于页面内持续信息，Toast 用于瞬时操作结果，进度与加载用于等待过程。</p>
+                </div>
+              </div>
+              <span class="comp-count">3 组示例</span>
+            </header>
+
+            <div class="demo-grid">
+              <article class="demo demo--full">
+                <header class="demo__head">
+                  <div>
+                    <h3 class="demo__title">提示条 Alert</h3>
+                    <p class="demo__desc">四种语义提示，带图标底座、柔光底与关闭按钮；点击 × 可移除任意一条。</p>
+                  </div>
+                  <span class="demo__meta">4 tones · dismissible</span>
+                </header>
+                <div class="demo__stage">
+                  <div class="demo__grid-2">
+                    <div class="alert" data-tone="blue" role="status">
+                      <span class="alert__icon"><svg class="icon" aria-hidden="true"><use href="#i-info"></use></svg></span>
+                      <div class="alert__body">
+                        <div class="alert__title">数据将于今晚 23:00 例行同步</div>
+                        <div class="alert__desc">期间看板数据可能延迟约 5 分钟，不影响已发布内容。</div>
+                        <div class="alert__actions">
+                          <button class="btn btn--link btn--sm" type="button" data-toast-title="维护公告" data-toast-message="本次同步预计持续 10 分钟，完成后会自动刷新看板。" data-toast-tone="blue">查看维护公告</button>
+                        </div>
+                      </div>
+                      <button class="alert__close" type="button" data-dismiss aria-label="关闭提示"><svg class="icon" aria-hidden="true"><use href="#i-x"></use></svg></button>
+                    </div>
+
+                    <div class="alert" data-tone="green" role="status">
+                      <span class="alert__icon"><svg class="icon" aria-hidden="true"><use href="#i-check-circle"></use></svg></span>
+                      <div class="alert__body">
+                        <div class="alert__title">素材已通过审核</div>
+                        <div class="alert__desc">「夏日气泡水 · 15s 种草」已加入今日发布队列。</div>
+                      </div>
+                      <button class="alert__close" type="button" data-dismiss aria-label="关闭提示"><svg class="icon" aria-hidden="true"><use href="#i-x"></use></svg></button>
+                    </div>
+
+                    <div class="alert" data-tone="gold" role="status">
+                      <span class="alert__icon"><svg class="icon" aria-hidden="true"><use href="#i-alert-triangle"></use></svg></span>
+                      <div class="alert__body">
+                        <div class="alert__title">预算消耗已达到 80%</div>
+                        <div class="alert__desc">按当前速度，预计 4 小时后耗尽本周预算。</div>
+                        <div class="alert__actions">
+                          <button class="btn btn--gold btn--sm" type="button" data-toast-title="预算面板已打开" data-toast-message="演示环境：这里会打开预算调整面板。" data-toast-tone="gold">调整预算</button>
+                        </div>
+                      </div>
+                      <button class="alert__close" type="button" data-dismiss aria-label="关闭提示"><svg class="icon" aria-hidden="true"><use href="#i-x"></use></svg></button>
+                    </div>
+
+                    <div class="alert" data-tone="red" role="alert">
+                      <span class="alert__icon"><svg class="icon" aria-hidden="true"><use href="#i-alert-circle"></use></svg></span>
+                      <div class="alert__body">
+                        <div class="alert__title">检测到 3 条异常退款</div>
+                        <div class="alert__desc">退款率高于近 30 日均值，请检查「敏感肌防晒」的落地页。</div>
+                        <div class="alert__actions">
+                          <button class="btn btn--link btn--sm" type="button" data-toast-title="退款明细" data-toast-message="演示环境：这里会打开 3 条异常退款的明细面板。" data-toast-tone="red">查看明细</button>
+                        </div>
+                      </div>
+                      <button class="alert__close" type="button" data-dismiss aria-label="关闭提示"><svg class="icon" aria-hidden="true"><use href="#i-x"></use></svg></button>
+                    </div>
+                  </div>
+                </div>
+              </article>
+
+              <article class="demo">
+                <header class="demo__head">
+                  <div>
+                    <h3 class="demo__title">轻提示 Toast</h3>
+                    <p class="demo__desc">点击按钮触发真实 Toast：默认出现在右上角，4.2 秒后自动消失，最多同时堆叠 4 条。</p>
+                  </div>
+                  <span class="demo__meta">live</span>
+                </header>
+                <div class="demo__stage">
+                  <div class="demo__row">
+                    <button class="btn btn--outline" type="button" data-tone="green" data-toast-tone="green" data-toast-title="保存成功" data-toast-message="投放计划已更新并同步到 3 个账号。">
+                      <svg class="icon" aria-hidden="true"><use href="#i-check-circle"></use></svg>成功提示
+                    </button>
+                    <button class="btn btn--outline" type="button" data-tone="blue" data-toast-tone="blue" data-toast-title="新版本已就绪" data-toast-message="v1.2 新增了定时发布与素材去重。">
+                      <svg class="icon" aria-hidden="true"><use href="#i-info"></use></svg>信息提示
+                    </button>
+                    <button class="btn btn--outline" type="button" data-tone="gold" data-toast-tone="gold" data-toast-title="预算即将耗尽" data-toast-message="本周预算剩余 12%，建议及时补充。">
+                      <svg class="icon" aria-hidden="true"><use href="#i-alert-triangle"></use></svg>提醒提示
+                    </button>
+                    <button class="btn btn--outline" type="button" data-tone="red" data-toast-tone="red" data-toast-title="同步失败" data-toast-message="网络超时，请稍后重试或检查账号授权。">
+                      <svg class="icon" aria-hidden="true"><use href="#i-alert-circle"></use></svg>错误提示
+                    </button>
+                  </div>
+                  <p class="demo__note">Toast 只承载“刚刚发生了什么”，不放置长文本或复杂表单；需要用户决策时请使用弹窗。</p>
+                </div>
+              </article>
+
+              <article class="demo">
+                <header class="demo__head">
+                  <div>
+                    <h3 class="demo__title">进度与加载</h3>
+                    <p class="demo__desc">线性进度条、圆环进度、旋转指示器与按钮加载态，全部继承语义色。</p>
+                  </div>
+                  <span class="demo__meta">progress / spinner</span>
+                </header>
+                <div class="demo__stage">
+                  <div class="demo__row" style="align-items:center; gap:18px">
+                    <div class="ring" role="img" aria-label="数据同步进度 76%">
+                      <svg viewBox="0 0 112 112" aria-hidden="true">
+                        <defs>
+                          <linearGradient id="ringFeedback" x1="0" y1="0" x2="1" y2="1">
+                            <stop offset="0%" class="svg-stop-a"></stop>
+                            <stop offset="100%" class="svg-stop-spark"></stop>
+                          </linearGradient>
+                        </defs>
+                        <circle class="ring__track" cx="56" cy="56" r="44"></circle>
+                        <circle class="ring__bar" cx="56" cy="56" r="44" stroke="url(#ringFeedback)" stroke-dasharray="276.5" stroke-dashoffset="66.4"></circle>
+                      </svg>
+                      <span class="ring__value">76%<small>同步中</small></span>
+                    </div>
+                    <div class="demo__col" style="flex:1">
+                      <div class="loading-row"><span class="spinner spinner--sm"></span>正在同步数据…</div>
+                      <div class="loading-row"><span class="spinner spinner--sm" style="border-color:var(--green-soft);border-top-color:var(--green)"></span>正在校验素材授权…</div>
+                      <div class="demo__row demo__row--gap-sm">
+                        <button class="btn btn--primary btn--sm is-loading" type="button">发布中</button>
+                        <button class="btn btn--outline btn--sm is-loading" type="button">保存中</button>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="demo__divider"></div>
+                  <div class="demo__col">
+                    <div>
+                      <div class="demo__row demo__row--between" style="margin-bottom:6px">
+                        <span class="demo__note">素材制作 · 柔光品牌色</span>
+                        <b class="demo__note u-num" style="color:var(--ink-900)">68%</b>
+                      </div>
+                      <div class="progress" data-tone="brand" role="progressbar" aria-valuenow="68" aria-valuemin="0" aria-valuemax="100" aria-label="素材制作进度">
+                        <span class="progress__bar" style="width:68%"></span>
+                      </div>
+                    </div>
+                    <div>
+                      <div class="demo__row demo__row--between" style="margin-bottom:6px">
+                        <span class="demo__note">今日发布 · 成功青</span>
+                        <b class="demo__note u-num" style="color:var(--ink-900)">100%</b>
+                      </div>
+                      <div class="progress" data-tone="green" role="progressbar" aria-valuenow="100" aria-valuemin="0" aria-valuemax="100" aria-label="今日发布进度">
+                        <span class="progress__bar" style="width:100%"></span>
+                      </div>
+                    </div>
+                    <div>
+                      <div class="demo__row demo__row--between" style="margin-bottom:6px">
+                        <span class="demo__note">预算消耗 · 鎏金条纹</span>
+                        <b class="demo__note u-num" style="color:var(--ink-900)">42%</b>
+                      </div>
+                      <div class="progress progress--striped" data-tone="gold" role="progressbar" aria-valuenow="42" aria-valuemin="0" aria-valuemax="100" aria-label="预算消耗进度">
+                        <span class="progress__bar" style="width:42%"></span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </article>
+            </div>
+          </section>
+
+          <!-- ======================= 07 浮层 ======================= -->
+          <section class="comp-section" id="overlays" aria-labelledby="overlays-title">
+            <header class="comp-head">
+              <div class="comp-head__main">
+                <span class="comp-no">07</span>
+                <div>
+                  <h2 class="comp-title" id="overlays-title">浮层与弹窗 Overlays</h2>
+                  <p class="comp-sub">菜单、气泡卡片、模态框与抽屉全部可交互：点击触发、点击空白 / 遮罩或按 Esc 关闭，关闭后焦点返回触发按钮。</p>
+                </div>
+              </div>
+              <span class="comp-count">2 组示例 · 3 个浮层</span>
+            </header>
+
+            <div class="demo-grid">
+              <article class="demo">
+                <header class="demo__head">
+                  <div>
+                    <h3 class="demo__title">下拉菜单与气泡卡片</h3>
+                    <p class="demo__desc">菜单用于动作列表，气泡用于补充说明；点击按钮展开，点击空白或按 Esc 关闭。</p>
+                  </div>
+                  <span class="demo__meta">dropdown / popover</span>
+                </header>
+                <div class="demo__stage">
+                  <div class="demo__row">
+                    <div class="dropdown" data-dropdown>
+                      <button class="btn btn--outline" type="button" data-dropdown-trigger aria-haspopup="menu" aria-expanded="false">
+                        <svg class="icon" aria-hidden="true"><use href="#i-more-horizontal"></use></svg>更多操作<svg class="icon" aria-hidden="true"><use href="#i-chevron-down"></use></svg>
+                      </button>
+                      <div class="menu" role="menu">
+                        <div class="menu__label">素材操作</div>
+                        <button class="menu__item" type="button" role="menuitem" data-toast-title="已进入编辑" data-toast-message="演示环境：这里会打开素材编辑页。" data-toast-tone="brand">
+                          <svg class="icon" aria-hidden="true"><use href="#i-edit"></use></svg>编辑素材<span class="menu__meta">E</span>
+                        </button>
+                        <button class="menu__item" type="button" role="menuitem" data-copy="https://luma.app/s/S-0241">
+                          <svg class="icon" aria-hidden="true"><use href="#i-link"></use></svg>复制链接
+                        </button>
+                        <button class="menu__item" type="button" role="menuitem">
+                          <svg class="icon" aria-hidden="true"><use href="#i-star"></use></svg>收藏素材
+                        </button>
+                        <div class="menu__sep"></div>
+                        <button class="menu__item menu__item--danger" type="button" role="menuitem" data-toast-title="已移入归档" data-toast-message="素材可在归档列表中恢复。" data-toast-tone="gold">
+                          <svg class="icon" aria-hidden="true"><use href="#i-trash"></use></svg>移入归档
+                        </button>
+                      </div>
+                    </div>
+
+                    <div class="dropdown" data-dropdown>
+                      <button class="btn btn--outline" type="button" data-dropdown-trigger aria-haspopup="dialog" aria-expanded="false">
+                        <svg class="icon" aria-hidden="true"><use href="#i-info"></use></svg>查看说明
+                      </button>
+                      <div class="popover" role="dialog" aria-label="柔光层叠说明">
+                        <div class="demo__row" style="gap:10px; align-items:center; margin-bottom:10px">
+                          <span class="icon-tile" data-tone="brand"><svg class="icon" aria-hidden="true"><use href="#i-sparkles"></use></svg></span>
+                          <div>
+                            <b style="display:block; font-size:13px; color:var(--ink-900)">柔光层叠</b>
+                            <span style="font-size:11px; color:var(--text-tertiary)">Light layering</span>
+                          </div>
+                        </div>
+                        <p style="font-size:12.5px; color:var(--text-secondary); line-height:1.65">同一束光只出现一次：背景染色、描边、图标徽章与阴影都来自同一个语义色。</p>
+                        <div class="demo__row" style="margin-top:12px">
+                          <button class="btn btn--outline btn--sm" type="button" data-close-dropdown data-toast-title="已了解" data-toast-message="继续向下浏览更多组件示例。" data-toast-tone="brand">知道了</button>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  <p class="demo__note">菜单项可搭配快捷键提示（如 E）与危险操作分隔线；气泡卡片宽度建议不超过 320px。</p>
+                </div>
+              </article>
+
+              <article class="demo">
+                <header class="demo__head">
+                  <div>
+                    <h3 class="demo__title">模态框与抽屉</h3>
+                    <p class="demo__desc">模态框聚焦单一任务，抽屉承载多组筛选或详情；遮罩使用 34% 墨色与 6px 背景模糊。</p>
+                  </div>
+                  <span class="demo__meta">dialog · 3 live demos</span>
+                </header>
+                <div class="demo__stage">
+                  <div class="demo__grid-2">
+                    <div class="card card--tone" data-tone="brand" style="padding:15px; border-radius:16px">
+                      <div class="demo__row" style="gap:10px; margin-bottom:8px">
+                        <span class="icon-tile" data-tone="brand"><svg class="icon" aria-hidden="true"><use href="#i-users"></use></svg></span>
+                        <div>
+                          <b style="display:block; font-size:13px; color:var(--ink-900)">居中模态框</b>
+                          <span style="font-size:11px; color:var(--text-tertiary)">适合表单与关键确认</span>
+                        </div>
+                      </div>
+                      <p class="demo__note" style="margin-bottom:12px">支持 Esc 与点击遮罩关闭，关闭后焦点回到触发按钮。</p>
+                      <button class="btn btn--primary btn--sm btn--block" type="button" data-dialog-open="demo-modal">
+                        <svg class="icon" aria-hidden="true"><use href="#i-plus"></use></svg>打开邀请弹窗
+                      </button>
+                    </div>
+
+                    <div class="card card--tone" data-tone="blue" style="padding:15px; border-radius:16px">
+                      <div class="demo__row" style="gap:10px; margin-bottom:8px">
+                        <span class="icon-tile" data-tone="blue"><svg class="icon" aria-hidden="true"><use href="#i-sliders"></use></svg></span>
+                        <div>
+                          <b style="display:block; font-size:13px; color:var(--ink-900)">侧边抽屉</b>
+                          <span style="font-size:11px; color:var(--text-tertiary)">适合筛选与长表单</span>
+                        </div>
+                      </div>
+                      <p class="demo__note" style="margin-bottom:12px">从右侧滑入，保留列表上下文；移动端自动铺满全宽。</p>
+                      <button class="btn btn--outline btn--sm btn--block" type="button" data-dialog-open="demo-drawer">
+                        <svg class="icon" aria-hidden="true"><use href="#i-filter"></use></svg>打开筛选抽屉
+                      </button>
+                    </div>
+                  </div>
+                  <div class="demo__row demo__row--between">
+                    <span class="demo__note">所有浮层遵循：标题 + 说明 + 明确主操作 + 可关闭。</span>
+                    <button class="btn btn--ghost btn--sm" type="button" data-dialog-open="confirm-modal" style="color:var(--red-deep)">
+                      <svg class="icon" aria-hidden="true"><use href="#i-alert-triangle"></use></svg>危险确认框
+                    </button>
+                  </div>
+                </div>
+              </article>
+            </div>
+          </section>
+
+          <!-- ======================= 08 加载与空态 ======================= -->
+          <section class="comp-section" id="states" aria-labelledby="states-title">
+            <header class="comp-head">
+              <div class="comp-head__main">
+                <span class="comp-no">08</span>
+                <div>
+                  <h2 class="comp-title" id="states-title">加载与空态 States</h2>
+                  <p class="comp-sub">等待时用骨架屏保留版式预期，没有内容时用空状态解释原因并给出下一步。</p>
+                </div>
+              </div>
+              <span class="comp-count">2 组示例</span>
+            </header>
+
+            <div class="demo-grid">
+              <article class="demo">
+                <header class="demo__head">
+                  <div>
+                    <h3 class="demo__title">骨架屏 Skeleton</h3>
+                    <p class="demo__desc">使用与真实内容一致的尺寸与节奏，避免加载完成时发生布局跳动。</p>
+                  </div>
+                  <span class="demo__meta">shimmer 1.7s</span>
+                </header>
+                <div class="demo__stage">
+                  <div class="card" style="padding:16px; border-radius:16px">
+                    <div class="demo__row" style="gap:12px; margin-bottom:14px">
+                      <span class="skeleton skeleton--circle" style="width:42px; height:42px; flex:none"></span>
+                      <div style="flex:1">
+                        <div class="skeleton skeleton--title" style="width:48%; margin-bottom:8px"></div>
+                        <div class="skeleton skeleton--text" style="width:34%; height:10px"></div>
+                      </div>
+                    </div>
+                    <div class="skeleton" style="height:106px; border-radius:14px; margin-bottom:14px"></div>
+                    <div class="skeleton skeleton--text" style="width:92%; margin-bottom:8px"></div>
+                    <div class="skeleton skeleton--text skeleton--70" style="margin-bottom:8px"></div>
+                    <div class="skeleton skeleton--text skeleton--45"></div>
+                  </div>
+                  <div class="card" style="padding:13px 16px; border-radius:16px">
+                    <div class="loading-row"><span class="spinner"></span>正在加载更多素材…</div>
+                  </div>
+                </div>
+              </article>
+
+              <article class="demo">
+                <header class="demo__head">
+                  <div>
+                    <h3 class="demo__title">空状态 Empty state</h3>
+                    <p class="demo__desc">用一句人话解释“为什么是空的”，再给一个清晰的下一步按钮。</p>
+                  </div>
+                  <span class="demo__meta">illustration + CTA</span>
+                </header>
+                <div class="demo__stage">
+                  <div class="empty">
+                    <svg class="empty__art" viewBox="0 0 154 114" fill="none" aria-hidden="true">
+                      <defs>
+                        <linearGradient id="emptyCard" x1="34" y1="20" x2="120" y2="90" gradientUnits="userSpaceOnUse">
+                          <stop class="empty-stop-a"></stop>
+                          <stop offset="1" class="empty-stop-b"></stop>
+                        </linearGradient>
+                        <linearGradient id="emptyRing" x1="94" y1="62" x2="132" y2="100" gradientUnits="userSpaceOnUse">
+                          <stop class="svg-stop-a"></stop>
+                          <stop offset="1" class="svg-stop-b"></stop>
+                        </linearGradient>
+                        <filter id="emptyShadow" x="10" y="8" width="134" height="102" filterUnits="userSpaceOnUse">
+                          <feDropShadow class="empty-drop-shadow" dx="0" dy="8" stdDeviation="8" flood-opacity=".18"></feDropShadow>
+                        </filter>
+                      </defs>
+                      <ellipse class="empty-shadow" cx="78" cy="102" rx="50" ry="7" opacity=".8"></ellipse>
+                      <circle class="empty-pink-soft" cx="118" cy="24" r="10"></circle>
+                      <circle class="empty-brand-soft" cx="30" cy="70" r="5"></circle>
+                      <g filter="url(#emptyShadow)">
+                        <rect class="empty-card-stroke" x="34" y="22" width="76" height="58" rx="15" fill="url(#emptyCard)" stroke-width="1.5"></rect>
+                      </g>
+                      <rect class="empty-bar-1" x="46" y="35" width="26" height="7" rx="3.5"></rect>
+                      <rect class="empty-bar-2" x="46" y="48" width="44" height="5" rx="2.5"></rect>
+                      <rect class="empty-bar-3" x="46" y="58" width="32" height="5" rx="2.5"></rect>
+                      <circle class="empty-glass" cx="104" cy="74" r="17" stroke="url(#emptyRing)" stroke-width="3.2"></circle>
+                      <path class="empty-handle" d="M116 86l12 12" stroke-width="4.2" stroke-linecap="round"></path>
+                      <path class="empty-plus" d="M104 68v12M98 74h12" stroke-width="2.6" stroke-linecap="round"></path>
+                      <path class="empty-spark" d="M124 30l1.8 4.6 4.7 1.8-4.7 1.8-1.8 4.6-1.8-4.6-4.7-1.8 4.7-1.8L124 30z"></path>
+                      <circle class="empty-dot-green" cx="34" cy="42" r="3"></circle>
+                      <circle class="empty-dot-gold" cx="132" cy="52" r="2.5"></circle>
+                    </svg>
+                    <h4 class="empty__title">还没有收藏的素材</h4>
+                    <p class="empty__desc">把表现优秀的素材收进来，方便在下次投放时快速复用与对比。</p>
+                    <button class="btn btn--outline btn--sm" type="button" data-toast-title="已打开素材库" data-toast-message="演示环境：这里会跳转到素材库列表。" data-toast-tone="brand">
+                      <svg class="icon" aria-hidden="true"><use href="#i-plus"></use></svg>去素材库看看
+                    </button>
+                  </div>
+                </div>
+              </article>
+            </div>
+          </section>
+
+          <!-- ======================= 09 容器与卡片 ======================= -->
+          <section class="comp-section" id="containers" aria-labelledby="containers-title">
+            <header class="comp-head">
+              <div class="comp-head__main">
+                <span class="comp-no">09</span>
+                <div>
+                  <h2 class="comp-title" id="containers-title">容器与卡片 Containers</h2>
+                  <p class="comp-sub">卡片是柔光渐层的主舞台：基础卡、色调卡、鎏金高亮卡与玻璃卡，对应不同的信息权重。</p>
+                </div>
+              </div>
+              <span class="comp-count">3 组示例</span>
+            </header>
+
+            <div class="demo-grid">
+              <article class="demo demo--full">
+                <header class="demo__head">
+                  <div>
+                    <h3 class="demo__title">卡片家族</h3>
+                    <p class="demo__desc">基础白卡承载常规信息，色调卡与高亮卡突出指标，玻璃卡浮在极光背景之上。</p>
+                  </div>
+                  <span class="demo__meta">4 surfaces</span>
+                </header>
+                <div class="demo__stage demo__stage--aurora">
+                  <div class="demo__grid-4">
+                    <div class="card card--pad" style="padding:16px; border-radius:16px">
+                      <span class="card__eyebrow" style="color:var(--text-tertiary)">Basic</span>
+                      <div class="card__title" style="font-size:14px">本周计划</div>
+                      <p class="card__desc">84 条内容等待发布，覆盖 3 个渠道。</p>
+                      <div class="progress progress--sm" style="margin:14px 0 8px"><span class="progress__bar" style="width:68%"></span></div>
+                      <div class="demo__row demo__row--between">
+                        <span class="demo__note">已完成 57 / 84</span>
+                        <span class="badge" data-tone="brand">68%</span>
+                      </div>
+                    </div>
+
+                    <div class="card card--tone card--pad" data-tone="green" style="padding:16px; border-radius:16px">
+                      <span class="card__eyebrow">Success</span>
+                      <div class="card__title" style="font-size:14px">净成交金额</div>
+                      <div class="kpi__value" style="margin-top:12px">¥7,741.65</div>
+                      <p class="card__desc" style="margin-top:5px">退款 ¥207.15（2.61%），低于行业均值。</p>
+                      <div class="demo__row" style="margin-top:14px">
+                        <span class="badge" data-tone="green"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg>表现良好</span>
+                      </div>
+                    </div>
+
+                    <div class="card card--tone card--hl card--pad" data-tone="gold" style="padding:16px; border-radius:16px">
+                      <span class="card__eyebrow">Highlight</span>
+                      <div class="card__title" style="font-size:14px">
+                        <svg class="icon" aria-hidden="true"><use href="#i-target"></use></svg>投产 ROI
+                      </div>
+                      <div class="kpi__value" style="margin-top:12px">4.08</div>
+                      <p class="card__desc" style="margin-top:5px">整体成交 ÷ 整体消耗，不扣退款。</p>
+                      <div class="demo__row" style="margin-top:14px">
+                        <span class="badge badge--solid" data-tone="gold"><svg class="icon" aria-hidden="true"><use href="#i-sparkles"></use></svg>本月最佳</span>
+                      </div>
+                    </div>
+
+                    <div class="card card--glass card--pad" data-tone="brand" style="padding:16px; border-radius:16px">
+                      <span class="card__eyebrow">Glass</span>
+                      <div class="card__title" style="font-size:14px">自动同步</div>
+                      <p class="card__desc">每 30 分钟同步最新成交与消耗数据。</p>
+                      <div class="switch-row" style="border-bottom:0; padding:12px 0 0">
+                        <div>
+                          <div class="switch-row__title">开启数据回传</div>
+                          <div class="switch-row__desc">上次同步 2 分钟前</div>
+                        </div>
+                        <label class="switch" aria-label="开启数据回传">
+                          <input class="switch__input" type="checkbox" checked>
+                          <span class="switch__track"></span>
+                        </label>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </article>
+
+              <article class="demo demo--full">
+                <header class="demo__head">
+                  <div>
+                    <h3 class="demo__title">工具栏与筛选栏</h3>
+                    <p class="demo__desc">搜索、视图切换、筛选与主操作按「左搜索、中筛选、右主操作」排布；移动端自动换行。</p>
+                  </div>
+                  <span class="demo__meta">toolbar</span>
+                </header>
+                <div class="demo__stage">
+                  <div class="card" style="padding:12px 14px; border-radius:16px">
+                    <div class="toolbar">
+                      <div class="toolbar__search">
+                        <div class="search-box">
+                          <svg class="input__icon icon" aria-hidden="true"><use href="#i-search"></use></svg>
+                          <input class="input" type="search" placeholder="搜索项目、素材或成员…" aria-label="搜索项目">
+                          <span class="kbd">/</span>
+                        </div>
+                      </div>
+                      <div class="toolbar__group">
+                        <div class="segmented segmented--sm" data-segmented="toolbar-filter" role="group" aria-label="项目状态">
+                          <button class="segmented__btn is-active" type="button" data-value="all" aria-pressed="true">全部</button>
+                          <button class="segmented__btn" type="button" data-value="active" aria-pressed="false">进行中</button>
+                          <button class="segmented__btn" type="button" data-value="archived" aria-pressed="false">已归档</button>
+                        </div>
+                        <div class="segmented segmented--sm" data-segmented="toolbar-view" role="group" aria-label="视图切换">
+                          <button class="segmented__btn is-active" type="button" data-value="grid" aria-label="网格视图" aria-pressed="true"><svg class="icon" aria-hidden="true"><use href="#i-grid"></use></svg></button>
+                          <button class="segmented__btn" type="button" data-value="list" aria-label="列表视图" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-list"></use></svg></button>
+                        </div>
+                        <button class="btn btn--outline btn--sm" type="button" data-toast-title="筛选面板" data-toast-message="演示环境：这里会展开更多筛选条件。" data-toast-tone="brand">
+                          <svg class="icon" aria-hidden="true"><use href="#i-sliders"></use></svg>筛选
+                        </button>
+                        <button class="btn btn--primary btn--sm" type="button" data-toast-title="新建项目" data-toast-message="演示环境：这里会打开新建项目表单。" data-toast-tone="brand">
+                          <svg class="icon" aria-hidden="true"><use href="#i-plus"></use></svg>新建项目
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                  <p class="demo__note">工具栏采用 8px 间距与可换行布局；主导航、工具栏与表单提交保持同一套按钮层级。</p>
+                </div>
+              </article>
+
+              <article class="demo demo--full">
+                <header class="demo__head">
+                  <div>
+                    <h3 class="demo__title">极光行动横幅</h3>
+                    <p class="demo__desc">极光画布 + 主按钮 + 右侧光环装饰，用于升级、试用与关键转化场景。</p>
+                  </div>
+                  <span class="demo__meta">aurora CTA</span>
+                </header>
+                <div class="demo__stage">
+                  <div class="next-cta" style="padding:24px 26px; border-radius:22px; box-shadow:none">
+                    <div class="next-cta__copy">
+                      <span class="card__eyebrow" style="color:var(--brand-deep)">LUMA PRO · 团队版</span>
+                      <h3>把「柔光渐层」带进你的下一个项目。</h3>
+                      <p>14 天免费试用，包含全部组件、页面模板与设计 Token；无需绑定信用卡。</p>
+                    </div>
+                    <div class="btn-row">
+                      <button class="btn btn--primary" type="button" data-toast-title="试用已开通" data-toast-message="演示环境：已为你创建 14 天团队版试用。" data-toast-tone="green">
+                        <svg class="icon" aria-hidden="true"><use href="#i-rocket"></use></svg>开始 14 天试用
+                      </button>
+                      <a class="btn btn--outline" href="layouts.html#layout-marketing">
+                        查看方案详情<svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg>
+                      </a>
+                    </div>
+                  </div>
+                </div>
+              </article>
+            </div>
+          </section>
+
+          <!-- 页尾 CTA -->
+          <div class="next-cta">
+            <div class="next-cta__copy">
+              <span class="card__eyebrow" style="color:var(--brand-deep)">Next · 页面布局</span>
+              <h3>组件已经就位，去看看它们在真实页面里的样子。</h3>
+              <p>6 套完整页面模板：运营看板、数据列表、项目详情、设置、登录与定价，全部支持全屏预览与移动端适配。</p>
+            </div>
+            <div class="btn-row">
+              <a class="btn btn--primary" href="layouts.html">
+                浏览页面布局<svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg>
+              </a>
+              <a class="btn btn--outline" href="foundations.html">回到设计基础</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="site-footer__inner">
+      <div class="site-footer__brand">
+        <span class="brand-mark brand-mark--sm" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M5.5 14.5a6.8 6.8 0 0 1 11.4-5"/><path d="M18.8 14.5a6.8 6.8 0 0 1-9 5.7" opacity=".55"/><circle cx="12" cy="12" r="2.1" fill="currentColor" stroke="none"/></svg>
+        </span>
+        <span>Luma Design System · 柔光渐层</span>
+      </div>
+      <nav class="site-footer__links" aria-label="页脚导航">
+        <a href="index.html">总览</a>
+        <a href="foundations.html">设计基础</a>
+        <a href="layouts.html">页面布局</a>
+      </nav>
+      <span>© <span data-year>2025</span> Luma · 原生 HTML / CSS / JS 构建</span>
+    </div>
+  </footer>
+
+  <!-- ============================== 浮层：模态框 / 抽屉 / 确认框 ============================== -->
+  <dialog class="modal" id="demo-modal" aria-labelledby="demo-modal-title">
+    <div class="modal__surface">
+      <div class="modal__head">
+        <span class="icon-tile icon-tile--lg" data-tone="brand"><svg class="icon" aria-hidden="true"><use href="#i-users"></use></svg></span>
+        <div style="flex:1; min-width:0">
+          <h3 class="modal__title" id="demo-modal-title">邀请成员加入工作区</h3>
+          <p class="modal__desc">输入邮箱并选择角色，对方将收到一封加入「灵犀工作室」的邀请邮件。</p>
+        </div>
+        <button class="icon-btn modal__close" type="button" data-dialog-close aria-label="关闭弹窗">
+          <svg class="icon" aria-hidden="true"><use href="#i-x"></use></svg>
+        </button>
+      </div>
+      <form class="modal__body" data-demo-form data-close-on-submit data-toast-title="邀请已发送" data-toast-message="成员将收到加入「灵犀工作室」的邮件邀请。" data-toast-tone="green">
+        <div class="modal-form">
+          <div class="field">
+            <label class="field__label" for="invite-email"><span class="field__label-text">邮箱地址<span class="field__req">*</span></span></label>
+            <div class="input-wrap input-wrap--leading">
+              <svg class="input__icon icon" aria-hidden="true"><use href="#i-mail"></use></svg>
+              <input class="input" id="invite-email" type="email" placeholder="name@company.com" required>
+            </div>
+          </div>
+          <div class="field">
+            <span class="field__label" id="invite-role-label">成员角色</span>
+            <div class="segmented segmented--fill" data-segmented="invite-role" role="group" aria-labelledby="invite-role-label">
+              <button class="segmented__btn is-active" type="button" data-value="editor" aria-pressed="true">
+                <svg class="icon" aria-hidden="true"><use href="#i-edit"></use></svg>编辑者
+              </button>
+              <button class="segmented__btn" type="button" data-value="admin" aria-pressed="false">
+                <svg class="icon" aria-hidden="true"><use href="#i-shield"></use></svg>管理员
+              </button>
+            </div>
+          </div>
+          <div class="modal-summary">
+            <span class="modal-summary__icon"><svg class="icon" aria-hidden="true"><use href="#i-shield"></use></svg></span>
+            <div>
+              <b>编辑者可以管理素材、计划与数据看板</b>
+              <span>可随时在「团队与权限」中调整角色或移除成员。</span>
+            </div>
+          </div>
+        </div>
+        <div class="modal__foot">
+          <button class="btn btn--ghost" type="button" data-dialog-close>取消</button>
+          <button class="btn btn--primary" type="submit">
+            <svg class="icon" aria-hidden="true"><use href="#i-send"></use></svg>发送邀请
+          </button>
+        </div>
+      </form>
+    </div>
+  </dialog>
+
+  <dialog class="drawer" id="demo-drawer" aria-labelledby="demo-drawer-title">
+    <div class="drawer__surface">
+      <div class="drawer__head">
+        <span class="icon-tile icon-tile--lg" data-tone="blue"><svg class="icon" aria-hidden="true"><use href="#i-sliders"></use></svg></span>
+        <div style="flex:1; min-width:0">
+          <h3 class="drawer__title" id="demo-drawer-title">筛选条件</h3>
+          <p class="drawer__desc">按状态、渠道与负责人组合筛选，结果会实时应用到素材列表。</p>
+        </div>
+        <button class="icon-btn modal__close" type="button" data-dialog-close aria-label="关闭抽屉">
+          <svg class="icon" aria-hidden="true"><use href="#i-x"></use></svg>
+        </button>
+      </div>
+      <div class="drawer__body">
+        <div class="drawer__section">
+          <div class="drawer__section-title">发布状态<span>可多选</span></div>
+          <div class="check-stack">
+            <label class="check"><input class="check__input" type="checkbox" checked><span class="check__box" aria-hidden="true"><svg class="check__mark" viewBox="0 0 16 16" aria-hidden="true"><path class="check__tick" d="M3.4 8.5l2.9 2.9 6.3-6.5"/><path class="check__dash" d="M4.2 8h7.6"/></svg></span><span class="check__text">已发布</span></label>
+            <label class="check"><input class="check__input" type="checkbox" checked><span class="check__box" aria-hidden="true"><svg class="check__mark" viewBox="0 0 16 16" aria-hidden="true"><path class="check__tick" d="M3.4 8.5l2.9 2.9 6.3-6.5"/><path class="check__dash" d="M4.2 8h7.6"/></svg></span><span class="check__text">审核中</span></label>
+            <label class="check"><input class="check__input" type="checkbox"><span class="check__box" aria-hidden="true"><svg class="check__mark" viewBox="0 0 16 16" aria-hidden="true"><path class="check__tick" d="M3.4 8.5l2.9 2.9 6.3-6.5"/><path class="check__dash" d="M4.2 8h7.6"/></svg></span><span class="check__text">草稿</span></label>
+            <label class="check"><input class="check__input" type="checkbox"><span class="check__box" aria-hidden="true"><svg class="check__mark" viewBox="0 0 16 16" aria-hidden="true"><path class="check__tick" d="M3.4 8.5l2.9 2.9 6.3-6.5"/><path class="check__dash" d="M4.2 8h7.6"/></svg></span><span class="check__text">需关注</span></label>
+          </div>
+        </div>
+        <div class="drawer__section">
+          <div class="drawer__section-title">投放渠道</div>
+          <div class="check-stack">
+            <label class="check"><input class="check__input" type="checkbox" checked><span class="check__box" aria-hidden="true"><svg class="check__mark" viewBox="0 0 16 16" aria-hidden="true"><path class="check__tick" d="M3.4 8.5l2.9 2.9 6.3-6.5"/><path class="check__dash" d="M4.2 8h7.6"/></svg></span><span class="check__text">抖音</span></label>
+            <label class="check"><input class="check__input" type="checkbox" checked><span class="check__box" aria-hidden="true"><svg class="check__mark" viewBox="0 0 16 16" aria-hidden="true"><path class="check__tick" d="M3.4 8.5l2.9 2.9 6.3-6.5"/><path class="check__dash" d="M4.2 8h7.6"/></svg></span><span class="check__text">小红书</span></label>
+            <label class="check"><input class="check__input" type="checkbox"><span class="check__box" aria-hidden="true"><svg class="check__mark" viewBox="0 0 16 16" aria-hidden="true"><path class="check__tick" d="M3.4 8.5l2.9 2.9 6.3-6.5"/><path class="check__dash" d="M4.2 8h7.6"/></svg></span><span class="check__text">视频号</span></label>
+          </div>
+        </div>
+        <div class="drawer__section">
+          <div class="drawer__section-title">负责人</div>
+          <div class="check-stack">
+            <label class="check" style="align-items:center">
+              <input class="check__input" type="checkbox" checked style="margin-top:0"><span class="check__box" aria-hidden="true"><svg class="check__mark" viewBox="0 0 16 16" aria-hidden="true"><path class="check__tick" d="M3.4 8.5l2.9 2.9 6.3-6.5"/><path class="check__dash" d="M4.2 8h7.6"/></svg></span>
+              <span class="avatar avatar--sm avatar--round" data-tone="brand" style="width:24px;height:24px;font-size:10px">林</span>
+              <span class="check__text">林夏</span>
+            </label>
+            <label class="check" style="align-items:center">
+              <input class="check__input" type="checkbox" style="margin-top:0"><span class="check__box" aria-hidden="true"><svg class="check__mark" viewBox="0 0 16 16" aria-hidden="true"><path class="check__tick" d="M3.4 8.5l2.9 2.9 6.3-6.5"/><path class="check__dash" d="M4.2 8h7.6"/></svg></span>
+              <span class="avatar avatar--sm avatar--round" data-tone="blue" style="width:24px;height:24px;font-size:10px">周</span>
+              <span class="check__text">周予</span>
+            </label>
+            <label class="check" style="align-items:center">
+              <input class="check__input" type="checkbox" style="margin-top:0"><span class="check__box" aria-hidden="true"><svg class="check__mark" viewBox="0 0 16 16" aria-hidden="true"><path class="check__tick" d="M3.4 8.5l2.9 2.9 6.3-6.5"/><path class="check__dash" d="M4.2 8h7.6"/></svg></span>
+              <span class="avatar avatar--sm avatar--round" data-tone="pink" style="width:24px;height:24px;font-size:10px">苏</span>
+              <span class="check__text">苏禾</span>
+            </label>
+          </div>
+        </div>
+        <div class="drawer__section">
+          <div class="drawer__section-title">数据更新时间<span>每 30 分钟</span></div>
+          <div class="card card--tone" data-tone="blue" style="padding:11px 12px; border-radius:12px; display:flex; gap:9px; align-items:center">
+            <span class="icon-tile icon-tile--sm" data-tone="blue"><svg class="icon" aria-hidden="true"><use href="#i-refresh"></use></svg></span>
+            <div>
+              <b style="display:block; font-size:12px; color:var(--ink-900)">刚刚完成同步</b>
+              <span style="font-size:11px; color:var(--text-tertiary)">共匹配 121 条有效素材</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="drawer__foot">
+        <button class="btn btn--ghost" type="button" data-dialog-close>取消</button>
+        <button class="btn btn--primary" type="button" data-dialog-close data-toast-title="筛选已应用" data-toast-message="已按选中的状态、渠道与负责人更新结果列表。" data-toast-tone="blue" style="flex:1">
+          <svg class="icon" aria-hidden="true"><use href="#i-filter"></use></svg>应用筛选
+        </button>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog class="modal" id="confirm-modal" aria-labelledby="confirm-modal-title" style="width:min(440px, calc(100vw - 28px))">
+    <div class="modal__surface">
+      <div class="modal__head">
+        <span class="icon-tile icon-tile--lg" data-tone="red"><svg class="icon" aria-hidden="true"><use href="#i-alert-triangle"></use></svg></span>
+        <div style="flex:1; min-width:0">
+          <h3 class="modal__title" id="confirm-modal-title">归档这个投放计划？</h3>
+          <p class="modal__desc">归档后计划将停止自动发布，历史数据仍会保留，你可以随时恢复。</p>
+        </div>
+        <button class="icon-btn modal__close" type="button" data-dialog-close aria-label="关闭确认框">
+          <svg class="icon" aria-hidden="true"><use href="#i-x"></use></svg>
+        </button>
+      </div>
+      <div class="modal__body">
+        <div class="modal-summary" data-tone="red" style="border-color:var(--red-line); background:linear-gradient(155deg, var(--red-soft) 0%, var(--red-soft-2) 50%, var(--surface) 100%)">
+          <span class="modal-summary__icon" style="color:var(--red); border-color:var(--red-line)"><svg class="icon" aria-hidden="true"><use href="#i-folder"></use></svg></span>
+          <div>
+            <b>春日气泡水 · 新品推广计划</b>
+            <span>包含 12 个素材 · 3 个渠道 · 6 位成员</span>
+          </div>
+        </div>
+      </div>
+      <div class="modal__foot">
+        <button class="btn btn--ghost" type="button" data-dialog-close>先不归档</button>
+        <button class="btn btn--danger" type="button" data-dialog-close data-toast-title="计划已归档" data-toast-message="历史数据已保留，可在归档列表中随时恢复。" data-toast-tone="gold">
+          <svg class="icon" aria-hidden="true"><use href="#i-trash"></use></svg>归档计划
+        </button>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="assets/js/icons.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>
