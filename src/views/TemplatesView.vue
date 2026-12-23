@@ -126,7 +126,7 @@ function selectTemplate(key: string) {
             <div class="tpl-browser-foot">
               <span><LumaIcon name="info" />当前模板：{{ active.title }} · 所有交互均为 Vue 组件实时演示</span>
               <div class="demo__row demo__row--gap-sm">
-                <RouterLink class="btn btn--outline btn--sm" to="/layouts"><LumaIcon name="layout" />返回 6 套基础布局</RouterLink>
+                <RouterLink class="btn btn--outline btn--sm" to="/layouts"><LumaIcon name="layout" />返回 4 套基础布局</RouterLink>
                 <RouterLink class="btn btn--ghost btn--sm" to="/components"><LumaIcon name="layers" />查看组件库</RouterLink>
               </div>
             </div>

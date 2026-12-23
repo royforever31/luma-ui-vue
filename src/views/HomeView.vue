@@ -386,7 +386,7 @@ onMounted(() => {
             <div>
               <span class="explore-card__eyebrow">03 · Layouts</span>
               <h3>页面布局</h3>
-              <p>6 套真实页面模板：看板、列表、详情、设置、登录与定价。</p>
+              <p>4 套真实页面模板：运营控制台、项目详情、账号安全与账单套餐。</p>
             </div>
             <span class="explore-card__arrow"><svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg></span>
           </div>

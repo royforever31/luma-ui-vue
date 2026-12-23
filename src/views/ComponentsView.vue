@@ -1935,11 +1935,11 @@ onBeforeUnmount(() => window.removeEventListener("scroll", onScrollSpy));
               <div class="next-cta__copy">
                 <span class="card__eyebrow" style="color:var(--brand-deep)">Next · 页面模板</span>
                 <h3>组件已经就位，去看看它们在真实页面里的样子。</h3>
-                <p>6 套基础布局 + 12 套新增业务模板：CRUD、向导、报表、结果页、通知、日历、画廊、个人团队、认证、帮助、看板与移动端，全部支持全屏预览。</p>
+                <p>4 套基础布局 + 12 套新增业务模板：CRUD、向导、报表、结果页、通知、日历、画廊、个人团队、认证、帮助、看板与移动端，全部支持全屏预览。</p>
               </div>
               <div class="btn-row">
                 <RouterLink class="btn btn--primary" to="/templates">浏览 12 套新增模板<LumaIcon name="arrow-right" /></RouterLink>
-                <RouterLink class="btn btn--outline" to="/layouts">6 套基础布局</RouterLink>
+                <RouterLink class="btn btn--outline" to="/layouts">4 套基础布局</RouterLink>
               </div>
             </div>
           </div>

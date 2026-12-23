@@ -8,12 +8,14 @@ const props = withDefaults(defineProps<{
   previewWidth?: number | "full";
   ariaLabel?: string;
   hideExpand?: boolean;
+  teleport?: boolean;
 }>(), {
   url: "luma.app / workspace",
   sizeLabel: "DESKTOP · 1440",
   previewWidth: "full",
   ariaLabel: "页面预览",
-  hideExpand: false
+  hideExpand: false,
+  teleport: true
 });
 
 const fullscreen = ref(false);
@@ -59,7 +61,7 @@ defineExpose({ open, close, fullscreen });
 </script>
 
 <template>
-  <Teleport to="body" :disabled="!fullscreen">
+  <Teleport to="body" :disabled="!teleport || !fullscreen">
     <div
       ref="root"
       class="browser"

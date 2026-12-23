@@ -2,6 +2,7 @@
 import { computed, nextTick, onBeforeUnmount, onMounted, reactive, ref, watch } from "vue";
 import { useRouter } from "vue-router";
 import WorkspaceShell from "@/components/layout/WorkspaceShell.vue";
+import BrowserFrame from "@/components/layout/BrowserFrame.vue";
 import LumaSearchInput from "@/components/form/LumaSearchInput.vue";
 import LumaSelect from "@/components/form/LumaSelect.vue";
 import LumaDateRange from "@/components/form/LumaDateRange.vue";
@@ -108,14 +109,12 @@ const layoutCats = [
 ];
 const layoutMeta: Record<string, { cat: string; keywords: string }> = {
   "layout-dashboard": { cat: "app", keywords: "运营控制台 dashboard 侧边栏 统一工作区 工作台 KPI 图表 发布计划" },
-  "layout-table": { cat: "app", keywords: "数据列表 素材库 工作区 侧边栏 筛选 表格 table assets" },
   "layout-detail": { cat: "detail", keywords: "项目详情 工作区 面包屑 标签页 评论 主辅双栏 detail projects" },
-  "layout-settings": { cat: "detail", keywords: "设置 表单 个人资料 工作区 侧栏 开关 保存 settings" },
   "layout-auth": { cat: "detail", keywords: "登录 认证 账号安全 工作区 security SSO 密码 设备 两步验证" },
   "layout-marketing": { cat: "detail", keywords: "定价 营销 套餐 计费 账单 billing FAQ marketing pricing" }
 };
 const noLayoutResults = ref(false);
-const matchCount = ref(6);
+const matchCount = ref(4);
 function updateLayoutVisibility() {
   const q = layoutQuery.value.trim().toLowerCase();
   let count = 0;
@@ -165,9 +164,9 @@ onBeforeUnmount(() => {
       <section class="page-hero">
         <span class="eyebrow">Layouts · 页面布局</span>
         <h1 class="display display--md">把组件放进场景，<br><span class="text-gradient">光才有了秩序。</span></h1>
-        <p class="lead">六套页面统一基于 <strong>luma.app / workspace / dashboard</strong> 工作区外壳：左下角账户弹窗承载通知与外观，主区域承载各自业务内容。其余五套布局已按此基础布局完整重做，并支持全屏预览与移动端适配。</p>
+        <p class="lead">四套页面统一基于 <strong>luma.app / workspace / dashboard</strong> 工作区外壳：左下角账户弹窗承载外观设置与通知入口，主区域承载各自业务内容，并支持全屏预览与移动端适配。</p>
         <div class="hero-meta">
-          <span class="meta-pill"><svg class="icon" aria-hidden="true"><use href="#i-layout"></use></svg><b>6</b> 套统一布局</span>
+          <span class="meta-pill"><svg class="icon" aria-hidden="true"><use href="#i-layout"></use></svg><b>4</b> 套统一布局</span>
           <span class="meta-pill"><svg class="icon" aria-hidden="true"><use href="#i-monitor"></use></svg><b>全屏预览</b> 一键展开</span>
           <span class="meta-pill"><svg class="icon" aria-hidden="true"><use href="#i-smartphone"></use></svg><b>响应式</b> 桌面 / 移动端</span>
           <span class="meta-pill"><svg class="icon" aria-hidden="true"><use href="#i-mouse-pointer"></use></svg><b>可交互</b> 搜索 / 筛选 / 表单</span>
@@ -182,32 +181,16 @@ onBeforeUnmount(() => {
             </span>
             <svg class="icon layout-index__arrow" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg>
           </a>
-          <a class="layout-index__card" href="#layout-table">
-            <span class="layout-index__no">02</span>
-            <span class="layout-index__body">
-              <b><svg class="icon" aria-hidden="true"><use href="#i-table"></use></svg>数据列表</b>
-              <span>工作区侧栏 · 四格统计条 · 可搜索表格</span>
-            </span>
-            <svg class="icon layout-index__arrow" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg>
-          </a>
           <a class="layout-index__card" href="#layout-detail">
-            <span class="layout-index__no">03</span>
+            <span class="layout-index__no">02</span>
             <span class="layout-index__body">
               <b><svg class="icon" aria-hidden="true"><use href="#i-file"></use></svg>项目详情</b>
               <span>工作区侧栏 · 面包屑 · 标签页 · 主辅双栏</span>
             </span>
             <svg class="icon layout-index__arrow" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg>
           </a>
-          <a class="layout-index__card" href="#layout-settings">
-            <span class="layout-index__no">04</span>
-            <span class="layout-index__body">
-              <b><svg class="icon" aria-hidden="true"><use href="#i-settings"></use></svg>设置与表单</b>
-              <span>工作区侧栏 · 设置分组 · 分组表单 · 开关列表</span>
-            </span>
-            <svg class="icon layout-index__arrow" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg>
-          </a>
           <a class="layout-index__card" href="#layout-auth">
-            <span class="layout-index__no">05</span>
+            <span class="layout-index__no">03</span>
             <span class="layout-index__body">
               <b><svg class="icon" aria-hidden="true"><use href="#i-shield"></use></svg>账号与安全</b>
               <span>工作区侧栏 · 登录方式 · 两步验证 · 会话设备</span>
@@ -215,7 +198,7 @@ onBeforeUnmount(() => {
             <svg class="icon layout-index__arrow" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg>
           </a>
           <a class="layout-index__card" href="#layout-marketing">
-            <span class="layout-index__no">06</span>
+            <span class="layout-index__no">04</span>
             <span class="layout-index__body">
               <b><svg class="icon" aria-hidden="true"><use href="#i-card"></use></svg>账单与套餐</b>
               <span>工作区侧栏 · 套餐摘要 · 三列定价 · FAQ</span>
@@ -227,21 +210,19 @@ onBeforeUnmount(() => {
 
       <nav class="subnav" data-spy aria-label="页面布局章节">
         <a class="subnav__link" href="#layout-dashboard">01 运营控制台</a>
-        <a class="subnav__link" href="#layout-table">02 数据列表</a>
-        <a class="subnav__link" href="#layout-detail">03 项目详情</a>
-        <a class="subnav__link" href="#layout-settings">04 设置与表单</a>
-        <a class="subnav__link" href="#layout-auth">05 账号与安全</a>
-        <a class="subnav__link" href="#layout-marketing">06 账单与套餐</a>
+        <a class="subnav__link" href="#layout-detail">02 项目详情</a>
+        <a class="subnav__link" href="#layout-auth">03 账号与安全</a>
+        <a class="subnav__link" href="#layout-marketing">04 账单与套餐</a>
       </nav>
 
       <div class="card layouts-filter">
         <div class="layouts-filter__search">
-          <LumaSearchInput v-model="layoutQuery" placeholder="搜索布局，例如：工作区、素材、项目、设置、账单…" />
+          <LumaSearchInput v-model="layoutQuery" placeholder="搜索布局，例如：工作区、项目、账号、账单…" />
         </div>
         <div class="layouts-filter__cats" role="group" aria-label="布局分类筛选">
           <button v-for="cat in layoutCats" :key="cat.key" class="layouts-filter__cat" :class="{ 'is-active': layoutCat === cat.key }" type="button" :aria-pressed="layoutCat === cat.key ? 'true' : 'false'" @click="layoutCat = cat.key">{{ cat.label }}</button>
         </div>
-        <span class="layouts-filter__meta">显示 {{ matchCount }} / 6 套</span>
+        <span class="layouts-filter__meta">显示 {{ matchCount }} / 4 套</span>
         <LumaButton variant="outline" icon="box" @click="goTemplates">更多模板 · 12 套</LumaButton>
       </div>
       <div v-if="noLayoutResults" class="card layouts-filter-empty">
@@ -269,18 +250,7 @@ onBeforeUnmount(() => {
       <span class="tag">图表卡片</span>
     </div>
   </header>
-  <div class="browser">
-    <div class="browser__bar">
-      <div class="browser__dots" aria-hidden="true"><i></i><i></i><i></i></div>
-      <div class="browser__url"><svg class="icon" aria-hidden="true"><use href="#i-lock"></use></svg>luma.app / workspace / dashboard</div>
-      <div class="browser__actions">
-        <span class="browser__size">DESKTOP · 1440</span>
-        <button class="browser__expand" type="button" data-expand aria-expanded="false">
-          <svg class="icon" aria-hidden="true"><use href="#i-maximize"></use></svg><span>全屏预览</span>
-        </button>
-      </div>
-    </div>
-    <div class="browser__viewport">
+  <BrowserFrame url="luma.app / workspace / dashboard" size-label="DESKTOP · 1440" aria-label="页面布局预览" :teleport="false">
       <WorkspaceShell
         active="dashboard"
         kicker="5 月 24 日 · 周五 · 数据更新于 2 分钟前"
@@ -473,154 +443,14 @@ onBeforeUnmount(() => {
                             </div>
                           </section>
       </WorkspaceShell>
-    </div>
-  </div>
+    </BrowserFrame>
 </section>
 
-<!-- ======================= 02 数据列表 · 素材库 ======================= -->
-<section class="layout-item" id="layout-table" aria-labelledby="lay-table-title">
-  <header class="layout-item__head">
-    <div class="layout-item__title-wrap">
-      <span class="f-no">02</span>
-      <div>
-        <h2 class="layout-item__title" id="lay-table-title">数据列表 · 素材库</h2>
-        <p class="layout-item__sub">复用同一工作区外壳与页头，承载四格统计条 + 可搜索、可按状态下拉筛选的数据表格。搜索「气泡水」或切换投放状态试试。</p>
-      </div>
-    </div>
-    <div class="layout-item__tags">
-      <span class="tag">工作区外壳</span>
-      <span class="tag">筛选工具栏</span>
-      <span class="tag">可交互表格</span>
-    </div>
-  </header>
-  <div class="browser">
-    <div class="browser__bar">
-      <div class="browser__dots" aria-hidden="true"><i></i><i></i><i></i></div>
-      <div class="browser__url"><svg class="icon" aria-hidden="true"><use href="#i-lock"></use></svg>luma.app / workspace / assets</div>
-      <div class="browser__actions">
-        <span class="browser__size">DESKTOP · 1440</span>
-        <button class="browser__expand" type="button" data-expand aria-expanded="false">
-          <svg class="icon" aria-hidden="true"><use href="#i-maximize"></use></svg><span>全屏预览</span>
-        </button>
-      </div>
-    </div>
-    <div class="browser__viewport">
-      <WorkspaceShell active="assets" kicker="素材管理" title="素材库" content-class="workspace-assets">
-        <template #actions>
-          <button class="btn btn--outline" type="button" data-toast-title="导入素材" data-toast-message="演示环境：这里会打开批量导入面板。" data-toast-tone="brand">
-            <svg class="icon" aria-hidden="true"><use href="#i-upload"></use></svg>导入
-          </button>
-          <button class="btn btn--primary" type="button" data-toast-title="新建素材" data-toast-message="演示环境：这里会打开新建素材表单。" data-toast-tone="brand">
-            <svg class="icon" aria-hidden="true"><use href="#i-plus"></use></svg>新建素材
-          </button>
-        </template>
-                        <div class="stats-strip">
-                          <div class="stat-mini" data-tone="brand">
-                            <span class="stat-mini__icon"><svg class="icon" aria-hidden="true"><use href="#i-layers"></use></svg></span>
-                            <div><b>121</b><span>全部有效素材</span></div>
-                          </div>
-                          <div class="stat-mini" data-tone="green">
-                            <span class="stat-mini__icon"><svg class="icon" aria-hidden="true"><use href="#i-check-circle"></use></svg></span>
-                            <div><b>64</b><span>有成交素材</span></div>
-                          </div>
-                          <div class="stat-mini" data-tone="blue">
-                            <span class="stat-mini__icon"><svg class="icon" aria-hidden="true"><use href="#i-target"></use></svg></span>
-                            <div><b>4.08</b><span>平均投产 ROI</span></div>
-                          </div>
-                          <div class="stat-mini" data-tone="gold">
-                            <span class="stat-mini__icon"><svg class="icon" aria-hidden="true"><use href="#i-activity"></use></svg></span>
-                            <div><b>84</b><span>今日已发布</span></div>
-                          </div>
-                        </div>
-
-                        <section class="card tpl-crud-card dt-assets-card">
-                          <div class="tpl-crud-filter">
-                            <div class="tpl-filter-grid">
-                              <div class="field">
-                                <LumaSearchInput v-model="assetSearch" placeholder="搜索素材…" aria-label="搜索素材" />
-                              </div>
-                              <div class="field">
-                                <LumaSelect v-model="assetStatus" :options="assetStatusOptions" aria-label="投放状态" />
-                              </div>
-                              <div class="field">
-                                <LumaSelect v-model="assetPlatform" :options="assetPlatformOptions" aria-label="投放平台" />
-                              </div>
-                              <div class="field">
-                                <LumaDateRange v-model="assetDateRange" aria-label="发布日期" />
-                              </div>
-                              <div class="tpl-filter-actions">
-                                <LumaButton icon="filter" @click="applyAssetFilters">查询</LumaButton>
-                                <LumaButton variant="ghost" @click="resetAssetFilters">重置</LumaButton>
-                                <span class="tpl-filter-actions__divider" aria-hidden="true"></span>
-                                <div ref="assetColMenu" v-click-outside="() => (assetColMenuOpen = false)" class="dropdown dropdown--end luma-table-cols" :class="{ 'is-open': assetColMenuOpen }">
-                                  <LumaIconButton icon="sliders" label="列设置" tooltip="列设置" surface :aria-expanded="assetColMenuOpen ? 'true' : 'false'" @click="assetColMenuOpen = !assetColMenuOpen" />
-                                  <div v-show="assetColMenuOpen" class="menu menu--sm luma-table-cols__menu" role="menu">
-                                    <div class="menu__label">显示列</div>
-                                    <label v-for="column in assetColumns" :key="column.key" class="luma-table-cols__item">
-                                      <input type="checkbox" :checked="!assetHidden.includes(column.key)" @change="toggleAssetColumn(column.key)">
-                                      <span>{{ column.label }}</span>
-                                    </label>
-                                  </div>
-                                </div>
-                                <LumaIconButton icon="refresh" label="刷新数据" tooltip="刷新数据" surface :disabled="assetLoading" @click="refreshAssets" />
-                              </div>
-                            </div>
-                          </div>
-                          <LumaDataTable
-                            v-model:page-size="assetPageSize"
-                            :columns="assetColumns"
-                            :rows="assetRowsFiltered"
-                            :show-header="false"
-                            :hidden-column-keys="assetHidden"
-                            :searchable="false"
-                            :search-value="assetSearch"
-                            :search-keys="['name', 'code', 'channel', 'statusLabel', 'hidden']"
-                            :page-sizes="[5, 10, 20]"
-                            :loading="assetLoading"
-                            sortable
-                            expandable
-                            batch-actions
-                            show-page-size
-                            @selection-change="assetSelected = $event"
-                          >
-                            <template #cell-name="{ row }">
-                              <div class="cell-main">
-                                <span class="thumb" :data-tone="String(row.thumbTone)"><LumaIcon :name="'image'" /></span>
-                                <div><span class="cell-title">{{ row.name }}</span><span class="cell-sub">{{ row.code }} · {{ row.type }} · {{ row.dateLabel }}</span></div>
-                              </div>
-                            </template>
-                            <template #cell-channel="{ row }"><span class="tag">{{ row.channel }}</span></template>
-                            <template #cell-status="{ row }"><LumaBadge :tone="String(row.statusTone)" dot>{{ row.statusLabel }}</LumaBadge></template>
-                            <template #cell-cost="{ row }"><span class="cell-num" :class="{ 'is-muted': row.cost === '—' }">{{ row.cost }}</span></template>
-                            <template #cell-roi="{ row }"><span class="cell-num" :style="row.roi === '—' ? 'color:var(--text-tertiary)' : row.status === 'attention' ? 'color:var(--red-deep);font-weight:650' : 'color:var(--ink-900);font-weight:650'">{{ row.roi }}</span></template>
-                            <template #cell-amount="{ row }"><span class="cell-num" :class="{ 'is-muted': row.amount === '—' }">{{ row.amount }}</span></template>
-                            <template #cell-action>
-                              <LumaIconButton icon="more-horizontal" label="更多操作" />
-                            </template>
-                            <template #expand="{ row }">
-                              <div class="tpl-expand-row">
-                                <div class="tpl-expand-item"><span>素材编号</span><b>{{ row.code }}</b></div>
-                                <div class="tpl-expand-item"><span>内容类型</span><b>{{ row.type }}</b></div>
-                                <div class="tpl-expand-item"><span>投放平台</span><b>{{ row.channel }}</b></div>
-                                <div class="tpl-expand-item"><span>发布日期</span><b>{{ row.date }}</b></div>
-                                <div class="tpl-expand-item"><span>成交金额</span><b>{{ row.amount }}</b></div>
-                              </div>
-                            </template>
-                            <template #batch-actions="{ selected }">
-                              <LumaButton variant="outline" icon="download" @click="showToast({ title: '已导出所选素材', message: `已导出 ${selected.length} 条素材数据（演示环境）。`, tone: 'green' })">导出所选</LumaButton>
-                            </template>
-                          </LumaDataTable>
-                        </section>
-      </WorkspaceShell>
-    </div>
-  </div>
-</section>
-
-<!-- ======================= 03 项目详情 ======================= -->
+<!-- ======================= 02 项目详情 ======================= -->
 <section class="layout-item" id="layout-detail" aria-labelledby="lay-detail-title">
   <header class="layout-item__head">
     <div class="layout-item__title-wrap">
-      <span class="f-no">03</span>
+      <span class="f-no">02</span>
       <div>
         <h2 class="layout-item__title" id="lay-detail-title">项目详情</h2>
         <p class="layout-item__sub">工作区内的项目详情页：保留面包屑、极光项目头图、标签页与主辅双栏。切换标签页、勾选任务或在「讨论」里发送一条评论试试。</p>
@@ -633,18 +463,7 @@ onBeforeUnmount(() => {
       <span class="tag">主辅双栏</span>
     </div>
   </header>
-  <div class="browser">
-    <div class="browser__bar">
-      <div class="browser__dots" aria-hidden="true"><i></i><i></i><i></i></div>
-      <div class="browser__url"><svg class="icon" aria-hidden="true"><use href="#i-lock"></use></svg>luma.app / workspace / projects/spring-drink</div>
-      <div class="browser__actions">
-        <span class="browser__size">DESKTOP · 1440</span>
-        <button class="browser__expand" type="button" data-expand aria-expanded="false">
-          <svg class="icon" aria-hidden="true"><use href="#i-maximize"></use></svg><span>全屏预览</span>
-        </button>
-      </div>
-    </div>
-    <div class="browser__viewport">
+  <BrowserFrame url="luma.app / workspace / projects/spring-drink" size-label="DESKTOP · 1440" aria-label="页面布局预览" :teleport="false">
       <WorkspaceShell active="projects" kicker="工作区 / 项目 / 春日气泡水推广" title="项目详情" content-class="workspace-detail">
                       <div class="detail-wrap">
                         <nav class="breadcrumbs" aria-label="面包屑">
@@ -893,144 +712,14 @@ onBeforeUnmount(() => {
                         </div>
                       </div>
       </WorkspaceShell>
-    </div>
-  </div>
+    </BrowserFrame>
 </section>
 
-<!-- ======================= 04 设置与表单 ======================= -->
-<section class="layout-item" id="layout-settings" aria-labelledby="lay-settings-title">
-  <header class="layout-item__head">
-    <div class="layout-item__title-wrap">
-      <span class="f-no">04</span>
-      <div>
-        <h2 class="layout-item__title" id="lay-settings-title">设置与表单</h2>
-        <p class="layout-item__sub">工作区内的设置页：左侧分组设置导航 + 分组表单卡片 + 开关列表 + 底部保存栏。修改简介可实时看到字数统计，点击保存会触发轻提示。</p>
-      </div>
-    </div>
-    <div class="layout-item__tags">
-      <span class="tag">工作区外壳</span>
-      <span class="tag">分组表单</span>
-      <span class="tag">设置侧栏</span>
-      <span class="tag">开关列表</span>
-    </div>
-  </header>
-  <div class="browser">
-    <div class="browser__bar">
-      <div class="browser__dots" aria-hidden="true"><i></i><i></i><i></i></div>
-      <div class="browser__url"><svg class="icon" aria-hidden="true"><use href="#i-lock"></use></svg>luma.app / workspace / settings/profile</div>
-      <div class="browser__actions">
-        <span class="browser__size">DESKTOP · 1440</span>
-        <button class="browser__expand" type="button" data-expand aria-expanded="false">
-          <svg class="icon" aria-hidden="true"><use href="#i-maximize"></use></svg><span>全屏预览</span>
-        </button>
-      </div>
-    </div>
-    <div class="browser__viewport">
-      <WorkspaceShell active="settings" kicker="工作区 / 设置" title="工作区设置" content-class="workspace-settings">
-                      <div class="settings-wrap">
-                        <aside class="settings-side" aria-label="设置导航">
-                          <span class="settings-side__label">账号</span>
-                          <span class="settings-link is-active" aria-current="page"><svg class="icon" aria-hidden="true"><use href="#i-user"></use></svg>个人资料</span>
-                          <span class="settings-link"><svg class="icon" aria-hidden="true"><use href="#i-shield"></use></svg>账号安全</span>
-                          <span class="settings-side__label">偏好</span>
-                          <span class="settings-link"><svg class="icon" aria-hidden="true"><use href="#i-sun"></use></svg>外观与主题</span>
-                          <span class="settings-link"><svg class="icon" aria-hidden="true"><use href="#i-bell"></use></svg>通知设置</span>
-                          <span class="settings-side__label">团队</span>
-                          <span class="settings-link"><svg class="icon" aria-hidden="true"><use href="#i-users"></use></svg>成员与权限</span>
-                          <span class="settings-link"><svg class="icon" aria-hidden="true"><use href="#i-card"></use></svg>账单与套餐</span>
-                        </aside>
-
-                        <div class="settings-main">
-                          <div class="settings-head">
-                            <h3>个人资料</h3>
-                            <p>管理你的公开信息、头像与界面偏好，修改会同步到全部设备。</p>
-                          </div>
-
-                          <section class="card settings-card" aria-label="基本信息">
-                            <div class="settings-card__head">
-                              <h4>基本信息</h4>
-                              <p>这些信息会展示在团队成员列表与评论中。</p>
-                            </div>
-                            <div class="avatar-edit">
-                              <span class="avatar avatar--xl avatar--round avatar--solid" data-tone="brand">林</span>
-                              <div class="avatar-edit__body">
-                                <b>个人头像</b>
-                                <span>推荐 256 × 256 的 PNG 或 JPG，不超过 2 MB。</span>
-                                <div class="avatar-edit__actions">
-                                  <button class="btn btn--outline" type="button" data-toast-title="更换头像" data-toast-message="演示环境：这里会打开本地文件选择。" data-toast-tone="brand">上传新头像</button>
-                                  <button class="btn btn--ghost" type="button" data-toast-title="已移除头像" data-toast-message="演示环境：将恢复为默认首字母头像。" data-toast-tone="neutral">移除</button>
-                                </div>
-                              </div>
-                            </div>
-                            <div class="settings-form-grid">
-                              <div class="field">
-                                <label class="field__label" for="set-name">姓名</label>
-                                <input class="input" id="set-name" type="text" value="林夏">
-                              </div>
-                              <div class="field">
-                                <label class="field__label" for="set-title">职位</label>
-                                <input class="input" id="set-title" type="text" value="投放策略负责人">
-                              </div>
-                              <div class="field">
-                                <label class="field__label" for="set-email">工作邮箱</label>
-                                <input class="input" id="set-email" type="email" value="linxia@luma.app">
-                              </div>
-                              <div class="field">
-                                <label class="field__label" for="set-phone">手机号</label>
-                                <input class="input" id="set-phone" type="text" value="138 **** 6621">
-                              </div>
-                              <div class="field field--full">
-                                <div class="field__label">
-                                  <label class="field__label-text" for="set-bio">个人简介</label>
-                                  <span class="field__count" data-counter-for="set-bio">0 / 120</span>
-                                </div>
-                                <textarea class="input textarea" id="set-bio" maxlength="120" data-counter placeholder="介绍一下你负责的业务方向…">专注内容投放与增长策略，喜欢把复杂的数据讲成清晰的故事。</textarea>
-                              </div>
-                            </div>
-                          </section>
-
-                          <section class="card settings-card" aria-label="界面与通知偏好">
-                            <div class="settings-card__head">
-                              <h4>界面与通知偏好</h4>
-                              <p>根据你的工作节奏调整柔光效果与消息提醒。</p>
-                            </div>
-                            <div class="switch-row">
-                              <div><div class="switch-row__title">柔光动效</div><div class="switch-row__desc">在页面切换与悬停时保留细腻的过渡动画</div></div>
-                              <label class="switch" aria-label="柔光动效"><input class="switch__input" type="checkbox" checked><span class="switch__track"></span></label>
-                            </div>
-                            <div class="switch-row">
-                              <div><div class="switch-row__title">每周经营摘要</div><div class="switch-row__desc">每周一 09:00 通过邮件发送上周表现</div></div>
-                              <label class="switch" aria-label="每周经营摘要"><input class="switch__input" type="checkbox" checked><span class="switch__track"></span></label>
-                            </div>
-                            <div class="switch-row">
-                              <div><div class="switch-row__title">异常退款提醒</div><div class="switch-row__desc">退款率超过近 30 日均值时立即通知</div></div>
-                              <label class="switch" aria-label="异常退款提醒"><input class="switch__input" type="checkbox" checked><span class="switch__track"></span></label>
-                            </div>
-                            <div class="switch-row">
-                              <div><div class="switch-row__title">仅工作日免打扰</div><div class="switch-row__desc">周末与法定节假日暂停非紧急推送</div></div>
-                              <label class="switch" aria-label="仅工作日免打扰"><input class="switch__input" type="checkbox"><span class="switch__track"></span></label>
-                            </div>
-                          </section>
-
-                          <div class="settings-foot">
-                            <span class="settings-foot__hint"><svg class="icon" aria-hidden="true"><use href="#i-check-circle"></use></svg>所有更改已自动保存到本地草稿</span>
-                            <div class="settings-foot__actions">
-                              <button class="btn btn--ghost" type="button" data-toast-title="已放弃更改" data-toast-message="表单已恢复到上次保存的内容。" data-toast-tone="neutral">取消</button>
-                              <button class="btn btn--primary" type="button" data-toast-title="设置已保存" data-toast-message="你的个人资料与偏好已同步到所有设备。" data-toast-tone="green"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg>保存更改</button>
-                            </div>
-                          </div>
-                        </div>
-                      </div>
-      </WorkspaceShell>
-    </div>
-  </div>
-</section>
-
-<!-- ======================= 05 账号与安全 ======================= -->
+<!-- ======================= 03 账号与安全 ======================= -->
 <section class="layout-item" id="layout-auth" aria-labelledby="lay-auth-title">
   <header class="layout-item__head">
     <div class="layout-item__title-wrap">
-      <span class="f-no">05</span>
+      <span class="f-no">03</span>
       <div>
         <h2 class="layout-item__title" id="lay-auth-title">账号与安全</h2>
         <p class="layout-item__sub">登录与认证重做为工作区安全中心：安全概览、登录方式（密码 / SSO / 通行密钥）、两步验证、登录设备与修改密码表单，全部沿用工作区外壳。</p>
@@ -1043,18 +732,7 @@ onBeforeUnmount(() => {
       <span class="tag">两步验证</span>
     </div>
   </header>
-  <div class="browser">
-    <div class="browser__bar">
-      <div class="browser__dots" aria-hidden="true"><i></i><i></i><i></i></div>
-      <div class="browser__url"><svg class="icon" aria-hidden="true"><use href="#i-lock"></use></svg>luma.app / workspace / security</div>
-      <div class="browser__actions">
-        <span class="browser__size">DESKTOP · 1440</span>
-        <button class="browser__expand" type="button" data-expand aria-expanded="false">
-          <svg class="icon" aria-hidden="true"><use href="#i-maximize"></use></svg><span>全屏预览</span>
-        </button>
-      </div>
-    </div>
-    <div class="browser__viewport">
+  <BrowserFrame url="luma.app / workspace / security" size-label="DESKTOP · 1440" aria-label="页面布局预览" :teleport="false">
       <WorkspaceShell active="security" kicker="账号与认证 / 安全中心" title="账号与安全" content-class="workspace-security">
         <template #actions>
           <button class="btn btn--outline" type="button" data-toast-title="安全检测已重新运行" data-toast-message="当前账号安全评分 92 分，未发现异常登录。" data-toast-tone="green">
@@ -1222,15 +900,14 @@ onBeforeUnmount(() => {
           </aside>
         </div>
       </WorkspaceShell>
-    </div>
-  </div>
+    </BrowserFrame>
 </section>
 
-<!-- ======================= 06 账单与套餐 ======================= -->
+<!-- ======================= 04 账单与套餐 ======================= -->
 <section class="layout-item" id="layout-marketing" aria-labelledby="lay-marketing-title">
   <header class="layout-item__head">
     <div class="layout-item__title-wrap">
-      <span class="f-no">06</span>
+      <span class="f-no">04</span>
       <div>
         <h2 class="layout-item__title" id="lay-marketing-title">账单与套餐</h2>
         <p class="layout-item__sub">定价与营销重做为工作区账单页：当前套餐摘要、月付 / 年付切换、三列套餐卡与常见问题手风琴，全部沿用工作区外壳。</p>
@@ -1243,18 +920,7 @@ onBeforeUnmount(() => {
       <span class="tag">FAQ 手风琴</span>
     </div>
   </header>
-  <div class="browser">
-    <div class="browser__bar">
-      <div class="browser__dots" aria-hidden="true"><i></i><i></i><i></i></div>
-      <div class="browser__url"><svg class="icon" aria-hidden="true"><use href="#i-lock"></use></svg>luma.app / workspace / billing</div>
-      <div class="browser__actions">
-        <span class="browser__size">DESKTOP · 1440</span>
-        <button class="browser__expand" type="button" data-expand aria-expanded="false">
-          <svg class="icon" aria-hidden="true"><use href="#i-maximize"></use></svg><span>全屏预览</span>
-        </button>
-      </div>
-    </div>
-    <div class="browser__viewport">
+  <BrowserFrame url="luma.app / workspace / billing" size-label="DESKTOP · 1440" aria-label="页面布局预览" :teleport="false">
       <WorkspaceShell active="billing" kicker="工作区 / 账单与套餐" title="账单与套餐" content-class="workspace-billing">
         <div class="billing-page" data-billing-scope>
           <section class="billing-summary" aria-label="当前套餐摘要">
@@ -1350,8 +1016,7 @@ onBeforeUnmount(() => {
           </section>
         </div>
       </WorkspaceShell>
-    </div>
-  </div>
+    </BrowserFrame>
 </section>
       </div>
     </div>
