@@ -40,6 +40,7 @@ const props = withDefaults(defineProps<{
   showPageSize?: boolean;
   showHeader?: boolean;
   hiddenColumnKeys?: string[];
+  compact?: boolean;
 }>(), {
   title: "素材表现明细",
   subtitle: "",
@@ -59,7 +60,8 @@ const props = withDefaults(defineProps<{
   searchValue: "",
   showPageSize: false,
   showHeader: true,
-  hiddenColumnKeys: () => []
+  hiddenColumnKeys: () => [],
+  compact: false
 });
 
 const emit = defineEmits<{
@@ -199,7 +201,7 @@ function formatCell(value: unknown) { return value === null || value === undefin
     </div>
     <div class="table-wrap luma-table-wrap" :class="{ 'is-loading': loading }">
       <div v-if="loading" class="luma-table__loading"><span class="spinner"></span><span>正在加载数据…</span></div>
-      <table class="table" :class="{ 'table--sticky': stickyHeader }">
+      <table class="table" :class="{ 'table--sticky': stickyHeader, 'table--compact': compact }">
         <thead>
           <tr>
             <th v-if="selectable" class="col-check">
@@ -260,7 +262,7 @@ function formatCell(value: unknown) { return value === null || value === undefin
         </tbody>
       </table>
     </div>
-    <div class="table-foot">
+    <div v-if="!compact" class="table-foot">
       <span>已选 <b style="color:var(--ink-900)">{{ selected.length }}</b> 项</span>
       <LumaPagination
         v-if="totalPages > 1 || showPageSize"

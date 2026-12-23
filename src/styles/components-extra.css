@@ -2005,3 +2005,12 @@ body.viewer-open { overflow: hidden; }
 .luma-price-card__action { margin-top: auto; }
 .luma-menu-side { flex: 1; min-height: 0; margin-top: 12px; }
 .luma-menu-side .luma-menu { gap: 0; }
+
+/* Layouts page custom components */
+.layouts-filter__cat.btn { height: auto; min-height: 28px; padding: 4px 11px; border-radius: 999px; font-size: 11px; }
+.layouts-filter__cat.btn.is-active { border-color: var(--brand-line); background: var(--brand-soft); color: var(--brand-deep); }
+.mk-faq .luma-collapse { gap: 8px; }
+.mk-faq .luma-collapse__item { border: 1px solid var(--line); border-radius: 14px; background: var(--surface-2); overflow: hidden; }
+.mk-faq .luma-collapse__item.is-open { border-color: var(--brand-line); background: var(--surface); }
+.mk-faq .luma-collapse__head { padding: 13px 16px; color: var(--ink-900); font-size: 12.5px; font-weight: 650; }
+.mk-faq .luma-collapse__body { padding: 0 16px 13px; color: var(--text-tertiary); font-size: 11.5px; line-height: 1.65; }

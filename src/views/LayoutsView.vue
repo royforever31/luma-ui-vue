@@ -9,9 +9,27 @@ import LumaDateRange from "@/components/form/LumaDateRange.vue";
 import LumaEmpty from "@/components/ui/LumaEmpty.vue";
 import LumaButton from "@/components/ui/LumaButton.vue";
 import LumaIconButton from "@/components/ui/LumaIconButton.vue";
+import LumaCard from "@/components/ui/LumaCard.vue";
+import LumaAvatar from "@/components/ui/LumaAvatar.vue";
 import LumaIcon from "@/components/ui/LumaIcon.vue";
 import LumaBadge from "@/components/ui/LumaBadge.vue";
 import LumaDataTable, { type DataColumn, type DataRow } from "@/components/data/LumaDataTable.vue";
+import LumaProgress from "@/components/feedback/LumaProgress.vue";
+import LumaTag from "@/components/ui/LumaTag.vue";
+import LumaTabs from "@/components/ui/LumaTabs.vue";
+import LumaSteps from "@/components/ui/LumaSteps.vue";
+import LumaCollapse from "@/components/ui/LumaCollapse.vue";
+import LumaSegmented from "@/components/ui/LumaSegmented.vue";
+import LumaCheckbox from "@/components/form/LumaCheckbox.vue";
+import LumaInput from "@/components/form/LumaInput.vue";
+import LumaPriceCard from "@/components/ui/LumaPriceCard.vue";
+import LumaTableFilterBar from "@/components/ui/LumaTableFilterBar.vue";
+import LumaList from "@/components/ui/LumaList.vue";
+import LumaListItem from "@/components/ui/LumaListItem.vue";
+import LumaCalendar from "@/components/ui/LumaCalendar.vue";
+import LumaOtpInput from "@/components/form/LumaOtpInput.vue";
+import LumaKanbanBoard from "@/components/ui/LumaKanbanBoard.vue";
+
 import { clickOutside } from "@/directives/clickOutside";
 import { showToast } from "@/composables/toast";
 import { useLayoutEnhancements } from "@/composables/useLayoutEnhancements";
@@ -19,6 +37,54 @@ import { useLayoutEnhancements } from "@/composables/useLayoutEnhancements";
 const root = ref<HTMLElement | null>(null);
 const router = useRouter();
 useLayoutEnhancements(root);
+
+const detailTab = ref("overview");
+const detailTabOptions = [
+  { value: "overview", label: "概览", icon: "pie" },
+  { value: "assets", label: "素材", count: 12 },
+  { value: "data", label: "数据表现" },
+  { value: "discuss", label: "讨论", count: 3 }
+];
+const detailSteps = [
+  { title: "策略确认", desc: "05.06 完成", state: "done" as const },
+  { title: "素材制作", desc: "05.12 完成", state: "done" as const },
+  { title: "投放测试", desc: "进行中 · 2 天", state: "active" as const },
+  { title: "放量复盘", desc: "06.15 开始", state: "todo" as const }
+];
+const detailTasks = ref([
+  { label: "确认三阶段预算分配", meta: "05.08", done: true },
+  { label: "完成 12 个素材的脚本与审核", meta: "05.12", done: true },
+  { label: "根据测试数据调整出价策略", meta: "05.26 截止", done: false },
+  { label: "准备放量复盘模板", meta: "06.10 截止", done: false }
+]);
+const publishColumns: DataColumn[] = [
+  { key: "name", label: "素材" },
+  { key: "channel", label: "渠道" },
+  { key: "owner", label: "负责人" },
+  { key: "time", label: "发布时间" },
+  { key: "status", label: "状态" }
+];
+const publishRows: DataRow[] = [
+  { id: "s1", name: "夏日气泡水 · 15s 种草", sub: "S-0241 · 视频", tone: "brand", channel: "抖音", owner: "周予", avatar: "周", ownerTone: "blue", time: "09:30", status: "已发布", statusTone: "green" },
+  { id: "s2", name: "通勤包里有什么 · 开箱", sub: "S-0238 · 图文", tone: "blue", channel: "小红书", owner: "林夏", avatar: "林", ownerTone: "brand", time: "12:00", status: "已发布", statusTone: "green" },
+  { id: "s3", name: "早八人的早餐 · 场景", sub: "S-0235 · 视频", tone: "gold", channel: "视频号", owner: "苏禾", avatar: "苏", ownerTone: "pink", time: "18:00", status: "待发布", statusTone: "gold" },
+  { id: "s4", name: "周末露营清单 · 合集", sub: "S-0229 · 图文", tone: "pink", channel: "小红书", owner: "周予", avatar: "周", ownerTone: "blue", time: "20:00", status: "已排期", statusTone: "blue" }
+];
+const billingCycle = ref("monthly");
+const billingOptions = [{ value: "monthly", label: "月付" }, { value: "yearly", label: "年付" }];
+const billingNote = computed(() => billingCycle.value === "monthly" ? "按月灵活付费，随时取消" : "年付立省 20%");
+const plans = [
+  { name: "基础版", description: "适合个人创作者与刚开始尝试投放的小团队。", tone: "neutral", monthly: "¥0", yearly: "¥0", period: "/ 月", features: ["最多 3 个投放计划", "10 个有效素材额度", "基础 KPI 看板", "7 天数据留存"], actionLabel: "免费开始", actionVariant: "outline" as const, free: true, highlight: false },
+  { name: "团队版", description: "适合需要协同与完整数据看板的增长团队。", tone: "brand", monthly: "¥199", yearly: "¥159", period: "/ 月 · 每位成员", features: ["无限投放计划与素材", "完整柔光 KPI 与趋势看板", "团队协作与权限管理", "自动周报与异常提醒", "365 天数据留存"], actionLabel: "开始 14 天试用", actionVariant: "primary" as const, free: false, highlight: true, badge: "最受欢迎" },
+  { name: "企业版", description: "适合多品牌、多区域与有合规要求的组织。", tone: "gold", monthly: "定制", yearly: "定制", period: "/ 按需报价", features: ["团队版全部功能", "SSO 与审计日志", "专属客户成功经理", "私有化部署与 SLA"], actionLabel: "联系方案顾问", actionVariant: "gold" as const, free: false, highlight: false }
+];
+const faqKeys = ref(["faq-1"]);
+const faqItems = [
+  { key: "faq-1", title: "可以随时切换或取消套餐吗？", content: "可以。升级立即生效，降级或取消将在当前计费周期结束时生效，期间不影响已发布内容与历史数据。" },
+  { key: "faq-2", title: "年付方案如何计算优惠？", content: "年付按 10 个月的费用收取 12 个月服务，相当于立省 20%。切换为年付后，页面上方价格会立即更新为折后月均价格。" },
+  { key: "faq-3", title: "是否提供发票与对公转账？", content: "团队版与企业版均支持增值税专用发票与对公转账；企业版可签署正式服务合同并约定付款周期。" }
+];
+
 
 const assetSearch = ref("");
 const assetStatus = ref("all");
@@ -215,22 +281,22 @@ onBeforeUnmount(() => {
         <a class="subnav__link" href="#layout-marketing">04 账单与套餐</a>
       </nav>
 
-      <div class="card layouts-filter">
+      <LumaCard variant="default" padding="none" class="layouts-filter">
         <div class="layouts-filter__search">
           <LumaSearchInput v-model="layoutQuery" placeholder="搜索布局，例如：工作区、项目、账号、账单…" />
         </div>
         <div class="layouts-filter__cats" role="group" aria-label="布局分类筛选">
-          <button v-for="cat in layoutCats" :key="cat.key" class="layouts-filter__cat" :class="{ 'is-active': layoutCat === cat.key }" type="button" :aria-pressed="layoutCat === cat.key ? 'true' : 'false'" @click="layoutCat = cat.key">{{ cat.label }}</button>
+          <LumaButton v-for="cat in layoutCats" :key="cat.key" variant="ghost" class="layouts-filter__cat" :class="{ 'is-active': layoutCat === cat.key }" :pressed="layoutCat === cat.key" @click="layoutCat = cat.key">{{ cat.label }}</LumaButton>
         </div>
         <span class="layouts-filter__meta">显示 {{ matchCount }} / 4 套</span>
         <LumaButton variant="outline" icon="box" @click="goTemplates">更多模板 · 12 套</LumaButton>
-      </div>
-      <div v-if="noLayoutResults" class="card layouts-filter-empty">
+      </LumaCard>
+      <LumaCard variant="default" padding="none" class="layouts-filter-empty" v-if="noLayoutResults">
         <LumaEmpty icon="layout" title="没有匹配的布局模板" description="试试搜索其他关键词，或前往模板库查看 12 套新增业务模板。">
           <LumaButton variant="outline" @click="resetLayoutFilter">重置筛选</LumaButton>
           <LumaButton icon="arrow-right" @click="goTemplates">浏览更多模板</LumaButton>
         </LumaEmpty>
-      </div>
+      </LumaCard>
 
       <div class="layouts-list">
 
@@ -245,9 +311,9 @@ onBeforeUnmount(() => {
       </div>
     </div>
     <div class="layout-item__tags">
-      <span class="tag">统一工作区外壳</span>
-      <span class="tag">4 列栅格</span>
-      <span class="tag">图表卡片</span>
+      <LumaTag >统一工作区外壳</LumaTag>
+      <LumaTag >4 列栅格</LumaTag>
+      <LumaTag >图表卡片</LumaTag>
     </div>
   </header>
   <BrowserFrame url="luma.app / workspace / dashboard" size-label="DESKTOP · 1440" aria-label="页面布局预览" :teleport="false">
@@ -264,8 +330,8 @@ onBeforeUnmount(() => {
                               <h4>成交稳步回升，投产比高出均值 12%</h4>
                               <p>近 7 天净成交 ¥36,820，较上周 +12.4%。「夏日气泡水」贡献了 27% 的成交金额，建议继续加投。</p>
                               <div class="dash-hero__actions">
-                                <button class="btn btn--primary" type="button" data-toast-title="周报已生成" data-toast-message="本周经营摘要已生成，可在报告中心查看。" data-toast-tone="brand">查看周报<svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></button>
-                                <button class="btn btn--ghost" type="button" data-toast-title="指标设置" data-toast-message="演示环境：这里可以自定义摘要中展示的指标。" data-toast-tone="brand">调整指标</button>
+                                <LumaButton variant="primary" iconRight="arrow-right" data-toast-title="周报已生成" data-toast-message="本周经营摘要已生成，可在报告中心查看。" data-toast-tone="brand">查看周报</LumaButton>
+                                <LumaButton variant="ghost" data-toast-title="指标设置" data-toast-message="演示环境：这里可以自定义摘要中展示的指标。" data-toast-tone="brand">调整指标</LumaButton>
                               </div>
                             </div>
                             <div class="dash-hero__visual">
@@ -330,7 +396,7 @@ onBeforeUnmount(() => {
                           </section>
 
                           <section class="dash-grid" aria-label="趋势与渠道">
-                            <div class="card dash-panel">
+                            <LumaCard variant="default" padding="none" class="dash-panel">
                               <div class="card__head">
                                 <div>
                                   <div class="card__title"><svg class="icon" aria-hidden="true"><use href="#i-chart"></use></svg>成交与消耗趋势</div>
@@ -362,15 +428,15 @@ onBeforeUnmount(() => {
                                 <div class="dash-chart__y" aria-hidden="true"><span>8k</span><span>6k</span><span>4k</span><span>2k</span><span>0</span></div>
                               </div>
                               <div class="dash-chart__x" aria-hidden="true"><span>05-18</span><span>05-19</span><span>05-20</span><span>05-21</span><span>05-22</span><span>05-23</span><span>05-24</span></div>
-                            </div>
+                            </LumaCard>
 
-                            <div class="card dash-panel">
+                            <LumaCard variant="default" padding="none" class="dash-panel">
                               <div class="card__head">
                                 <div>
                                   <div class="card__title"><svg class="icon" aria-hidden="true"><use href="#i-pie"></use></svg>渠道贡献</div>
                                   <p class="card__desc">按成交金额占比</p>
                                 </div>
-                                <button class="icon-btn icon-btn--sm" type="button" aria-label="更多渠道操作"><svg class="icon" aria-hidden="true"><use href="#i-more-horizontal"></use></svg></button>
+                                <LumaIconButton icon="more-horizontal" label="更多渠道操作" />
                               </div>
                               <div class="donut-wrap">
                                 <div class="donut" role="img" aria-label="渠道贡献：抖音 46%，小红书 31%，视频号 23%">
@@ -393,55 +459,40 @@ onBeforeUnmount(() => {
                                   <div class="donut-legend__item"><i style="background:var(--pink)"></i>视频号<span>23%</span><b>¥1,828.22</b></div>
                                 </div>
                               </div>
-                            </div>
+                            </LumaCard>
                           </section>
 
-                          <section class="card dash-bottom" aria-label="今日发布计划">
+                          <LumaCard variant="default" padding="none" class="dash-bottom" aria-label="今日发布计划">
                             <div class="card__head">
                               <div>
                                 <div class="card__title"><svg class="icon" aria-hidden="true"><use href="#i-calendar"></use></svg>今日发布计划</div>
                                 <p class="card__desc">共 84 条 · 已按计划发布</p>
                               </div>
-                              <button class="btn btn--link btn--sm" type="button" data-toast-title="已跳转到发布计划" data-toast-message="演示环境：这里会打开完整的发布计划列表。" data-toast-tone="brand">查看全部<svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg></button>
+                              <LumaButton variant="link" class="btn--sm" iconRight="arrow-right" data-toast-title="已跳转到发布计划" data-toast-message="演示环境：这里会打开完整的发布计划列表。" data-toast-tone="brand">查看全部</LumaButton>
                             </div>
-                            <div class="table-wrap">
-                              <table class="table table--compact">
-                                <thead>
-                                  <tr><th>素材</th><th>渠道</th><th>负责人</th><th>发布时间</th><th>状态</th></tr>
-                                </thead>
-                                <tbody>
-                                  <tr>
-                                    <td><div class="cell-main"><span class="thumb" data-tone="brand" style="width:28px;height:28px;border-radius:9px"><svg class="icon" aria-hidden="true"><use href="#i-image"></use></svg></span><div><span class="cell-title">夏日气泡水 · 15s 种草</span><span class="cell-sub">S-0241 · 视频</span></div></div></td>
-                                    <td>抖音</td>
-                                    <td><div class="cell-main"><span class="avatar avatar--round" data-tone="blue" style="width:24px;height:24px;border-radius:50%;font-size:9px">周</span>周予</div></td>
-                                    <td class="u-num">09:30</td>
-                                    <td><span class="badge" data-tone="green"><span class="badge__dot"></span>已发布</span></td>
-                                  </tr>
-                                  <tr>
-                                    <td><div class="cell-main"><span class="thumb" data-tone="blue" style="width:28px;height:28px;border-radius:9px"><svg class="icon" aria-hidden="true"><use href="#i-image"></use></svg></span><div><span class="cell-title">通勤包里有什么 · 开箱</span><span class="cell-sub">S-0238 · 图文</span></div></div></td>
-                                    <td>小红书</td>
-                                    <td><div class="cell-main"><span class="avatar avatar--round avatar--solid" data-tone="brand" style="width:24px;height:24px;border-radius:50%;font-size:9px">林</span>林夏</div></td>
-                                    <td class="u-num">12:00</td>
-                                    <td><span class="badge" data-tone="green"><span class="badge__dot"></span>已发布</span></td>
-                                  </tr>
-                                  <tr>
-                                    <td><div class="cell-main"><span class="thumb" data-tone="gold" style="width:28px;height:28px;border-radius:9px"><svg class="icon" aria-hidden="true"><use href="#i-image"></use></svg></span><div><span class="cell-title">早八人的早餐 · 场景</span><span class="cell-sub">S-0235 · 视频</span></div></div></td>
-                                    <td>视频号</td>
-                                    <td><div class="cell-main"><span class="avatar avatar--round" data-tone="pink" style="width:24px;height:24px;border-radius:50%;font-size:9px">苏</span>苏禾</div></td>
-                                    <td class="u-num">18:00</td>
-                                    <td><span class="badge" data-tone="gold"><span class="badge__dot"></span>待发布</span></td>
-                                  </tr>
-                                  <tr>
-                                    <td><div class="cell-main"><span class="thumb" data-tone="pink" style="width:28px;height:28px;border-radius:9px"><svg class="icon" aria-hidden="true"><use href="#i-image"></use></svg></span><div><span class="cell-title">周末露营清单 · 合集</span><span class="cell-sub">S-0229 · 图文</span></div></div></td>
-                                    <td>小红书</td>
-                                    <td><div class="cell-main"><span class="avatar avatar--round" data-tone="blue" style="width:24px;height:24px;border-radius:50%;font-size:9px">周</span>周予</div></td>
-                                    <td class="u-num">20:00</td>
-                                    <td><span class="badge" data-tone="blue"><span class="badge__dot"></span>已排期</span></td>
-                                  </tr>
-                                </tbody>
-                              </table>
-                            </div>
-                          </section>
+                            <LumaDataTable
+                              compact
+                              :show-header="false"
+                              :selectable="false"
+                              :searchable="false"
+                              :page-size="0"
+                              :columns="publishColumns"
+                              :rows="publishRows"
+                            >
+                              <template #cell-name="{ row }">
+                                <div class="cell-main">
+                                  <span class="thumb" :data-tone="row.tone" style="width:28px;height:28px;border-radius:9px"><LumaIcon name="image" /></span>
+                                  <div><span class="cell-title">{{ row.name }}</span><span class="cell-sub">{{ row.sub }}</span></div>
+                                </div>
+                              </template>
+                              <template #cell-owner="{ row }">
+                                <div class="cell-main"><LumaAvatar :name="String(row.avatar)" :tone="String(row.ownerTone)" size="sm" />{{ row.owner }}</div>
+                              </template>
+                              <template #cell-status="{ row }">
+                                <LumaBadge :tone="String(row.statusTone)" dot>{{ row.status }}</LumaBadge>
+                              </template>
+                            </LumaDataTable>
+                          </LumaCard>
       </WorkspaceShell>
     </BrowserFrame>
 </section>
@@ -457,10 +508,10 @@ onBeforeUnmount(() => {
       </div>
     </div>
     <div class="layout-item__tags">
-      <span class="tag">工作区外壳</span>
-      <span class="tag">面包屑</span>
-      <span class="tag">标签页</span>
-      <span class="tag">主辅双栏</span>
+      <LumaTag >工作区外壳</LumaTag>
+      <LumaTag >面包屑</LumaTag>
+      <LumaTag >标签页</LumaTag>
+      <LumaTag >主辅双栏</LumaTag>
     </div>
   </header>
   <BrowserFrame url="luma.app / workspace / projects/spring-drink" size-label="DESKTOP · 1440" aria-label="页面布局预览" :teleport="false">
@@ -480,8 +531,8 @@ onBeforeUnmount(() => {
                           <span class="icon-tile icon-tile--lg detail-hero__icon" data-tone="brand"><svg class="icon" aria-hidden="true"><use href="#i-layers"></use></svg></span>
                           <div class="detail-hero__main">
                             <div class="detail-hero__status">
-                              <span class="badge" data-tone="green"><span class="badge__dot"></span>进行中</span>
-                              <span class="tag tag--soft" data-tone="gold"><svg class="icon" aria-hidden="true"><use href="#i-sparkles"></use></svg>重点计划</span>
+                              <LumaBadge tone="green" dot>进行中</LumaBadge>
+                              <LumaTag tone="gold" icon="sparkles">重点计划</LumaTag>
                             </div>
                             <h3>春日气泡水 · 新品推广计划</h3>
                             <p>面向 22–30 岁通勤人群，围绕「0 糖 0 脂」与便携瓶身，在抖音、小红书与视频号进行三阶段种草投放。</p>
@@ -493,89 +544,49 @@ onBeforeUnmount(() => {
                             </div>
                           </div>
                           <div class="detail-hero__actions">
-                            <button class="btn btn--outline btn--sm" type="button" data-toast-title="分享链接已复制" data-toast-message="https://luma.app/p/spring-drink" data-toast-tone="brand"><svg class="icon" aria-hidden="true"><use href="#i-link"></use></svg>分享</button>
-                            <button class="btn btn--primary btn--sm" type="button" data-toast-title="编辑项目" data-toast-message="演示环境：这里会进入项目编辑模式。" data-toast-tone="brand"><svg class="icon" aria-hidden="true"><use href="#i-edit"></use></svg>编辑</button>
-                            <button class="icon-btn icon-btn--surface" type="button" aria-label="更多操作"><svg class="icon" aria-hidden="true"><use href="#i-more-horizontal"></use></svg></button>
+                            <LumaButton variant="outline" class="btn--sm" icon="link" data-toast-title="分享链接已复制" data-toast-message="https://luma.app/p/spring-drink" data-toast-tone="brand">分享</LumaButton>
+                            <LumaButton variant="primary" class="btn--sm" icon="edit" data-toast-title="编辑项目" data-toast-message="演示环境：这里会进入项目编辑模式。" data-toast-tone="brand">编辑</LumaButton>
+                            <LumaIconButton icon="more-horizontal" label="更多操作" surface />
                           </div>
                         </section>
 
-                        <div class="tabs detail-tabs" data-tabs="detail-tabs" role="tablist" aria-label="项目视图">
-                          <button class="tab is-active" type="button" role="tab" aria-selected="true" data-tab="overview"><svg class="icon" aria-hidden="true"><use href="#i-pie"></use></svg>概览</button>
-                          <button class="tab" type="button" role="tab" aria-selected="false" data-tab="assets" tabindex="-1">素材<span class="tab__count">12</span></button>
-                          <button class="tab" type="button" role="tab" aria-selected="false" data-tab="data" tabindex="-1">数据表现</button>
-                          <button class="tab" type="button" role="tab" aria-selected="false" data-tab="discuss" tabindex="-1">讨论<span class="tab__count">3</span></button>
-                        </div>
+                        <LumaTabs v-model="detailTab" :options="detailTabOptions" class="detail-tabs" aria-label="项目视图" />
 
                         <div class="detail-panels">
                           <!-- 概览 -->
-                          <div class="tab-panel is-active" role="tabpanel" data-tab-group="detail-tabs" data-tab-panel="overview">
+                          <div class="tab-panel is-active" role="tabpanel" v-show="detailTab === 'overview'">
                             <div class="detail-grid">
                               <div class="detail-col">
-                                <section class="card detail-card" aria-label="执行进度">
+                                <LumaCard variant="default" padding="none" class="detail-card" aria-label="执行进度">
                                   <div class="card__head">
                                     <div>
                                       <div class="card__title"><svg class="icon" aria-hidden="true"><use href="#i-target"></use></svg>执行进度</div>
                                       <p class="card__desc">当前处于「投放测试」阶段，预计 2 天后进入放量复盘。</p>
                                     </div>
-                                    <span class="badge" data-tone="brand">68%</span>
+                                    <LumaBadge tone="brand">68%</LumaBadge>
                                   </div>
-                                  <div class="steps steps--mini" role="list" aria-label="执行步骤">
-                                    <div class="step is-done" role="listitem">
-                                      <span class="step__dot"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></span>
-                                      <div class="step__body"><span class="step__title">策略确认</span><span class="step__desc">05.06 完成</span></div>
-                                      <span class="step__line"></span>
-                                    </div>
-                                    <div class="step is-done" role="listitem">
-                                      <span class="step__dot"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg></span>
-                                      <div class="step__body"><span class="step__title">素材制作</span><span class="step__desc">05.12 完成</span></div>
-                                      <span class="step__line"></span>
-                                    </div>
-                                    <div class="step is-active" role="listitem" aria-current="step">
-                                      <span class="step__dot">3</span>
-                                      <div class="step__body"><span class="step__title">投放测试</span><span class="step__desc">进行中 · 2 天</span></div>
-                                      <span class="step__line"></span>
-                                    </div>
-                                    <div class="step" role="listitem">
-                                      <span class="step__dot">4</span>
-                                      <div class="step__body"><span class="step__title">放量复盘</span><span class="step__desc">06.15 开始</span></div>
-                                    </div>
-                                  </div>
+                                  <LumaSteps class="steps--mini" :steps="detailSteps" aria-label="执行步骤" />
                                   <div class="steps-progress-row">
                                     <svg class="icon" aria-hidden="true" style="width:15px;height:15px;color:var(--brand)"><use href="#i-activity"></use></svg>
-                                    <div class="progress" data-tone="brand" role="progressbar" aria-valuenow="68" aria-valuemin="0" aria-valuemax="100" aria-label="项目整体进度"><span class="progress__bar" style="width:68%"></span></div>
+                                    <LumaProgress :value="68" tone="brand" aria-label="项目整体进度" />
                                     <b>68%</b>
                                   </div>
                                   <div class="task-list">
-                                    <label class="task-item is-done">
-                                      <input class="check__input" type="checkbox" checked><span class="check__box" aria-hidden="true"><svg class="check__mark" viewBox="0 0 16 16" aria-hidden="true"><path class="check__tick" d="M3.4 8.5l2.9 2.9 6.3-6.5"/><path class="check__dash" d="M4.2 8h7.6"/></svg></span>
-                                      <span class="task-item__label">确认三阶段预算分配</span>
-                                      <span class="task-item__meta">05.08</span>
-                                    </label>
-                                    <label class="task-item is-done">
-                                      <input class="check__input" type="checkbox" checked><span class="check__box" aria-hidden="true"><svg class="check__mark" viewBox="0 0 16 16" aria-hidden="true"><path class="check__tick" d="M3.4 8.5l2.9 2.9 6.3-6.5"/><path class="check__dash" d="M4.2 8h7.6"/></svg></span>
-                                      <span class="task-item__label">完成 12 个素材的脚本与审核</span>
-                                      <span class="task-item__meta">05.12</span>
-                                    </label>
-                                    <label class="task-item">
-                                      <input class="check__input" type="checkbox"><span class="check__box" aria-hidden="true"><svg class="check__mark" viewBox="0 0 16 16" aria-hidden="true"><path class="check__tick" d="M3.4 8.5l2.9 2.9 6.3-6.5"/><path class="check__dash" d="M4.2 8h7.6"/></svg></span>
-                                      <span class="task-item__label">根据测试数据调整出价策略</span>
-                                      <span class="task-item__meta">05.26 截止</span>
-                                    </label>
-                                    <label class="task-item">
-                                      <input class="check__input" type="checkbox"><span class="check__box" aria-hidden="true"><svg class="check__mark" viewBox="0 0 16 16" aria-hidden="true"><path class="check__tick" d="M3.4 8.5l2.9 2.9 6.3-6.5"/><path class="check__dash" d="M4.2 8h7.6"/></svg></span>
-                                      <span class="task-item__label">准备放量复盘模板</span>
-                                      <span class="task-item__meta">06.10 截止</span>
-                                    </label>
+                                    <div v-for="task in detailTasks" :key="task.label" class="task-item" :class="{ 'is-done': task.done }">
+                                      <LumaCheckbox v-model="task.done" />
+                                      <span class="task-item__label">{{ task.label }}</span>
+                                      <span class="task-item__meta">{{ task.meta }}</span>
+                                    </div>
                                   </div>
-                                </section>
+                                </LumaCard>
 
-                                <section class="card detail-card" aria-label="阶段数据">
+                                <LumaCard variant="default" padding="none" class="detail-card" aria-label="阶段数据">
                                   <div class="card__head">
                                     <div>
                                       <div class="card__title"><svg class="icon" aria-hidden="true"><use href="#i-chart"></use></svg>阶段数据</div>
                                       <p class="card__desc">测试期第 5 天 · 数据更新于 2 分钟前</p>
                                     </div>
-                                    <span class="badge badge--outline" data-tone="blue">近 7 天</span>
+                                    <LumaBadge tone="blue">近 7 天</LumaBadge>
                                   </div>
                                   <div class="mini-metrics">
                                     <div class="mini-metric" data-tone="brand"><span>整体消耗</span><b>¥1,945.93</b></div>
@@ -585,11 +596,11 @@ onBeforeUnmount(() => {
                                   <div class="mini-bars" data-tone="brand" aria-hidden="true">
                                     <i style="--h:42%"></i><i style="--h:54%"></i><i style="--h:48%"></i><i style="--h:66%"></i><i style="--h:58%"></i><i style="--h:78%"></i><i style="--h:88%" class="is-muted"></i><i style="--h:80%" class="is-muted"></i><i style="--h:70%" class="is-muted"></i>
                                   </div>
-                                </section>
+                                </LumaCard>
                               </div>
 
                               <aside class="detail-col">
-                                <section class="card detail-side-card">
+                                <LumaCard variant="default" padding="none" class="detail-side-card">
                                   <div class="card__title"><svg class="icon" aria-hidden="true"><use href="#i-file"></use></svg>项目信息</div>
                                   <div class="detail-owner">
                                     <span class="avatar avatar--round avatar--solid" data-tone="brand">林</span>
@@ -602,71 +613,71 @@ onBeforeUnmount(() => {
                                     <dt>当前阶段</dt><dd><span class="status" data-tone="brand"><span class="status__dot status__dot--pulse"></span>投放测试</span></dd>
                                   </dl>
                                   <div class="tag-row">
-                                    <span class="tag tag--soft" data-tone="brand">新品推广</span>
-                                    <span class="tag tag--soft" data-tone="gold">重点计划</span>
-                                    <span class="tag">气泡水</span>
-                                    <span class="tag">夏季</span>
+                                    <LumaTag tone="brand">新品推广</LumaTag>
+                                    <LumaTag tone="gold">重点计划</LumaTag>
+                                    <LumaTag >气泡水</LumaTag>
+                                    <LumaTag >夏季</LumaTag>
                                   </div>
-                                </section>
+                                </LumaCard>
 
-                                <section class="card detail-side-card">
+                                <LumaCard variant="default" padding="none" class="detail-side-card">
                                   <div class="card__title"><svg class="icon" aria-hidden="true"><use href="#i-paperclip"></use></svg>项目文件</div>
                                   <div class="detail-file"><svg class="icon" aria-hidden="true"><use href="#i-image"></use></svg><b>主视觉 KV 终稿.png</b><span>4.2 MB</span></div>
                                   <div class="detail-file"><svg class="icon" aria-hidden="true"><use href="#i-file"></use></svg><b>投放排期表_v3.xlsx</b><span>86 KB</span></div>
                                   <div class="detail-file"><svg class="icon" aria-hidden="true"><use href="#i-file"></use></svg><b>达人合作报价单.pdf</b><span>1.1 MB</span></div>
-                                </section>
+                                </LumaCard>
 
-                                <section class="card detail-side-card">
+                                <LumaCard variant="default" padding="none" class="detail-side-card">
                                   <div class="card__title"><svg class="icon" aria-hidden="true"><use href="#i-activity"></use></svg>最近动态</div>
                                   <div class="timeline">
                                     <div class="timeline__item"><span class="timeline__dot" data-tone="brand"></span><div class="timeline__title"><b>林夏</b> 更新了投放预算</div><div class="timeline__meta">5 分钟前</div></div>
                                     <div class="timeline__item"><span class="timeline__dot" data-tone="green"></span><div class="timeline__title"><b>周予</b> 通过了 3 个素材</div><div class="timeline__meta">27 分钟前</div></div>
                                     <div class="timeline__item"><span class="timeline__dot" data-tone="gold"></span><div class="timeline__title"><b>系统</b> 生成了阶段报告</div><div class="timeline__meta">1 小时前</div></div>
                                   </div>
-                                </section>
+                                </LumaCard>
                               </aside>
                             </div>
                           </div>
 
                           <!-- 素材 -->
-                          <div class="tab-panel" role="tabpanel" data-tab-group="detail-tabs" data-tab-panel="assets" hidden>
-                            <div class="card detail-card detail-placeholder">
+                          <div class="tab-panel" role="tabpanel" v-show="detailTab === 'assets'">
+                            <LumaCard variant="default" padding="none" class="detail-card detail-placeholder">
                               <div class="card__head">
                                 <div>
                                   <div class="card__title"><svg class="icon" aria-hidden="true"><use href="#i-layers"></use></svg>素材清单</div>
                                   <p class="card__desc">共 12 个素材，8 个已通过审核。</p>
                                 </div>
-                                <button class="btn btn--outline btn--sm" type="button" data-toast-title="上传素材" data-toast-message="演示环境：这里会打开素材上传面板。" data-toast-tone="brand"><svg class="icon" aria-hidden="true"><use href="#i-upload"></use></svg>上传素材</button>
+                                <LumaButton variant="outline" class="btn--sm" icon="upload" data-toast-title="上传素材" data-toast-message="演示环境：这里会打开素材上传面板。" data-toast-tone="brand">上传素材</LumaButton>
                               </div>
                               <div class="list">
                                 <div class="list-item">
                                   <span class="icon-tile" data-tone="brand"><svg class="icon" aria-hidden="true"><use href="#i-image"></use></svg></span>
-                                  <div class="list-item__body"><div class="list-item__title"><span>夏日气泡水 · 15s 种草</span><span class="badge" data-tone="green"><span class="badge__dot"></span>已通过</span></div><div class="list-item__desc">抖音 · 视频 · 2,150.40 成交金额</div></div>
+                                  <div class="list-item__body"><div class="list-item__title"><span>夏日气泡水 · 15s 种草</span><LumaBadge tone="green" dot>已通过</LumaBadge></div><div class="list-item__desc">抖音 · 视频 · 2,150.40 成交金额</div></div>
                                   <span class="list-item__meta">ROI 5.12</span>
                                 </div>
                                 <div class="list-item">
                                   <span class="icon-tile" data-tone="blue"><svg class="icon" aria-hidden="true"><use href="#i-image"></use></svg></span>
-                                  <div class="list-item__body"><div class="list-item__title"><span>通勤包里有什么 · 开箱</span><span class="badge" data-tone="green"><span class="badge__dot"></span>已通过</span></div><div class="list-item__desc">小红书 · 图文 · 1,254.87 成交金额</div></div>
+                                  <div class="list-item__body"><div class="list-item__title"><span>通勤包里有什么 · 开箱</span><LumaBadge tone="green" dot>已通过</LumaBadge></div><div class="list-item__desc">小红书 · 图文 · 1,254.87 成交金额</div></div>
                                   <span class="list-item__meta">ROI 4.38</span>
                                 </div>
                                 <div class="list-item">
                                   <span class="icon-tile" data-tone="gold"><svg class="icon" aria-hidden="true"><use href="#i-image"></use></svg></span>
-                                  <div class="list-item__body"><div class="list-item__title"><span>早八人的早餐 · 场景</span><span class="badge" data-tone="gold"><span class="badge__dot"></span>审核中</span></div><div class="list-item__desc">视频号 · 视频 · 等待品牌方确认</div></div>
+                                  <div class="list-item__body"><div class="list-item__title"><span>早八人的早餐 · 场景</span><LumaBadge tone="gold" dot>审核中</LumaBadge></div><div class="list-item__desc">视频号 · 视频 · 等待品牌方确认</div></div>
                                   <span class="list-item__meta">预计今天</span>
                                 </div>
                               </div>
-                            </div>
+                            </LumaCard>
                           </div>
 
                           <!-- 数据表现 -->
-                          <div class="tab-panel" role="tabpanel" data-tab-group="detail-tabs" data-tab-panel="data" hidden>
-                            <div class="card detail-card detail-placeholder">
+                          <div class="tab-panel" role="tabpanel" v-show="detailTab === 'data'">
+                            <LumaCard variant="default" padding="none" class="detail-card detail-placeholder">
                               <div class="card__head">
                                 <div>
                                   <div class="card__title"><svg class="icon" aria-hidden="true"><use href="#i-chart"></use></svg>数据表现</div>
                                   <p class="card__desc">测试期第 5 天 · 成交金额较前一日 +12.4%</p>
                                 </div>
-                                <span class="badge" data-tone="green"><svg class="icon" aria-hidden="true"><use href="#i-arrow-up-right"></use></svg>稳步上升</span>
+                                <LumaBadge tone="green" icon="arrow-up-right">稳步上升</LumaBadge>
                               </div>
                               <div class="mini-metrics">
                                 <div class="mini-metric" data-tone="brand"><span>整体消耗</span><b>¥1,945.93</b></div>
@@ -676,18 +687,18 @@ onBeforeUnmount(() => {
                               <div class="mini-bars" data-tone="blue" aria-hidden="true" style="height:104px">
                                 <i style="--h:36%"></i><i style="--h:48%"></i><i style="--h:44%"></i><i style="--h:58%"></i><i style="--h:52%"></i><i style="--h:68%"></i><i style="--h:64%"></i><i style="--h:78%"></i><i style="--h:72%"></i><i style="--h:86%" class="is-muted"></i><i style="--h:80%" class="is-muted"></i><i style="--h:90%" class="is-muted"></i>
                               </div>
-                            </div>
+                            </LumaCard>
                           </div>
 
                           <!-- 讨论 -->
-                          <div class="tab-panel" role="tabpanel" data-tab-group="detail-tabs" data-tab-panel="discuss" hidden>
-                            <div class="card detail-card">
+                          <div class="tab-panel" role="tabpanel" v-show="detailTab === 'discuss'">
+                            <LumaCard variant="default" padding="none" class="detail-card">
                               <div class="card__head">
                                 <div>
                                   <div class="card__title"><svg class="icon" aria-hidden="true"><use href="#i-message"></use></svg>讨论</div>
                                   <p class="card__desc">3 条讨论 · 仅项目成员可见</p>
                                 </div>
-                                <span class="badge badge--outline" data-tone="neutral">3 条</span>
+                                <LumaBadge tone="neutral">3 条</LumaBadge>
                               </div>
                               <div class="comment">
                                 <span class="avatar avatar--sm avatar--round avatar--solid" data-tone="brand">林</span>
@@ -704,10 +715,10 @@ onBeforeUnmount(() => {
                                 </div>
                               </div>
                               <form class="comment__input" data-demo-form data-toast-title="评论已发布" data-toast-message="团队成员将收到你的评论提醒。" data-toast-tone="brand">
-                                <input class="input" type="text" placeholder="写下你的想法…" aria-label="评论内容" required>
-                                <button class="btn btn--primary btn--sm" type="submit"><svg class="icon" aria-hidden="true"><use href="#i-send"></use></svg>发送</button>
+                                <LumaInput type="text" placeholder="写下你的想法…" aria-label="评论内容" required />
+                                <LumaButton variant="primary" class="btn--sm" icon="send" type="submit">发送</LumaButton>
                               </form>
-                            </div>
+                            </LumaCard>
                           </div>
                         </div>
                       </div>
@@ -726,18 +737,17 @@ onBeforeUnmount(() => {
       </div>
     </div>
     <div class="layout-item__tags">
-      <span class="tag">工作区外壳</span>
-      <span class="tag">登录与认证</span>
-      <span class="tag">会话设备</span>
-      <span class="tag">两步验证</span>
+      <LumaTag >工作区外壳</LumaTag>
+      <LumaTag >登录与认证</LumaTag>
+      <LumaTag >会话设备</LumaTag>
+      <LumaTag >两步验证</LumaTag>
     </div>
   </header>
   <BrowserFrame url="luma.app / workspace / security" size-label="DESKTOP · 1440" aria-label="页面布局预览" :teleport="false">
       <WorkspaceShell active="security" kicker="账号与认证 / 安全中心" title="账号与安全" content-class="workspace-security">
         <template #actions>
-          <button class="btn btn--outline" type="button" data-toast-title="安全检测已重新运行" data-toast-message="当前账号安全评分 92 分，未发现异常登录。" data-toast-tone="green">
-            <svg class="icon" aria-hidden="true"><use href="#i-shield"></use></svg>重新检测
-          </button>
+          <LumaButton variant="outline" icon="shield" data-toast-title="安全检测已重新运行" data-toast-message="当前账号安全评分 92 分，未发现异常登录。" data-toast-tone="green">重新检测
+          </LumaButton>
         </template>
 
         <section class="security-hero" aria-label="账号安全概览">
@@ -760,13 +770,13 @@ onBeforeUnmount(() => {
 
         <div class="security-grid">
           <div class="security-col">
-            <section class="card settings-card security-card" aria-label="登录方式">
+            <LumaCard variant="default" padding="none" class="settings-card security-card" aria-label="登录方式">
               <div class="card__head">
                 <div>
                   <div class="card__title"><svg class="icon" aria-hidden="true"><use href="#i-key"></use></svg>登录方式</div>
                   <p class="card__desc">管理用于登录工作区的凭证与身份提供方。</p>
                 </div>
-                <span class="badge" data-tone="green"><span class="badge__dot"></span>3 项可用</span>
+                <LumaBadge tone="green" dot>3 项可用</LumaBadge>
               </div>
               <div class="security-method">
                 <span class="icon-tile" data-tone="brand"><svg class="icon" aria-hidden="true"><use href="#i-mail"></use></svg></span>
@@ -774,8 +784,8 @@ onBeforeUnmount(() => {
                   <b>工作邮箱 + 密码</b>
                   <span>linxia@luma.app · 上次修改于 30 天前</span>
                 </div>
-                <span class="badge" data-tone="green">已启用</span>
-                <button class="btn btn--outline btn--sm" type="button" data-toast-title="修改密码" data-toast-message="演示环境：在下方表单中更新你的登录密码。" data-toast-tone="brand">修改</button>
+                <LumaBadge tone="green">已启用</LumaBadge>
+                <LumaButton variant="outline" class="btn--sm" data-toast-title="修改密码" data-toast-message="演示环境：在下方表单中更新你的登录密码。" data-toast-tone="brand">修改</LumaButton>
               </div>
               <div class="security-method">
                 <span class="icon-tile" data-tone="blue"><svg class="icon" aria-hidden="true"><use href="#i-shield"></use></svg></span>
@@ -783,8 +793,8 @@ onBeforeUnmount(() => {
                   <b>企业 SSO</b>
                   <span>通过企业身份提供方登录，已加入 12 位成员</span>
                 </div>
-                <span class="badge" data-tone="blue">已连接</span>
-                <button class="btn btn--outline btn--sm" type="button" data-toast-title="SSO 管理" data-toast-message="演示环境：这里会打开 SAML / OIDC 配置面板。" data-toast-tone="blue">管理</button>
+                <LumaBadge tone="blue">已连接</LumaBadge>
+                <LumaButton variant="outline" class="btn--sm" data-toast-title="SSO 管理" data-toast-message="演示环境：这里会打开 SAML / OIDC 配置面板。" data-toast-tone="blue">管理</LumaButton>
               </div>
               <div class="security-method">
                 <span class="icon-tile" data-tone="gold"><svg class="icon" aria-hidden="true"><use href="#i-lock"></use></svg></span>
@@ -792,12 +802,12 @@ onBeforeUnmount(() => {
                   <b>通行密钥</b>
                   <span>使用设备面容或指纹快速登录，免输密码</span>
                 </div>
-                <span class="badge" data-tone="gold">待添加</span>
-                <button class="btn btn--outline btn--sm" type="button" data-toast-title="添加通行密钥" data-toast-message="演示环境：这里会唤起系统通行密钥设置。" data-toast-tone="brand">添加</button>
+                <LumaBadge tone="gold">待添加</LumaBadge>
+                <LumaButton variant="outline" class="btn--sm" data-toast-title="添加通行密钥" data-toast-message="演示环境：这里会唤起系统通行密钥设置。" data-toast-tone="brand">添加</LumaButton>
               </div>
-            </section>
+            </LumaCard>
 
-            <section class="card settings-card security-card" aria-label="修改密码">
+            <LumaCard variant="default" padding="none" class="settings-card security-card" aria-label="修改密码">
               <div class="card__head">
                 <div>
                   <div class="card__title"><svg class="icon" aria-hidden="true"><use href="#i-lock"></use></svg>修改登录密码</div>
@@ -807,46 +817,34 @@ onBeforeUnmount(() => {
               <form class="security-form" data-demo-form data-toast-title="密码已更新" data-toast-message="新的登录密码已生效，其他设备需要重新登录。" data-toast-tone="green">
                 <div class="field">
                   <label class="field__label" for="sec-pw-current">当前密码</label>
-                  <div class="input-wrap input-wrap--leading input-wrap--trailing">
-                    <svg class="input__icon icon" aria-hidden="true"><use href="#i-lock"></use></svg>
-                    <input class="input" id="sec-pw-current" type="password" value="luma-2026" autocomplete="current-password" required>
-                    <button class="input__action" type="button" data-password-toggle aria-label="显示密码"><svg class="icon" aria-hidden="true"><use href="#i-eye"></use></svg></button>
-                  </div>
+                  <LumaInput id="sec-pw-current" password leading-icon="lock" :model-value="'luma-2026'" autocomplete="current-password" required />
                 </div>
                 <div class="security-form__row">
                   <div class="field">
                     <label class="field__label" for="sec-pw-new">新密码</label>
-                    <div class="input-wrap input-wrap--leading input-wrap--trailing">
-                      <svg class="input__icon icon" aria-hidden="true"><use href="#i-key"></use></svg>
-                      <input class="input" id="sec-pw-new" type="password" value="" placeholder="输入新的登录密码" autocomplete="new-password" minlength="8" required>
-                      <button class="input__action" type="button" data-password-toggle aria-label="显示密码"><svg class="icon" aria-hidden="true"><use href="#i-eye"></use></svg></button>
-                    </div>
+                    <LumaInput id="sec-pw-new" password leading-icon="key" :model-value="''" placeholder="输入新的登录密码" autocomplete="new-password" minlength="8" required />
                   </div>
                   <div class="field">
                     <label class="field__label" for="sec-pw-confirm">确认新密码</label>
-                    <div class="input-wrap input-wrap--leading input-wrap--trailing">
-                      <svg class="input__icon icon" aria-hidden="true"><use href="#i-key"></use></svg>
-                      <input class="input" id="sec-pw-confirm" type="password" value="" placeholder="再次输入新密码" autocomplete="new-password" minlength="8" required>
-                      <button class="input__action" type="button" data-password-toggle aria-label="显示密码"><svg class="icon" aria-hidden="true"><use href="#i-eye"></use></svg></button>
-                    </div>
+                    <LumaInput id="sec-pw-confirm" password leading-icon="key" :model-value="''" placeholder="再次输入新密码" autocomplete="new-password" minlength="8" required />
                   </div>
                 </div>
                 <div class="security-form__actions">
                   <span class="demo__note">更新后需在全部设备重新登录</span>
-                  <button class="btn btn--primary" type="submit"><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg>更新密码</button>
+                  <LumaButton variant="primary" icon="check" type="submit">更新密码</LumaButton>
                 </div>
               </form>
-            </section>
+            </LumaCard>
           </div>
 
           <aside class="security-col">
-            <section class="card settings-card security-card" aria-label="两步验证">
+            <LumaCard variant="default" padding="none" class="settings-card security-card" aria-label="两步验证">
               <div class="card__head">
                 <div>
                   <div class="card__title"><svg class="icon" aria-hidden="true"><use href="#i-smartphone"></use></svg>两步验证</div>
                   <p class="card__desc">登录时增加一次性验证码，保护账号免受密码泄露影响。</p>
                 </div>
-                <span class="badge badge--outline" data-tone="green">已开启</span>
+                <LumaBadge tone="green">已开启</LumaBadge>
               </div>
               <div class="security-otp">
                 <span class="icon-tile" data-tone="green"><svg class="icon" aria-hidden="true"><use href="#i-shield"></use></svg></span>
@@ -859,26 +857,26 @@ onBeforeUnmount(() => {
                 <span>8</span><span>4</span><span>2</span><span>1</span><i></i><span>9</span><span>7</span>
               </div>
               <div class="security-card__actions">
-                <button class="btn btn--outline btn--sm" type="button" data-toast-title="恢复码" data-toast-message="演示环境：这里会下载一次性恢复码。" data-toast-tone="brand">下载恢复码</button>
-                <button class="btn btn--ghost btn--sm" type="button" data-toast-title="重新配置两步验证" data-toast-message="演示环境：这里会显示新的绑定二维码。" data-toast-tone="gold">重新配置</button>
+                <LumaButton variant="outline" class="btn--sm" data-toast-title="恢复码" data-toast-message="演示环境：这里会下载一次性恢复码。" data-toast-tone="brand">下载恢复码</LumaButton>
+                <LumaButton variant="ghost" class="btn--sm" data-toast-title="重新配置两步验证" data-toast-message="演示环境：这里会显示新的绑定二维码。" data-toast-tone="gold">重新配置</LumaButton>
               </div>
-            </section>
+            </LumaCard>
 
-            <section class="card settings-card security-card" aria-label="登录设备">
+            <LumaCard variant="default" padding="none" class="settings-card security-card" aria-label="登录设备">
               <div class="card__head">
                 <div>
                   <div class="card__title"><svg class="icon" aria-hidden="true"><use href="#i-monitor"></use></svg>登录设备</div>
                   <p class="card__desc">以下设备最近 30 天内登录过你的工作区。</p>
                 </div>
-                <button class="btn btn--link btn--sm" type="button" data-toast-title="已下线其他设备" data-toast-message="除当前设备外，其余会话均已失效。" data-toast-tone="red">全部下线</button>
+                <LumaButton variant="link" class="btn--sm" data-toast-title="已下线其他设备" data-toast-message="除当前设备外，其余会话均已失效。" data-toast-tone="red">全部下线</LumaButton>
               </div>
               <div class="security-device">
                 <span class="icon-tile" data-tone="brand"><svg class="icon" aria-hidden="true"><use href="#i-monitor"></use></svg></span>
                 <div class="security-device__body">
-                  <div class="security-device__title"><b>MacBook Pro · Chrome</b><span class="badge" data-tone="green">当前设备</span></div>
+                  <div class="security-device__title"><b>MacBook Pro · Chrome</b><LumaBadge tone="green">当前设备</LumaBadge></div>
                   <span>上海 · macOS 15 · 最近活跃：刚刚</span>
                 </div>
-                <button class="icon-btn icon-btn--sm" type="button" aria-label="更多设备操作" data-toast-title="当前设备" data-toast-message="当前设备无法下线自身会话。" data-toast-tone="neutral"><svg class="icon" aria-hidden="true"><use href="#i-more-horizontal"></use></svg></button>
+                <LumaIconButton icon="more-horizontal" label="更多设备操作" data-toast-title="当前设备" data-toast-message="当前设备无法下线自身会话。" data-toast-tone="neutral" />
               </div>
               <div class="security-device">
                 <span class="icon-tile" data-tone="blue"><svg class="icon" aria-hidden="true"><use href="#i-smartphone"></use></svg></span>
@@ -886,7 +884,7 @@ onBeforeUnmount(() => {
                   <div class="security-device__title"><b>iPhone 15 Pro · Luma App</b></div>
                   <span>杭州 · iOS 18 · 最近活跃：18 分钟前</span>
                 </div>
-                <button class="btn btn--ghost btn--sm" type="button" data-toast-title="设备已下线" data-toast-message="iPhone 15 Pro 的会话已失效。" data-toast-tone="neutral">下线</button>
+                <LumaButton variant="ghost" class="btn--sm" data-toast-title="设备已下线" data-toast-message="iPhone 15 Pro 的会话已失效。" data-toast-tone="neutral">下线</LumaButton>
               </div>
               <div class="security-device">
                 <span class="icon-tile" data-tone="neutral"><svg class="icon" aria-hidden="true"><use href="#i-globe"></use></svg></span>
@@ -894,9 +892,9 @@ onBeforeUnmount(() => {
                   <div class="security-device__title"><b>Safari · macOS</b></div>
                   <span>北京 · 最近活跃：3 天前</span>
                 </div>
-                <button class="btn btn--ghost btn--sm" type="button" data-toast-title="设备已下线" data-toast-message="该浏览器的会话已失效。" data-toast-tone="neutral">下线</button>
+                <LumaButton variant="ghost" class="btn--sm" data-toast-title="设备已下线" data-toast-message="该浏览器的会话已失效。" data-toast-tone="neutral">下线</LumaButton>
               </div>
-            </section>
+            </LumaCard>
           </aside>
         </div>
       </WorkspaceShell>
@@ -914,10 +912,10 @@ onBeforeUnmount(() => {
       </div>
     </div>
     <div class="layout-item__tags">
-      <span class="tag">工作区外壳</span>
-      <span class="tag">套餐摘要</span>
-      <span class="tag">三列定价</span>
-      <span class="tag">FAQ 手风琴</span>
+      <LumaTag >工作区外壳</LumaTag>
+      <LumaTag >套餐摘要</LumaTag>
+      <LumaTag >三列定价</LumaTag>
+      <LumaTag >FAQ 手风琴</LumaTag>
     </div>
   </header>
   <BrowserFrame url="luma.app / workspace / billing" size-label="DESKTOP · 1440" aria-label="页面布局预览" :teleport="false">
@@ -935,8 +933,8 @@ onBeforeUnmount(() => {
               </div>
             </div>
             <div class="billing-summary__actions">
-              <button class="btn btn--outline" type="button" data-toast-title="发票与账单" data-toast-message="演示环境：这里会打开历史账单与发票列表。" data-toast-tone="brand"><svg class="icon" aria-hidden="true"><use href="#i-file"></use></svg>管理账单</button>
-              <button class="btn btn--primary" type="button" data-toast-title="当前已是团队版" data-toast-message="演示环境：可在下方对比并切换其他方案。" data-toast-tone="green"><svg class="icon" aria-hidden="true"><use href="#i-rocket"></use></svg>查看升级选项</button>
+              <LumaButton variant="outline" icon="file" data-toast-title="发票与账单" data-toast-message="演示环境：这里会打开历史账单与发票列表。" data-toast-tone="brand">管理账单</LumaButton>
+              <LumaButton variant="primary" icon="rocket" data-toast-title="当前已是团队版" data-toast-message="演示环境：可在下方对比并切换其他方案。" data-toast-tone="green">查看升级选项</LumaButton>
             </div>
           </section>
 
@@ -945,74 +943,32 @@ onBeforeUnmount(() => {
             <h4>为增长团队打造的<span class="text-gradient">光感工作台</span></h4>
             <p>从第一张 KPI 卡片到跨团队协作，Luma 用同一套柔光语言连接素材、计划与数据。按需选择方案，随时升级或取消。</p>
             <div class="mk-billing">
-              <div class="segmented segmented--sm" data-billing-toggle role="group" aria-label="付费周期">
-                <button class="segmented__btn is-active" type="button" data-billing-option="monthly" data-billing-note-text="按月灵活付费，随时取消" aria-pressed="true">月付</button>
-                <button class="segmented__btn" type="button" data-billing-option="yearly" data-billing-note-text="年付立省 20%" aria-pressed="false">年付</button>
-              </div>
-              <span class="mk-billing__note" data-billing-note>按月灵活付费，随时取消</span>
+              <LumaSegmented v-model="billingCycle" :options="billingOptions" aria-label="付费周期" />
+              <span class="mk-billing__note">{{ billingNote }}</span>
             </div>
           </section>
 
           <section class="pricing-grid" aria-label="套餐对比">
-            <article class="price-card" data-tone="neutral">
-              <div class="price-card__name">基础版</div>
-              <p class="price-card__desc">适合个人创作者与刚开始尝试投放的小团队。</p>
-              <div class="price-card__price"><b data-monthly="¥0" data-yearly="¥0">¥0</b><span>/ 月</span></div>
-              <button class="btn btn--outline" type="button" data-toast-title="已选择基础版" data-toast-message="演示环境：基础版无需付费，可直接开始使用。" data-toast-tone="brand">免费开始</button>
-              <div class="price-card__divider"></div>
-              <ul class="price-card__features">
-                <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg>最多 3 个投放计划</li>
-                <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg>10 个有效素材额度</li>
-                <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg>基础 KPI 看板</li>
-                <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg>7 天数据留存</li>
-              </ul>
-            </article>
-
-            <article class="price-card price-card--featured" data-tone="brand">
-              <span class="badge badge--solid price-card__badge" data-tone="brand"><svg class="icon" aria-hidden="true"><use href="#i-sparkles"></use></svg>最受欢迎</span>
-              <div class="price-card__name">团队版</div>
-              <p class="price-card__desc">适合需要协同与完整数据看板的增长团队。</p>
-              <div class="price-card__price"><b data-monthly="¥199" data-yearly="¥159">¥199</b><span>/ 月 · 每位成员</span></div>
-              <button class="btn btn--primary" type="button" data-toast-title="团队版试用已开通" data-toast-message="14 天免费试用已开启，无需绑定信用卡。" data-toast-tone="green">开始 14 天试用</button>
-              <div class="price-card__divider"></div>
-              <ul class="price-card__features">
-                <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg>无限投放计划与素材</li>
-                <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg>完整柔光 KPI 与趋势看板</li>
-                <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg>团队协作与权限管理</li>
-                <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg>自动周报与异常提醒</li>
-                <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg>365 天数据留存</li>
-              </ul>
-            </article>
-
-            <article class="price-card" data-tone="gold">
-              <div class="price-card__name">企业版</div>
-              <p class="price-card__desc">适合多品牌、多区域与有合规要求的组织。</p>
-              <div class="price-card__price"><b data-monthly="定制" data-yearly="定制">定制</b><span>/ 按需报价</span></div>
-              <button class="btn btn--gold" type="button" data-toast-title="联系方案顾问" data-toast-message="演示环境：这里会打开企业方案咨询表单。" data-toast-tone="gold">联系方案顾问</button>
-              <div class="price-card__divider"></div>
-              <ul class="price-card__features">
-                <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg>团队版全部功能</li>
-                <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg>SSO 与审计日志</li>
-                <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg>专属客户成功经理</li>
-                <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg>私有化部署与 SLA</li>
-              </ul>
-            </article>
+            <LumaPriceCard
+              v-for="plan in plans"
+              :key="plan.name"
+              :name="plan.name"
+              :description="plan.description"
+              :price="billingCycle === 'monthly' ? plan.monthly : plan.yearly"
+              :period="plan.period"
+              :features="plan.features"
+              :tone="plan.tone"
+              :badge="plan.badge"
+              :highlight="plan.highlight"
+              :free="plan.free"
+              :action-label="plan.actionLabel"
+              :action-variant="plan.actionVariant"
+            />
           </section>
 
           <section class="mk-faq" aria-label="常见问题">
             <h4>常见问题</h4>
-            <details class="accordion" open>
-              <summary>可以随时切换或取消套餐吗？<svg class="icon" aria-hidden="true"><use href="#i-chevron-down"></use></svg></summary>
-              <div class="accordion__body">可以。升级立即生效，降级或取消将在当前计费周期结束时生效，期间不影响已发布内容与历史数据。</div>
-            </details>
-            <details class="accordion">
-              <summary>年付方案如何计算优惠？<svg class="icon" aria-hidden="true"><use href="#i-chevron-down"></use></svg></summary>
-              <div class="accordion__body">年付按 10 个月的费用收取 12 个月服务，相当于立省 20%。切换为年付后，页面上方价格会立即更新为折后月均价格。</div>
-            </details>
-            <details class="accordion">
-              <summary>是否提供发票与对公转账？<svg class="icon" aria-hidden="true"><use href="#i-chevron-down"></use></svg></summary>
-              <div class="accordion__body">团队版与企业版均支持增值税专用发票与对公转账；企业版可签署正式服务合同并约定付款周期。</div>
-            </details>
+            <LumaCollapse v-model="faqKeys" :items="faqItems" accordion />
           </section>
         </div>
       </WorkspaceShell>
