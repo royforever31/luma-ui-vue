@@ -50,10 +50,22 @@ function setPage(page: number) {
   if (next === props.modelValue) return;
   emit("update:modelValue", next);
 }
-function submitJump() {
+function onJumpInput(event: Event) {
+  const target = event.target as HTMLInputElement;
+  const cleaned = target.value.replace(/[^0-9]/g, "").slice(0, 4);
+  jump.value = cleaned;
+  target.value = cleaned;
+}
+function submitJump(close: () => void) {
   const parsed = parseInt(jump.value, 10);
   if (Number.isFinite(parsed)) setPage(parsed);
   jump.value = "";
+  close();
+}
+function jumpToPage(page: number, close: () => void) {
+  setPage(page);
+  jump.value = "";
+  close();
 }
 function onJumpKeydown(event: KeyboardEvent) {
   if (event.key === "Escape") jump.value = "";
@@ -119,9 +131,48 @@ onBeforeUnmount(() => {
       </LumaDropdown>
     </div>
     <div v-if="showJumper" class="luma-pagination__jumper">
-      <span>跳至</span>
-      <input v-model="jump" class="input luma-pagination__jump" type="number" min="1" :max="total" aria-label="跳转页码" @keydown="onJumpKeydown" @keydown.enter="submitJump" @blur="submitJump">
-      <span>页</span>
+      <LumaDropdown :end="true" menu-class="luma-pagination__jump-panel" aria-label="快速跳转页码">
+        <template #trigger="{ open, toggle }">
+          <button class="luma-pagination__jump-trigger" type="button" aria-haspopup="dialog" :aria-expanded="open ? 'true' : 'false'" aria-label="快速跳转页码" @click="toggle">
+            <span>跳至第 {{ modelValue }} 页</span>
+            <LumaIcon name="chevron-down" />
+          </button>
+        </template>
+        <template #default="{ close }">
+          <div class="pagination-jump-panel">
+            <div class="pagination-jump-panel__head"><span>快速跳转到</span><span>共 {{ total }} 页</span></div>
+            <div class="pagination-jump-panel__grid" role="group" aria-label="选择页码">
+              <button
+                v-for="pageNumber in total"
+                :key="pageNumber"
+                class="pagination-jump-panel__page"
+                :class="{ 'is-active': pageNumber === modelValue }"
+                type="button"
+                :aria-label="`跳转到第 ${pageNumber} 页`"
+                :aria-current="pageNumber === modelValue ? 'page' : undefined"
+                @click="jumpToPage(pageNumber, close)"
+              >{{ pageNumber }}</button>
+            </div>
+            <div class="pagination-jump-panel__custom">
+              <span>自定义</span>
+              <input
+                :value="jump"
+                class="input pagination-jump-panel__input"
+                type="text"
+                inputmode="numeric"
+                pattern="[0-9]*"
+                placeholder="页码"
+                aria-label="自定义跳转页码"
+                @input="onJumpInput"
+                @keydown="onJumpKeydown"
+                @keydown.enter.prevent="submitJump(close)"
+              >
+              <button class="btn btn--primary btn--sm pagination-jump-panel__go" type="button" @click="submitJump(close)">跳转</button>
+            </div>
+            <div class="pagination-jump-panel__hint">点击页码立即跳转，支持 Esc 关闭</div>
+          </div>
+        </template>
+      </LumaDropdown>
     </div>
   </div>
 </template>

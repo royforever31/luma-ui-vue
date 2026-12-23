@@ -120,6 +120,22 @@ describe("advanced data & overlay components", () => {
     full.unmount();
   });
 
+  it("Pagination floating quick jump grid and custom input", async () => {
+    const wrapper = mount(LumaPagination, { attachTo: document.body, props: { modelValue: 1, total: 12, showJumper: true } });
+    await wrapper.find(".luma-pagination__jump-trigger").trigger("click");
+    const pages = document.querySelectorAll<HTMLButtonElement>(".pagination-jump-panel__page");
+    expect(pages.length).toBe(12);
+    pages[4].click();
+    expect(wrapper.emitted("update:modelValue")?.[0]).toEqual([5]);
+    await wrapper.find(".luma-pagination__jump-trigger").trigger("click");
+    const input = wrapper.find<HTMLInputElement>(".pagination-jump-panel__input");
+    await input.setValue("3abc");
+    expect(input.element.value).toBe("3");
+    await input.trigger("keydown.enter");
+    expect(wrapper.emitted("update:modelValue")?.[1]).toEqual([3]);
+    wrapper.unmount();
+  });
+
   it("Collapse toggles and respects accordion", async () => {
     const wrapper = mount(LumaCollapse, { props: { items: [{ key: "a", title: "A", content: "alpha" }, { key: "b", title: "B", content: "beta" }], modelValue: ["a"], accordion: true } });
     await wrapper.findAll(".luma-collapse__head")[1].trigger("click");
