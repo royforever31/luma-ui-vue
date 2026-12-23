@@ -42,6 +42,7 @@ export const ICONS: Record<string, string> = {
   "wallet": "<path d=\"M4 7.5A2.5 2.5 0 0 1 6.5 5H18a2 2 0 0 1 2 2v1\"/><rect x=\"3\" y=\"7.5\" width=\"18\" height=\"12\" rx=\"3\"/><path d=\"M16 13.5h3\"/>",
   "activity": "<path d=\"M3 12h4l2.5-7 4.5 14 2.5-7h4.5\"/>",
   "trending-up": "<path d=\"M3 17l6-6 4 4 7.5-8.5\"/><path d=\"M14.5 6.5h6v6\"/>",
+  "rotate-cw": "<path d=\"M21 12a9 9 0 1 1-2.64-6.36\"/><path d=\"M21 3v6h-6\"/>",
   "refresh": "<path d=\"M20 11a8 8 0 0 0-14.5-4L3 9\"/><path d=\"M3 4v5h5\"/><path d=\"M4 13a8 8 0 0 0 14.5 4L21 15\"/><path d=\"M21 20v-5h-5\"/>",
   "sparkles": "<path d=\"M12 3l1.7 4.6L18 9.3l-4.3 1.7L12 15.6l-1.7-4.6L6 9.3l4.3-1.7L12 3z\"/><path d=\"M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8L19 15z\"/><path d=\"M5 15l.6 1.6L7.2 17l-1.6.6L5 19.2l-.6-1.6L2.8 17l1.6-.4L5 15z\"/>",
   "sun": "<circle cx=\"12\" cy=\"12\" r=\"4\"/><path d=\"M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4L6 18M18 6l1.4-1.4\"/>",

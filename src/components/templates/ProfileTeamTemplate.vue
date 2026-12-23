@@ -68,10 +68,28 @@ const memberRows: DataRow[] = [
   { id: "m3", name: "苏禾", email: "suhe@luma.app", initial: "苏", tone: "pink", role: "设计", roleTone: "pink", team: "视觉设计", status: "1 小时前", statusTone: "neutral" },
   { id: "m4", name: "陈默", email: "chenmo@luma.app", initial: "陈", tone: "green", role: "只读成员", roleTone: "neutral", team: "数据分析", status: "已邀请", statusTone: "gold" }
 ];
-const invoices = [
+const invoices: DataRow[] = [
   { id: "INV-2025-05", date: "2025-05-01", plan: "团队版 · 年付", amount: "¥159.00", status: "已支付", tone: "green" },
   { id: "INV-2025-04", date: "2025-04-01", plan: "团队版 · 年付", amount: "¥159.00", status: "已支付", tone: "green" },
   { id: "INV-2025-03", date: "2025-03-01", plan: "团队版 · 年付", amount: "¥159.00", status: "已支付", tone: "green" }
+];
+const invoiceColumns: DataColumn[] = [
+  { key: "id", label: "发票编号" },
+  { key: "date", label: "日期" },
+  { key: "plan", label: "套餐" },
+  { key: "amount", label: "金额", align: "right" },
+  { key: "status", label: "状态" }
+];
+const permissionColumns: DataColumn[] = [
+  { key: "feature", label: "权限" },
+  { key: "admin", label: "管理员" },
+  { key: "editor", label: "编辑者" },
+  { key: "viewer", label: "只读成员" }
+];
+const permissionRows: DataRow[] = [
+  { id: "p1", feature: "管理成员与权限", admin: true, editor: false, viewer: false },
+  { id: "p2", feature: "创建与编辑投放计划", admin: true, editor: true, viewer: false },
+  { id: "p3", feature: "查看数据报表与导出", admin: true, editor: true, viewer: true }
 ];
 const summaryItems = [
   { label: "姓名", value: profile.name || "—" },
@@ -139,14 +157,13 @@ function removeMember() { showToast({ title: "已移除成员", message: "成员
               <span class="tpl-row-actions"><LumaIconButton icon="edit" label="编辑成员" /><LumaIconButton v-if="row.id !== 'm1'" icon="trash" label="移除成员" @click="removeMember" /></span>
             </template>
           </LumaDataTable>
-          <div class="card tpl-permission-card">
-            <div class="card__title"><LumaIcon name="shield" />角色权限矩阵</div>
-            <div class="table-wrap"><table class="table"><thead><tr><th>权限</th><th>管理员</th><th>编辑者</th><th>只读成员</th></tr></thead><tbody>
-              <tr><td>管理成员与权限</td><td><LumaIcon name="check-circle" /></td><td><LumaIcon name="x" /></td><td><LumaIcon name="x" /></td></tr>
-              <tr><td>创建与编辑投放计划</td><td><LumaIcon name="check-circle" /></td><td><LumaIcon name="check-circle" /></td><td><LumaIcon name="x" /></td></tr>
-              <tr><td>查看数据报表与导出</td><td><LumaIcon name="check-circle" /></td><td><LumaIcon name="check-circle" /></td><td><LumaIcon name="check-circle" /></td></tr>
-            </tbody></table></div>
-          </div>
+          <section class="card tpl-permission-card">
+            <LumaDataTable :columns="permissionColumns" :rows="permissionRows" title="角色权限矩阵" subtitle="管理员 / 编辑者 / 只读成员权限对比" :searchable="false" :selectable="false">
+              <template #cell-admin="{ row }"><LumaIcon :name="row.admin ? 'check-circle' : 'x'" :class="row.admin ? 'perm-yes' : 'perm-no'" /></template>
+              <template #cell-editor="{ row }"><LumaIcon :name="row.editor ? 'check-circle' : 'x'" :class="row.editor ? 'perm-yes' : 'perm-no'" /></template>
+              <template #cell-viewer="{ row }"><LumaIcon :name="row.viewer ? 'check-circle' : 'x'" :class="row.viewer ? 'perm-yes' : 'perm-no'" /></template>
+            </LumaDataTable>
+          </section>
         </template>
 
         <template v-else-if="tab === 'security'">
@@ -178,12 +195,12 @@ function removeMember() { showToast({ title: "已移除成员", message: "成员
               </div>
               <div class="tpl-head__actions" style="margin-top:14px"><LumaButton variant="outline" icon="card">管理套餐</LumaButton><LumaButton variant="ghost">查看用量明细</LumaButton></div>
             </div>
-            <div class="card">
-              <div class="card__title"><LumaIcon name="file" />发票与账单</div>
-              <div class="table-wrap"><table class="table"><thead><tr><th>发票编号</th><th>日期</th><th>套餐</th><th class="num">金额</th><th>状态</th></tr></thead><tbody>
-                <tr v-for="invoice in invoices" :key="invoice.id"><td>{{ invoice.id }}</td><td>{{ invoice.date }}</td><td>{{ invoice.plan }}</td><td class="num">{{ invoice.amount }}</td><td><LumaBadge :tone="invoice.tone" dot>{{ invoice.status }}</LumaBadge></td></tr>
-              </tbody></table></div>
-            </div>
+            <section class="card tpl-invoices-card">
+              <LumaDataTable :columns="invoiceColumns" :rows="invoices" title="发票与账单" subtitle="历史账单与发票记录" :searchable="false" :selectable="false">
+                <template #cell-amount="{ row }"><span class="cell-num">{{ row.amount }}</span></template>
+                <template #cell-status="{ row }"><LumaBadge :tone="String(row.tone)" dot>{{ row.status }}</LumaBadge></template>
+              </LumaDataTable>
+            </section>
           </div>
         </template>
       </div>

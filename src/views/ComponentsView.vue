@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { onBeforeUnmount, onMounted, reactive, ref } from "vue";
+import { computed, onBeforeUnmount, onMounted, reactive, ref } from "vue";
 import LumaIcon from "@/components/ui/LumaIcon.vue";
 import LumaCard from "@/components/ui/LumaCard.vue";
 import LumaTooltip from "@/components/ui/LumaTooltip.vue";
@@ -167,12 +167,17 @@ const breadcrumbItems = [
   { label: "春日气泡水推广", to: "/layouts" },
   { label: "概览" }
 ];
-const stepItems = [
-  { title: "确认目标", desc: "已确认预算与人群", state: "done" as const },
-  { title: "制作素材", desc: "12 个素材已过审", state: "done" as const },
-  { title: "投放测试", desc: "当前阶段 · 预计 2 天", state: "active" as const },
-  { title: "全量发布", desc: "等待上一阶段完成", state: "todo" as const }
-];
+const activeStep = ref(2);
+const stepItems = computed(() => [
+  { title: "确认目标", desc: "已确认预算与人群", state: activeStep.value > 0 ? "done" as const : "todo" as const },
+  { title: "制作素材", desc: "12 个素材已过审", state: activeStep.value > 1 ? "done" as const : activeStep.value === 1 ? "active" as const : "todo" as const },
+  { title: "投放测试", desc: "当前阶段 · 预计 2 天", state: activeStep.value === 2 ? "active" as const : activeStep.value > 2 ? "done" as const : "todo" as const },
+  { title: "全量发布", desc: "等待上一阶段完成", state: activeStep.value === 3 ? "active" as const : "todo" as const }
+]);
+function selectStep(index: number) {
+  activeStep.value = index;
+  showToast({ title: `已切换到「${stepItems.value[index].title}」`, message: "只有步骤圆点与文字区域可点击，连接线不响应点击。", tone: "brand" });
+}
 
 const kpis = [
   { tone: "blue", label: "整体消耗", value: "¥1,876.39", note: "素材交易明细合计", icon: "wallet", delta: "4.2% 较昨日", deltaIcon: "arrow-down-right", deltaTone: "green" },
@@ -245,6 +250,16 @@ const galleryItems = ref<GalleryUploadItem[]>([
   { id: "g3", name: "排期表_原始图.jpg", size: 6100400, status: "error", progress: 34, background: "linear-gradient(135deg, #B45332, #E7A48A)" }
 ]);
 const previewOpen = ref(false);
+const mediaViewerOpen = ref(false);
+const mediaViewerIndex = ref(0);
+const mediaViewerItems: PreviewImage[] = [
+  { src: "/media/gallery-1.svg", title: "夏日气泡水 · 主视觉", description: "SVG 示例图片", type: "image" },
+  { src: "/media/gallery-2.svg", title: "通勤包里有什么 · 开箱", description: "SVG 示例图片", type: "image" },
+  { src: "/media/gallery-3.svg", title: "早八人的早餐 · 场景", description: "SVG 示例图片", type: "image" },
+  { src: "/media/sample-video.mp4", title: "产品演示视频", description: "MP4 · 4 秒测试视频", type: "video" },
+  { src: "/media/sample-audio.mp3", title: "提示音示例", description: "MP3 · 6 秒音频", type: "audio" },
+  { src: "/media/sample-document.txt", title: "媒体预览使用说明", description: "TXT 文本文件 · 支持缩放与拖动", type: "text" }
+];
 const previewImages: PreviewImage[] = [
   { background: "linear-gradient(135deg, #0F7B84, #3AB8C2 55%, #D3F3F5)", title: "夏日气泡水 · 主视觉" },
   { background: "linear-gradient(135deg, #2F5F8F, #6795C1 55%, #DCE8F4)", title: "通勤包开箱 · 封面" },
@@ -946,7 +961,7 @@ onBeforeUnmount(() => window.removeEventListener("scroll", onScrollSpy));
                       </div>
                     </div>
                     <div class="demo__divider"></div>
-                    <LumaSteps :steps="stepItems" aria-label="投放计划进度" />
+                    <LumaSteps :steps="stepItems" clickable aria-label="投放计划进度（可点击）" @step-click="selectStep" />
                   </div>
                 </article>
               </div>
@@ -1581,6 +1596,27 @@ onBeforeUnmount(() => window.removeEventListener("scroll", onScrollSpy));
                   </div>
                 </article>
 
+                <article class="demo demo--full">
+                  <header class="demo__head"><div><h3 class="demo__title">全功能媒体预览 Media Viewer</h3><p class="demo__desc">支持图片、视频、音频与文本；滚轮缩放 10%–500%、拖动平移、旋转、重置、键盘快捷键、上一张 / 下一张与缩略图。</p></div><span class="demo__meta">image · video · audio · text</span></header>
+                  <div class="demo__stage">
+                    <div class="tpl-media-viewer-demo">
+                      <div v-for="(item, idx) in mediaViewerItems" :key="item.title" class="tpl-media-viewer-card" role="button" tabindex="0" :aria-label="`预览 ${item.title}`" @click="mediaViewerIndex = idx; mediaViewerOpen = true" @keydown.enter="mediaViewerIndex = idx; mediaViewerOpen = true">
+                        <span class="tpl-media-viewer-card__media" :style="item.type === 'image' ? { backgroundImage: `url(${item.src})` } : {}">
+                          <LumaIcon :name="item.type === 'video' ? 'play' : item.type === 'audio' ? 'activity' : item.type === 'text' ? 'file' : 'image'" />
+                        </span>
+                        <span class="tpl-media-viewer-card__body"><b>{{ item.title }}</b><small>{{ item.description }}</small></span>
+                      </div>
+                    </div>
+                    <div class="demo__row" style="margin-top:12px">
+                      <LumaButton icon="eye" @click="mediaViewerIndex = 0; mediaViewerOpen = true">打开媒体预览</LumaButton>
+                      <LumaButton variant="outline" icon="play" @click="mediaViewerIndex = 3; mediaViewerOpen = true">预览视频</LumaButton>
+                      <LumaButton variant="outline" icon="activity" @click="mediaViewerIndex = 4; mediaViewerOpen = true">预览音频</LumaButton>
+                      <LumaButton variant="outline" icon="file" @click="mediaViewerIndex = 5; mediaViewerOpen = true">预览文本</LumaButton>
+                      <span class="demo__note">缩放范围 10%–500%，支持鼠标滚轮、双指捏合、拖动与键盘操作</span>
+                    </div>
+                  </div>
+                </article>
+
                 <article class="demo">
                   <header class="demo__head"><div><h3 class="demo__title">Carousel 与进度组件</h3><p class="demo__desc">轮播、圆环进度、条纹进度与标签 / 键盘键 / 分隔线。</p></div><span class="demo__meta">carousel / progress</span></header>
                   <div class="demo__stage">
@@ -1812,6 +1848,7 @@ onBeforeUnmount(() => window.removeEventListener("scroll", onScrollSpy));
     </LumaDrawer>
 
     <LumaImagePreview v-model:open="previewOpen" :images="previewImages" :start-index="0" />
+    <LumaImagePreview v-model:open="mediaViewerOpen" :images="mediaViewerItems" :start-index="mediaViewerIndex" />
 
     <LumaTour v-model:open="tourOpen" v-model:model-value="tourIndex" :steps="tourSteps" aria-label="组件库页面引导" @finish="showToast({ title: '引导完成', message: '你已经了解全部高级组件与页面模板。', tone: 'green' })" @skip="showToast({ title: '已跳过引导', message: '可随时再次点击「开始页面引导」查看。', tone: 'neutral' })" />
   </div>
