@@ -1569,3 +1569,17 @@ body.viewer-open { overflow: hidden; }
 /* Unified alert borders across all semantic tones */
 .alert { border-color: var(--line); }
 .alert__icon { border-color: var(--line); }
+
+/* Keep the pill group as the single border when page-size dropdown is open/focused */
+.luma-pagination__group .dropdown.is-open > .luma-pagination__select-trigger,
+.luma-pagination__group .dropdown.is-open > .luma-pagination__select-trigger:hover {
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  color: var(--brand-deep);
+}
+.luma-pagination__group .dropdown.is-open > .luma-pagination__select-trigger .select-label { color: var(--brand-deep); }
+.luma-pagination__group .dropdown.is-open > .luma-pagination__select-trigger .icon { color: var(--brand); }
+.luma-pagination__group .luma-pagination__select-trigger:focus-visible { box-shadow: none; border-radius: 0; }
+.luma-pagination__group:has(.dropdown.is-open) { border-color: var(--line-strong); }
+.luma-pagination__group:has(.luma-pagination__select-trigger:focus-visible) { box-shadow: var(--focus-ring); }
