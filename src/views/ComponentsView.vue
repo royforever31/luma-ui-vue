@@ -463,12 +463,12 @@ const cascaderValue = ref(["east", "zhejiang", "hangzhou"]);
 const tourOpen = ref(false);
 const tourIndex = ref(0);
 const tourSteps: TourStep[] = [
-  { title: "高级表单能力", description: "从表单校验、日期时间增强、数字输入到多选、穿梭框、颜色与图片墙上传播放，覆盖真实业务表单所需的核心能力。", icon: "edit", target: "#advanced-forms" },
-  { title: "高级展示与浮层", description: "Tooltip、Popover、Popconfirm、Notification、CommandPalette、ProgressCircle、Carousel、Tree、Timeline、Result 等组件集中展示。", icon: "layers", target: "#advanced-ui" },
+  { title: "表单与选择控件", description: "输入框、文本域、步进器、日期时间、上传、表单校验与各类选择控件已统一归类到表单输入与选择控件。", icon: "edit", target: "#forms" },
+  { title: "数据展示与反馈浮层", description: "指标卡、表格、列表、反馈提示、弹层与状态组件按用途归入对应分类，查找更清晰。", icon: "layers", target: "#data" },
   { title: "12 套页面模板", description: "所有高级组件已经组合成 CRUD、向导、分析报表、结果页、通知中心、日历、画廊、设置、认证、帮助中心、看板与移动端模板。", icon: "layout", target: "#patterns" }
 ];
 const countdownTarget = new Date(Date.now() + 3 * 86400000 + 8 * 3600000 + 42 * 60000).toISOString();
-const sectionIds = ["buttons", "forms", "selection", "navigation", "data", "feedback", "overlays", "states", "containers", "advanced-forms", "advanced-ui", "patterns"];
+const sectionIds = ["buttons", "forms", "selection", "navigation", "data", "feedback", "overlays", "states", "containers", "patterns"];
 const activeSection = ref("buttons");
 function onScrollSpy() {
   let current = sectionIds[0];
@@ -494,7 +494,7 @@ onBeforeUnmount(() => window.removeEventListener("scroll", onScrollSpy));
           <h1 class="display display--md">一套会呼吸的<br><span class="text-gradient">组件语言。</span></h1>
           <p class="lead">所有组件共享同一组 Token：同一束光、同一条描边、同一种节奏。下文的<strong>按钮、表单、浮层、表格与上传</strong>均可直接点击体验，全部由 Vue 3 组件驱动。</p>
           <div class="hero-meta">
-            <span class="meta-pill"><LumaIcon name="layers" /><b>12</b> 大组件分类</span>
+            <span class="meta-pill"><LumaIcon name="layers" /><b>10</b> 大组件分类</span>
             <span class="meta-pill"><LumaIcon name="box" /><b>70+</b> 组件示例</span>
             <span class="meta-pill"><LumaIcon name="mouse-pointer" /><b>可交互</b> 下拉 / 弹窗 / 抽屉 / 上传</span>
             <span class="meta-pill"><LumaIcon name="palette" /><b>data-tone</b> 一键换色</span>
@@ -505,30 +505,28 @@ onBeforeUnmount(() => window.removeEventListener("scroll", onScrollSpy));
           <aside class="docs-rail" data-spy aria-label="组件分类目录">
             <div class="docs-rail__title">组件目录</div>
             <div class="docs-rail__group">
-              <a class="docs-rail__link" :class="{ 'is-active': activeSection === 'buttons' }" href="#buttons"><span class="docs-rail__no">01</span>按钮<span class="docs-rail__count">3</span></a>
-              <a class="docs-rail__link" :class="{ 'is-active': activeSection === 'forms' }" href="#forms"><span class="docs-rail__no">02</span>表单输入<span class="docs-rail__count">4</span></a>
-              <a class="docs-rail__link" :class="{ 'is-active': activeSection === 'selection' }" href="#selection"><span class="docs-rail__no">03</span>选择控件<span class="docs-rail__count">3</span></a>
-              <a class="docs-rail__link" :class="{ 'is-active': activeSection === 'navigation' }" href="#navigation"><span class="docs-rail__no">04</span>导航与层级<span class="docs-rail__count">3</span></a>
-              <a class="docs-rail__link" :class="{ 'is-active': activeSection === 'data' }" href="#data"><span class="docs-rail__no">05</span>数据展示<span class="docs-rail__count">4</span></a>
+              <a class="docs-rail__link" :class="{ 'is-active': activeSection === 'buttons' }" href="#buttons"><span class="docs-rail__no">01</span>按钮与操作<span class="docs-rail__count">3</span></a>
+              <a class="docs-rail__link" :class="{ 'is-active': activeSection === 'forms' }" href="#forms"><span class="docs-rail__no">02</span>表单输入<span class="docs-rail__count">6</span></a>
+              <a class="docs-rail__link" :class="{ 'is-active': activeSection === 'selection' }" href="#selection"><span class="docs-rail__no">03</span>选择控件<span class="docs-rail__count">4</span></a>
+              <a class="docs-rail__link" :class="{ 'is-active': activeSection === 'navigation' }" href="#navigation"><span class="docs-rail__no">04</span>导航与层级<span class="docs-rail__count">6</span></a>
+              <a class="docs-rail__link" :class="{ 'is-active': activeSection === 'data' }" href="#data"><span class="docs-rail__no">05</span>数据展示<span class="docs-rail__count">8</span></a>
               <a class="docs-rail__link" :class="{ 'is-active': activeSection === 'feedback' }" href="#feedback"><span class="docs-rail__no">06</span>反馈提示<span class="docs-rail__count">3</span></a>
-              <a class="docs-rail__link" :class="{ 'is-active': activeSection === 'overlays' }" href="#overlays"><span class="docs-rail__no">07</span>浮层与弹窗<span class="docs-rail__count">3</span></a>
-              <a class="docs-rail__link" :class="{ 'is-active': activeSection === 'states' }" href="#states"><span class="docs-rail__no">08</span>加载与空态<span class="docs-rail__count">2</span></a>
+              <a class="docs-rail__link" :class="{ 'is-active': activeSection === 'overlays' }" href="#overlays"><span class="docs-rail__no">07</span>浮层与弹窗<span class="docs-rail__count">6</span></a>
+              <a class="docs-rail__link" :class="{ 'is-active': activeSection === 'states' }" href="#states"><span class="docs-rail__no">08</span>加载与空态<span class="docs-rail__count">3</span></a>
               <a class="docs-rail__link" :class="{ 'is-active': activeSection === 'containers' }" href="#containers"><span class="docs-rail__no">09</span>容器与卡片<span class="docs-rail__count">2</span></a>
-              <a class="docs-rail__link" :class="{ 'is-active': activeSection === 'advanced-forms' }" href="#advanced-forms"><span class="docs-rail__no">10</span>高级表单<span class="docs-rail__count">4</span></a>
-              <a class="docs-rail__link" :class="{ 'is-active': activeSection === 'advanced-ui' }" href="#advanced-ui"><span class="docs-rail__no">11</span>高级组件<span class="docs-rail__count">5</span></a>
-              <a class="docs-rail__link" :class="{ 'is-active': activeSection === 'patterns' }" href="#patterns"><span class="docs-rail__no">12</span>页面模式<span class="docs-rail__count">12</span></a>
+              <a class="docs-rail__link" :class="{ 'is-active': activeSection === 'patterns' }" href="#patterns"><span class="docs-rail__no">10</span>页面模式<span class="docs-rail__count">12</span></a>
             </div>
           </aside>
 
           <div class="comp-main">
-            <!-- ======================= 01 按钮 ======================= -->
+
             <section id="buttons" class="comp-section" aria-labelledby="buttons-title">
               <header class="comp-head">
                 <div class="comp-head__main">
                   <span class="comp-no">01</span>
                   <div>
-                    <h2 id="buttons-title" class="comp-title">按钮 Button</h2>
-                    <p class="comp-sub">主要、描边、幽灵、鎏金、危险与文字链接；默认统一 32px，中性边缘阴影与 3px 焦点环。</p>
+                    <h2 id="buttons-title" class="comp-title">按钮与操作 Buttons</h2>
+                    <p class="comp-sub">按钮家族、图标按钮、按钮组与分裂菜单，统一 32px 高度、语义变体与焦点反馈。</p>
                   </div>
                 </div>
                 <span class="comp-count">3 组示例</span>
@@ -634,17 +632,16 @@ onBeforeUnmount(() => window.removeEventListener("scroll", onScrollSpy));
               </div>
             </section>
 
-            <!-- ======================= 02 表单 ======================= -->
             <section id="forms" class="comp-section" aria-labelledby="forms-title">
               <header class="comp-head">
                 <div class="comp-head__main">
                   <span class="comp-no">02</span>
                   <div>
                     <h2 id="forms-title" class="comp-title">表单输入 Form</h2>
-                    <p class="comp-sub">输入框、选择器与下拉菜单默认统一 32px；标签在上、提示在下。错误与成功状态同时提供图标与文案。</p>
+                    <p class="comp-sub">输入框、文本域、步进器、数字输入、日期时间与上传等录入组件集中管理，标签在上、提示在下。</p>
                   </div>
                 </div>
-                <span class="comp-count">4 组示例</span>
+                <span class="comp-count">6 组示例</span>
               </header>
               <div class="demo-grid">
                 <article class="demo demo--full">
@@ -692,18 +689,9 @@ onBeforeUnmount(() => window.removeEventListener("scroll", onScrollSpy));
                         <span class="field__hint">由系统自动生成，不可修改。</span>
                       </div>
                       <div class="field">
-                        <span class="field__label">投放区域</span>
-                        <LumaSelect id="f-region" v-model="region" :options="regionOptions" aria-label="投放区域" />
-                        <span class="field__hint">用于预估各城市曝光量。</span>
-                      </div>
-                      <div class="field">
-                        <label class="field__label" for="f-search">全局搜索</label>
-                        <div class="search-box">
-                          <LumaIcon class="input__icon" name="search" />
-                          <input id="f-search" class="input" type="search" placeholder="搜索素材、计划或成员…" aria-label="全局搜索">
-                          <span class="kbd">⌘K</span>
-                        </div>
-                        <span class="field__hint">支持名称、标签与编号，键盘按 / 快速聚焦。</span>
+                        <span class="field__label">全局搜索</span>
+                        <LumaSearchInput v-model="searchValue" placeholder="搜索素材、计划或成员…" shortcut="⌘K" @shortcut="openCommand" />
+                        <span class="field__hint">支持名称、标签与编号，⌘K 打开命令面板。</span>
                       </div>
                     </div>
                   </div>
@@ -712,8 +700,8 @@ onBeforeUnmount(() => window.removeEventListener("scroll", onScrollSpy));
                 <article class="demo">
                   <header class="demo__head">
                     <div>
-                      <h3 class="demo__title">文本域、步进器与下拉选择</h3>
-                      <p class="demo__desc">文本域带实时字数统计；步进器支持直接输入数值，到达边界时自动禁用对应按钮。</p>
+                      <h3 class="demo__title">文本域、步进器与数字输入</h3>
+                      <p class="demo__desc">文本域带实时字数统计；步进器与数字输入支持直接输入、边界约束与前后缀。</p>
                     </div>
                     <span class="demo__meta">interactive</span>
                   </header>
@@ -733,9 +721,9 @@ onBeforeUnmount(() => window.removeEventListener("scroll", onScrollSpy));
                         <span class="field__hint">单位：千元 · 支持直接输入</span>
                       </div>
                       <div class="field">
-                        <span class="field__label">投放区域</span>
-                        <LumaSelect v-model="region" :options="regionOptions" end aria-label="投放区域" />
-                        <span class="field__hint">用于预估各城市曝光量。</span>
+                        <span class="field__label">预算数字输入</span>
+                        <LumaNumberInput v-model="numberValue" :min="0" :max="500" :step="5" suffix="千元" aria-label="预算数字输入" />
+                        <span class="field__hint">支持步进、边界与前后缀。</span>
                       </div>
                     </div>
                   </div>
@@ -745,9 +733,9 @@ onBeforeUnmount(() => window.removeEventListener("scroll", onScrollSpy));
                   <header class="demo__head">
                     <div>
                       <h3 class="demo__title">日期与时间 Date &amp; Time</h3>
-                      <p class="demo__desc">日期范围、单时间与开始–结束时间；日期区间支持快捷预设与区间高亮，时间选择实时计算时长。</p>
+                      <p class="demo__desc">覆盖单日期、日期范围、单时间、开始–结束时间与日期时间组合；日期区间支持快捷预设，时间选择实时计算时长。</p>
                     </div>
-                    <span class="demo__meta">date range · time · start / end</span>
+                    <span class="demo__meta">date · time · range · datetime</span>
                   </header>
                   <div class="demo__stage">
                     <div class="demo__grid-2">
@@ -760,6 +748,19 @@ onBeforeUnmount(() => window.removeEventListener("scroll", onScrollSpy));
                         <span class="field__label">单个时间</span>
                         <LumaTimePicker v-model="singleTime" aria-label="选择时间" />
                         <span class="field__hint">每 30 分钟一个可选时段，支持 08:00–20:00。</span>
+                      </div>
+                    </div>
+                    <div class="demo__divider"></div>
+                    <div class="demo__grid-2">
+                      <div class="field">
+                        <span class="field__label">日期选择</span>
+                        <LumaDatePicker v-model="singleDate" clearable aria-label="日期选择" />
+                        <span class="field__hint">支持最小 / 最大日期与清除。</span>
+                      </div>
+                      <div class="field">
+                        <span class="field__label">日期 + 时间</span>
+                        <LumaDateTimePicker v-model="dateTimeValue" aria-label="日期时间" />
+                        <span class="field__hint">当前：{{ dateTimeValue.date }} {{ dateTimeValue.time }}</span>
                       </div>
                     </div>
                     <div class="demo__divider"></div>
@@ -813,20 +814,48 @@ onBeforeUnmount(() => window.removeEventListener("scroll", onScrollSpy));
                     <p class="demo__note">文件仅保存在浏览器内存中，用于演示选择、拖入、进度、完成与重试交互，不会真正上传。</p>
                   </div>
                 </article>
+
+                <article class="demo demo--full">
+                  <header class="demo__head"><div><h3 class="demo__title">图片墙上传 Upload Gallery</h3><p class="demo__desc">支持拖拽或选择多图上传、进度展示、失败重试、移除、悬停预览与数量限制。</p></div><span class="demo__meta">gallery upload</span></header>
+                  <div class="demo__stage">
+                    <LumaUploadGallery v-model="galleryItems" :max="8" @preview="openGalleryPreview" />
+                  </div>
+                </article>
+
+                <article class="demo">
+                  <header class="demo__head"><div><h3 class="demo__title">表单校验 Form</h3><p class="demo__desc">通过 LumaForm + LumaFormItem 统一注册规则，提交时一次性校验并展示错误提示。</p></div><span class="demo__meta">validation</span></header>
+                  <div class="demo__stage">
+                    <LumaForm ref="formRef" :model="formModel" :rules="formRules" aria-label="创建项目表单" @submit="submitForm">
+                      <LumaFormItem prop="name" label="项目名称" required hint="2–20 个字符">
+                        <LumaInput v-model="formModel.name" placeholder="例如：夏日气泡水推广" clearable :maxlength="20" show-count />
+                      </LumaFormItem>
+                      <LumaFormItem prop="email" label="负责人邮箱" required>
+                        <LumaInput v-model="formModel.email" type="email" leading-icon="mail" placeholder="name@company.com" />
+                      </LumaFormItem>
+                      <LumaFormItem prop="plan" label="套餐">
+                        <LumaSelect v-model="formModel.plan" :options="[{ value: 'team', label: '团队版', icon: 'users' }, { value: 'enterprise', label: '企业版', icon: 'shield' }, { value: 'free', label: '基础版', icon: 'box' }]" aria-label="套餐" />
+                      </LumaFormItem>
+                      <LumaFormItem prop="note" label="备注" optional>
+                        <LumaTextarea v-model="formModel.note" placeholder="补充项目背景或协作说明…" :rows="2" />
+                      </LumaFormItem>
+                      <div class="tpl-form-actions"><LumaButton variant="ghost" @click="resetForm">重置</LumaButton><LumaButton icon="check" @click="submitForm">提交表单</LumaButton></div>
+                    </LumaForm>
+                    <p class="demo__note" style="margin-top:10px">当前模型：{{ formModel.name || "—" }} · {{ formModel.email || "—" }} · {{ formModel.plan }}</p>
+                  </div>
+                </article>
               </div>
             </section>
 
-            <!-- ======================= 03 选择控件 ======================= -->
             <section id="selection" class="comp-section" aria-labelledby="selection-title">
               <header class="comp-head">
                 <div class="comp-head__main">
                   <span class="comp-no">03</span>
                   <div>
                     <h2 id="selection-title" class="comp-title">选择控件 Selection</h2>
-                    <p class="comp-sub">复选框、单选框、开关、滑块、分段控制与标签，用最少的视觉噪音表达“选了什么”。</p>
+                    <p class="comp-sub">复选框、单选框、开关、下拉、自动完成、级联、多选、穿梭框、分段、滑块与颜色统一归入选择控件。</p>
                   </div>
                 </div>
-                <span class="comp-count">3 组示例</span>
+                <span class="comp-count">4 组示例</span>
               </header>
               <div class="demo-grid">
                 <article class="demo demo--full">
@@ -876,13 +905,53 @@ onBeforeUnmount(() => window.removeEventListener("scroll", onScrollSpy));
                   </div>
                 </article>
 
+                <article class="demo demo--full">
+                  <header class="demo__head">
+                    <div>
+                      <h3 class="demo__title">下拉选择、自动完成与级联</h3>
+                      <p class="demo__desc">下拉选择、自动完成与级联选择统一在同一分类，覆盖单值、搜索建议与多级联动。</p>
+                    </div>
+                    <span class="demo__meta">select / autocomplete / cascader</span>
+                  </header>
+                  <div class="demo__stage">
+                    <div class="demo__grid-2">
+                      <div class="field">
+                        <span class="field__label">投放区域（下拉选择）</span>
+                        <LumaSelect v-model="region" :options="regionOptions" aria-label="投放区域" />
+                        <span class="field__hint">支持图标选项与下拉对齐。</span>
+                      </div>
+                      <div class="field">
+                        <span class="field__label">自动完成</span>
+                        <LumaAutoComplete v-model="autoValue" :options="autoOptions" placeholder="输入「夏日」试试…" aria-label="自动完成" />
+                        <span class="field__hint">当前值：{{ autoValue || "—" }}</span>
+                      </div>
+                      <div class="field" style="grid-column:1 / -1">
+                        <span class="field__label">所在地区（级联选择）</span>
+                        <LumaCascader v-model="cascaderValue" :options="cascaderOptions" aria-label="所在地区" />
+                        <span class="field__hint">当前：{{ cascaderValue.join(" / ") }}</span>
+                      </div>
+                    </div>
+                  </div>
+                </article>
+
+                <article class="demo demo--full">
+                  <header class="demo__head"><div><h3 class="demo__title">多选与穿梭框 MultiSelect &amp; Transfer</h3><p class="demo__desc">MultiSelect 支持搜索与多选；Transfer 支持搜索、跨列移动与已选计数。</p></div><span class="demo__meta">multi-select / transfer</span></header>
+                  <div class="demo__stage">
+                    <div class="demo__grid-2" style="grid-template-columns:1fr">
+                      <div class="field"><span class="field__label">投放渠道（多选）</span><LumaMultiSelect v-model="multiValue" :options="multiOptions" aria-label="投放渠道" /><span class="field__hint">已选 {{ multiValue.length }} 项：{{ multiValue.join("、") || "—" }}</span></div>
+                    </div>
+                    <div class="demo__divider"></div>
+                    <LumaTransfer v-model="transferValue" :data="transferData" :titles="['可选渠道', '已选渠道']" />
+                  </div>
+                </article>
+
                 <article class="demo">
                   <header class="demo__head">
                     <div>
-                      <h3 class="demo__title">分段控制与滑块</h3>
-                      <p class="demo__desc">分段控制用于 2–5 个互斥选项的轻量切换；滑块实时显示当前数值。</p>
+                      <h3 class="demo__title">分段、滑块与颜色</h3>
+                      <p class="demo__desc">分段控制用于 2–5 个互斥选项；单滑块与双滑块实时显示数值；颜色选择提供预设色与自定义色值。</p>
                     </div>
-                    <span class="demo__meta">segmented / range</span>
+                    <span class="demo__meta">segmented / slider / color</span>
                   </header>
                   <div class="demo__stage">
                     <div class="demo-group">
@@ -905,59 +974,18 @@ onBeforeUnmount(() => window.removeEventListener("scroll", onScrollSpy));
                       <div class="field__label"><span>预算分配</span><span class="field__count">单位：%</span></div>
                       <LumaSlider v-model="budget" tone="gold" aria-label="预算分配" />
                     </div>
-                  </div>
-                </article>
 
-                <article class="demo">
-                  <header class="demo__head">
-                    <div>
-                      <h3 class="demo__title">徽章、标签与头像</h3>
-                      <p class="demo__desc">状态同时用颜色、圆点与文案编码；筛选标签支持点击 × 移除。</p>
-                    </div>
-                    <span class="demo__meta">badge / chip / avatar</span>
-                  </header>
-                  <div class="demo__stage">
-                    <div class="demo-group">
-                      <span class="demo-group__label">状态徽章</span>
-                      <div class="demo__row demo__row--gap-sm">
-                        <LumaBadge tone="green" dot>已发布</LumaBadge>
-                        <LumaBadge tone="gold" dot>待发布</LumaBadge>
-                        <LumaBadge tone="blue" dot>已排期</LumaBadge>
-                        <LumaBadge tone="neutral" dot>草稿</LumaBadge>
-                        <LumaBadge tone="green" icon="check">达标</LumaBadge>
-                        <LumaBadge tone="red" icon="alert-triangle">需关注</LumaBadge>
-                        <LumaBadge tone="brand" large>团队版</LumaBadge>
+                    <div class="demo__divider"></div>
+                    <div class="demo__grid-2">
+                      <div class="field">
+                        <div class="field__label"><span>预算区间</span><span class="field__count">{{ rangePair[0] }}% – {{ rangePair[1] }}%</span></div>
+                        <LumaRangeSlider v-model="rangePair" :min="0" :max="100" suffix="%" aria-label="预算区间" />
+                        <span class="field__hint">双滑块用于区间范围选择。</span>
                       </div>
-                    </div>
-                    <div class="demo-group">
-                      <span class="demo-group__label">可移除筛选标签</span>
-                      <div class="demo__row demo__row--gap-sm">
-                        <LumaChip
-                          v-for="chip in chips"
-                          :key="chip.id"
-                          :active="chip.active"
-                          :count="chip.count"
-                          removable
-                          icon="filter"
-                          @remove="chips = chips.filter((item) => item.id !== chip.id)"
-                        >{{ chip.label }}</LumaChip>
-                        <span v-if="!chips.length" class="demo__note">筛选标签已全部移除</span>
-                      </div>
-                    </div>
-                    <div class="demo-group">
-                      <span class="demo-group__label">头像与头像堆叠</span>
-                      <div class="avatar-row">
-                        <LumaAvatar name="林" tone="brand" size="sm" />
-                        <LumaAvatar name="陈" tone="green" size="lg" status />
-                        <LumaAvatar name="周" tone="blue" solid />
-                        <LumaAvatar name="苏" tone="pink" round />
-                        <div class="avatar-stack">
-                          <LumaAvatar name="林" tone="brand" size="sm" />
-                          <LumaAvatar name="周" tone="blue" size="sm" />
-                          <LumaAvatar name="苏" tone="pink" size="sm" />
-                          <LumaAvatar name="陈" tone="green" size="sm" />
-                          <span class="avatar-stack__more">+2</span>
-                        </div>
+                      <div class="field">
+                        <span class="field__label">颜色选择</span>
+                        <LumaColorPicker v-model="colorValue" aria-label="颜色选择" />
+                        <span class="field__hint">当前色值：{{ colorValue }}</span>
                       </div>
                     </div>
                   </div>
@@ -965,17 +993,16 @@ onBeforeUnmount(() => window.removeEventListener("scroll", onScrollSpy));
               </div>
             </section>
 
-            <!-- ======================= 04 导航与层级 ======================= -->
             <section id="navigation" class="comp-section" aria-labelledby="navigation-title">
               <header class="comp-head">
                 <div class="comp-head__main">
                   <span class="comp-no">04</span>
                   <div>
                     <h2 id="navigation-title" class="comp-title">导航与层级 Navigation</h2>
-                    <p class="comp-sub">用标签页、面包屑、分页与步骤条表达页面层级；支持键盘方向键与滑动指示块。</p>
+                    <p class="comp-sub">标签页、面包屑、步骤条、分页、侧边菜单与折叠面板，统一层级、激活态与键盘操作。</p>
                   </div>
                 </div>
-                <span class="comp-count">3 组示例</span>
+                <span class="comp-count">6 组示例</span>
               </header>
               <div class="demo-grid">
                 <article class="demo">
@@ -1024,6 +1051,29 @@ onBeforeUnmount(() => window.removeEventListener("scroll", onScrollSpy));
                 <article class="demo demo--full">
                   <header class="demo__head">
                     <div>
+                      <h3 class="demo__title">标签页变体 Tabs Variants</h3>
+                      <p class="demo__desc">卡片式、垂直式与可关闭 / 可新增标签页，覆盖不同层级与内容组织方式。</p>
+                    </div>
+                    <span class="demo__meta">card / vertical / editable</span>
+                  </header>
+                  <div class="demo__stage">
+                    <div class="demo__grid-2">
+                      <div class="demo-group">
+                        <span class="demo-group__label">卡片式标签页</span>
+                        <LumaTabs v-model="cardTab" :options="cardTabOptions" variant="card" aria-label="卡片式标签页" />
+                        <p class="demo__note" style="margin-top:10px">当前面板：{{ cardTab }}</p>
+                        <span class="demo-group__label" style="margin-top:14px">垂直标签页</span>
+                        <div style="display:flex;gap:14px;margin-top:4px"><LumaTabs v-model="verticalTab" :options="verticalTabOptions" variant="vertical" aria-label="垂直标签页" /><p class="demo__note" style="padding-top:6px">当前：{{ verticalTabOptions.find((item) => item.value === verticalTab)?.label }}</p></div>
+                        <span class="demo-group__label" style="margin-top:14px">可关闭 / 可新增标签页</span>
+                        <LumaTabs v-model="editableTab" :options="editableTabs" closable addable aria-label="可编辑标签页" @close="removeEditableTab" @add="addEditableTab" />
+                      </div>
+                    </div>
+                  </div>
+                </article>
+
+                <article class="demo demo--full">
+                  <header class="demo__head">
+                    <div>
                       <h3 class="demo__title">面包屑与步骤条</h3>
                       <p class="demo__desc">当前页用加粗墨色标识，不使用链接样式；面包屑与步骤条共享一致的层次语言。</p>
                     </div>
@@ -1039,20 +1089,54 @@ onBeforeUnmount(() => window.removeEventListener("scroll", onScrollSpy));
                     <LumaSteps :steps="stepItems" clickable aria-label="投放计划进度（可点击）" @step-click="selectStep" />
                   </div>
                 </article>
+
+                <article class="demo demo--full">
+                  <header class="demo__head">
+                    <div>
+                      <h3 class="demo__title">垂直步骤条与分页 Pagination</h3>
+                      <p class="demo__desc">垂直步骤条用于长流程；简洁分页与完整分页支持每页条数、跳页与右侧对齐。</p>
+                    </div>
+                    <span class="demo__meta">steps · pagination</span>
+                  </header>
+                  <div class="demo__stage">
+                    <div class="demo__grid-2">
+                      <div class="demo-group">
+                        <span class="demo-group__label">垂直步骤条</span>
+                        <LumaSteps :steps="verticalSteps" orientation="vertical" aria-label="垂直步骤条" />
+                      </div>
+                      <div class="demo-group">
+                        <span class="demo-group__label">简洁分页与每页条数（浮层快速跳转 · 右侧）</span>
+                        <div class="demo__col">
+                          <LumaPagination v-model="simplePage" :total="12" simple aria-label="简洁分页" />
+                          <LumaPagination v-model="enhancedPage" v-model:page-size="pageSizeValue" :total="12" :page-sizes="[10, 20, 50]" show-size-changer show-jumper show-total :total-items="121" aria-label="完整分页增强" />
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </article>
+
+                <article class="demo">
+                  <header class="demo__head"><div><h3 class="demo__title">Menu 与 Collapse</h3><p class="demo__desc">分组、子菜单、禁用项的侧边菜单与可折叠面板。</p></div><span class="demo__meta">menu / collapse</span></header>
+                  <div class="demo__stage">
+                    <div class="demo__grid-2">
+                      <div class="card" style="padding:10px;border-radius:14px"><LumaMenu v-model="activeMenuKey" :groups="menuGroups" aria-label="示例菜单" /><p class="demo__note" style="padding:8px 6px 2px">当前：{{ activeMenuKey }}</p></div>
+                      <LumaCollapse v-model="collapseKeys" :items="collapseItems" bordered />
+                    </div>
+                  </div>
+                </article>
               </div>
             </section>
 
-            <!-- ======================= 05 数据展示 ======================= -->
             <section id="data" class="comp-section" aria-labelledby="data-title">
               <header class="comp-head">
                 <div class="comp-head__main">
                   <span class="comp-no">05</span>
                   <div>
                     <h2 id="data-title" class="comp-title">数据展示 Data</h2>
-                    <p class="comp-sub">KPI 卡片、扩展图表、表格、列表与时间线；数字进入视口时计数，图表与数字同步动效。</p>
+                    <p class="comp-sub">指标卡、数据表格、列表、徽章标签、树形与描述列表、轮播、统计数值与倒计时。</p>
                   </div>
                 </div>
-                <span class="comp-count">4 组示例</span>
+                <span class="comp-count">8 组示例</span>
               </header>
               <div class="demo-grid">
                 <article class="demo demo--full">
@@ -1226,10 +1310,10 @@ onBeforeUnmount(() => window.removeEventListener("scroll", onScrollSpy));
                 <article class="demo">
                   <header class="demo__head">
                     <div>
-                      <h3 class="demo__title">列表与时间线</h3>
-                      <p class="demo__desc">列表承载对象，时间线承载事件；两者都使用一致的头像、徽章与三级文字层次。</p>
+                      <h3 class="demo__title">列表 List</h3>
+                      <p class="demo__desc">列表承载团队成员等对象信息，统一使用头像、徽章与三级文字层次。</p>
                     </div>
-                    <span class="demo__meta">list / timeline</span>
+                    <span class="demo__meta">list</span>
                   </header>
                   <div class="demo__stage">
                     <div class="card" style="padding:16px;border-radius:16px">
@@ -1269,17 +1353,119 @@ onBeforeUnmount(() => window.removeEventListener("scroll", onScrollSpy));
                     </div>
                   </div>
                 </article>
+
+                <article class="demo">
+                  <header class="demo__head">
+                    <div>
+                      <h3 class="demo__title">徽章、标签与头像</h3>
+                      <p class="demo__desc">状态同时用颜色、圆点与文案编码；筛选标签支持点击 × 移除。</p>
+                    </div>
+                    <span class="demo__meta">badge / chip / avatar</span>
+                  </header>
+                  <div class="demo__stage">
+                    <div class="demo-group">
+                      <span class="demo-group__label">状态徽章</span>
+                      <div class="demo__row demo__row--gap-sm">
+                        <LumaBadge tone="green" dot>已发布</LumaBadge>
+                        <LumaBadge tone="gold" dot>待发布</LumaBadge>
+                        <LumaBadge tone="blue" dot>已排期</LumaBadge>
+                        <LumaBadge tone="neutral" dot>草稿</LumaBadge>
+                        <LumaBadge tone="green" icon="check">达标</LumaBadge>
+                        <LumaBadge tone="red" icon="alert-triangle">需关注</LumaBadge>
+                        <LumaBadge tone="brand" large>团队版</LumaBadge>
+                      </div>
+                    </div>
+                    <div class="demo-group">
+                      <span class="demo-group__label">可移除筛选标签</span>
+                      <div class="demo__row demo__row--gap-sm">
+                        <LumaChip
+                          v-for="chip in chips"
+                          :key="chip.id"
+                          :active="chip.active"
+                          :count="chip.count"
+                          removable
+                          icon="filter"
+                          @remove="chips = chips.filter((item) => item.id !== chip.id)"
+                        >{{ chip.label }}</LumaChip>
+                        <span v-if="!chips.length" class="demo__note">筛选标签已全部移除</span>
+                      </div>
+                    </div>
+                    <div class="demo-group">
+                      <span class="demo-group__label">头像与头像堆叠</span>
+                      <div class="avatar-row">
+                        <LumaAvatar name="林" tone="brand" size="sm" />
+                        <LumaAvatar name="陈" tone="green" size="lg" status />
+                        <LumaAvatar name="周" tone="blue" solid />
+                        <LumaAvatar name="苏" tone="pink" round />
+                        <div class="avatar-stack">
+                          <LumaAvatar name="林" tone="brand" size="sm" />
+                          <LumaAvatar name="周" tone="blue" size="sm" />
+                          <LumaAvatar name="苏" tone="pink" size="sm" />
+                          <LumaAvatar name="陈" tone="green" size="sm" />
+                          <span class="avatar-stack__more">+2</span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </article>
+
+                <article class="demo demo--full">
+                  <header class="demo__head"><div><h3 class="demo__title">Tree、Timeline 与 Descriptions</h3><p class="demo__desc">树形层级、事件时间线与键值描述列表，覆盖详情页与结构数据展示。</p></div><span class="demo__meta">tree / timeline / descriptions</span></header>
+                  <div class="demo__stage">
+                    <div class="demo__grid-3">
+                      <div class="card" style="padding:12px;border-radius:14px"><div class="card__title" style="margin-bottom:8px"><LumaIcon name="layers" />工作区目录</div><LumaTree v-model="treeKey" :data="treeData" :default-expanded="['root', 't1', 't2']" aria-label="工作区目录" /><p class="demo__note" style="margin-top:8px">当前节点：{{ treeKey }}</p></div>
+                      <div class="card" style="padding:12px;border-radius:14px"><div class="card__title" style="margin-bottom:10px"><LumaIcon name="clock" />计划动态</div><LumaTimeline :items="timelineItems" /></div>
+                      <div class="card" style="padding:12px;border-radius:14px"><div class="card__title" style="margin-bottom:8px"><LumaIcon name="file" />计划信息</div><LumaDescriptions :items="descItems" :columns="1" bordered /></div>
+                    </div>
+                  </div>
+                </article>
+
+                <article class="demo demo--full">
+                  <header class="demo__head">
+                    <div>
+                      <h3 class="demo__title">轮播与辅助元素</h3>
+                      <p class="demo__desc">轮播承载图片与卡片内容；标签、状态点、键盘键与分隔线提供基础信息标注。</p>
+                    </div>
+                    <span class="demo__meta">carousel / tag / kbd / divider</span>
+                  </header>
+                  <div class="demo__stage">
+                    <LumaCarousel v-model="carouselIndex" :items="carouselItems" :autoplay="false" aria-label="组件特性轮播" />
+                    <div class="demo__row demo__row--gap-sm" style="margin-top:14px">
+                      <LumaTag tone="brand" dot>品牌</LumaTag><LumaTag tone="green" icon="check">已发布</LumaTag><LumaTag tone="gold" closable>可关闭标签</LumaTag>
+                      <LumaStatusDot tone="green" label="在线" pulse /><LumaStatusDot tone="gold" label="同步中" />
+                      <LumaKbd>⌘ K</LumaKbd><LumaKbd>Esc</LumaKbd>
+                    </div>
+                    <LumaDivider label="分隔线" />
+                  </div>
+                </article>
+
+                <article class="demo demo--full">
+                  <header class="demo__head">
+                    <div>
+                      <h3 class="demo__title">统计数值与倒计时</h3>
+                      <p class="demo__desc">滚动统计数字与倒计时组件，用于数据概览和活动截止时间提示。</p>
+                    </div>
+                    <span class="demo__meta">statistic / countdown</span>
+                  </header>
+                  <div class="demo__stage">
+                    <div class="demo__grid-2">
+                      <LumaStatistic title="本周净成交" value="¥36,820" trend="+12.4%" note="较上周" icon="trending-up" tone="green" />
+                      <LumaStatistic title="目标完成度" value="82" suffix="%" trend="达标" note="69 / 84 条" icon="target" tone="brand" />
+                    </div>
+                    <div class="demo__divider"></div>
+                    <LumaCountdown :target="countdownTarget" title="距离新版本发布还有" />
+                  </div>
+                </article>
               </div>
             </section>
 
-            <!-- ======================= 06 反馈提示 ======================= -->
             <section id="feedback" class="comp-section" aria-labelledby="feedback-title">
               <header class="comp-head">
                 <div class="comp-head__main">
                   <span class="comp-no">06</span>
                   <div>
                     <h2 id="feedback-title" class="comp-title">反馈提示 Feedback</h2>
-                    <p class="comp-sub">四种语义提示、可关闭 Alert、右上角 Toast 与线性 / 圆环进度。</p>
+                    <p class="comp-sub">Alert、Toast、线性 / 圆环 / 条纹进度与加载指示，覆盖操作结果与过程反馈。</p>
                   </div>
                 </div>
                 <span class="comp-count">3 组示例</span>
@@ -1346,6 +1532,14 @@ onBeforeUnmount(() => window.removeEventListener("scroll", onScrollSpy));
                       <LumaProgress :value="86" tone="gold" small style="margin-top:10px" />
                     </div>
                     <div class="demo__group">
+                      <div class="demo__row" style="align-items:center;gap:18px">
+                        <LumaProgressCircle :value="72" :size="86" :stroke="8" label="预算使用" tone="brand" />
+                        <LumaProgressCircle :value="92" :size="86" :stroke="8" label="审核通过" tone="green" />
+                      </div>
+                      <LumaProgress :value="64" striped animated style="margin-top:12px" />
+                      <LumaProgress :value="38" tone="gold" small style="margin-top:8px" />
+                    </div>
+                    <div class="demo__group">
                       <div class="loading-row"><LumaSpinner size="sm" />正在同步数据…</div>
                       <div class="loading-row"><LumaSpinner size="sm" tone="green" />正在校验素材授权…</div>
                       <div class="demo__row">
@@ -1358,17 +1552,16 @@ onBeforeUnmount(() => window.removeEventListener("scroll", onScrollSpy));
               </div>
             </section>
 
-            <!-- ======================= 07 浮层与弹窗 ======================= -->
             <section id="overlays" class="comp-section" aria-labelledby="overlays-title">
               <header class="comp-head">
                 <div class="comp-head__main">
                   <span class="comp-no">07</span>
                   <div>
                     <h2 id="overlays-title" class="comp-title">浮层与弹窗 Overlays</h2>
-                    <p class="comp-sub">下拉菜单、气泡卡片、居中模态框、侧边抽屉与危险确认框；支持点击遮罩 / Esc 关闭与焦点返回。</p>
+                    <p class="comp-sub">下拉菜单、气泡提示、确认框、模态框、抽屉、媒体预览与新手引导，统一遮罩与关闭行为。</p>
                   </div>
                 </div>
-                <span class="comp-count">3 组示例</span>
+                <span class="comp-count">6 组示例</span>
               </header>
               <div class="demo-grid">
                 <article class="demo">
@@ -1413,6 +1606,34 @@ onBeforeUnmount(() => window.removeEventListener("scroll", onScrollSpy));
                 </article>
 
                 <article class="demo">
+                  <header class="demo__head"><div><h3 class="demo__title">Tooltip、Popover 与 Popconfirm</h3><p class="demo__desc">可访问的悬停提示、气泡卡片与气泡确认；支持 Esc 与点击外部关闭。</p></div><span class="demo__meta">tooltip / popover / popconfirm</span></header>
+                  <div class="demo__stage">
+                    <div class="demo__row">
+                      <LumaTooltip content="这是一条悬停提示"><LumaButton variant="outline" icon="info">悬停查看 Tooltip</LumaButton></LumaTooltip>
+                      <LumaTooltip content="下方提示" position="bottom"><LumaButton variant="outline">底部 Tooltip</LumaButton></LumaTooltip>
+                      <LumaPopover wide aria-label="柔光层叠说明">
+                        <template #trigger="{ toggle, open }"><LumaButton variant="outline" icon="sparkles" :aria-expanded="open ? 'true' : 'false'" @click="toggle">Popover 气泡</LumaButton></template>
+                        <template #default="{ close }">
+                          <div class="demo__row" style="gap:10px;align-items:center;margin-bottom:8px"><span class="icon-tile" data-tone="brand"><LumaIcon name="sparkles" /></span><div><b style="display:block;font-size:13px;color:var(--ink-900)">柔光层叠</b><span style="font-size:11px;color:var(--text-tertiary)">Light layering</span></div></div>
+                          <p style="font-size:12.5px;color:var(--text-secondary);line-height:1.65">同一束光只出现一次：背景染色、描边、图标徽章与阴影都来自同一个语义色。</p>
+                          <div class="demo__row" style="margin-top:10px"><LumaButton variant="outline" @click="close()">知道了</LumaButton></div>
+                        </template>
+                      </LumaPopover>
+                      <LumaPopconfirm title="确认移除该成员？" description="移除后对方将无法访问工作区内容。" confirm-text="移除成员" @confirm="popconfirmResult = '已确认移除'; showToast({ title: '成员已移除', message: '操作已执行（演示环境）。', tone: 'red' })" @cancel="popconfirmResult = '已取消'">
+                        <template #trigger="{ toggle }"><LumaButton variant="outline" icon="trash" @click="toggle">Popconfirm 确认</LumaButton></template>
+                      </LumaPopconfirm>
+                    </div>
+                    <p class="demo__note" style="margin-top:10px">Popconfirm 结果：{{ popconfirmResult }}</p>
+                    <div class="demo__divider"></div>
+                    <div class="demo__row">
+                      <LumaButton variant="outline" icon="bell" @click="openNotification">发送 Notification</LumaButton>
+                      <LumaButton variant="outline" icon="command" @click="openCommand">打开命令面板 ⌘K</LumaButton>
+                      <LumaButton variant="outline" icon="eye" @click="previewOpen = true">图片预览</LumaButton>
+                    </div>
+                  </div>
+                </article>
+
+                <article class="demo">
                   <header class="demo__head">
                     <div>
                       <h3 class="demo__title">模态框、抽屉与确认框</h3>
@@ -1428,20 +1649,80 @@ onBeforeUnmount(() => window.removeEventListener("scroll", onScrollSpy));
                     </div>
                   </div>
                 </article>
+
+                <article class="demo demo--full">
+                  <header class="demo__head">
+                    <div>
+                      <h3 class="demo__title">弹层尺寸与方向 Modal &amp; Drawer</h3>
+                      <p class="demo__desc">Modal 支持四种尺寸，Drawer 支持四个方向；内容区域自适应并可内部滚动。</p>
+                    </div>
+                    <span class="demo__meta">modal size / drawer placement</span>
+                  </header>
+                  <div class="demo__stage">
+                    <div class="demo-group">
+                      <span class="demo-group__label">Modal 尺寸</span>
+                      <div class="demo__row demo__row--gap-sm">
+                        <LumaButton v-for="item in modalSizes" :key="item.key" variant="outline" @click="sizeModal = item.key; sizeModalOpen = true">{{ item.label }}</LumaButton>
+                      </div>
+                    </div>
+                    <div class="demo-group">
+                      <span class="demo-group__label">Drawer 方向</span>
+                      <div class="demo__row demo__row--gap-sm">
+                        <LumaButton v-for="placement in (['right', 'left', 'top', 'bottom'] as const)" :key="placement" variant="outline" @click="drawerPlacement = placement; placementDrawerOpen = true">Drawer {{ placement }}</LumaButton>
+                      </div>
+                    </div>
+                  </div>
+                </article>
+
+                <article class="demo demo--full">
+                  <header class="demo__head"><div><h3 class="demo__title">全功能媒体预览 Media Viewer</h3><p class="demo__desc">支持图片、视频、音频与文本；滚轮缩放 10%–500%、拖动平移、旋转、重置、键盘快捷键、上一张 / 下一张与缩略图。</p></div><span class="demo__meta">image · video · audio · text</span></header>
+                  <div class="demo__stage">
+                    <div class="tpl-media-viewer-demo">
+                      <div v-for="(item, idx) in mediaViewerItems" :key="item.title" class="tpl-media-viewer-card" role="button" tabindex="0" :aria-label="`预览 ${item.title}`" @click="mediaViewerIndex = idx; mediaViewerOpen = true" @keydown.enter="mediaViewerIndex = idx; mediaViewerOpen = true">
+                        <span class="tpl-media-viewer-card__media" :style="item.type === 'image' ? { backgroundImage: `url(${item.src})` } : {}">
+                          <LumaIcon :name="item.type === 'video' ? 'play' : item.type === 'audio' ? 'activity' : item.type === 'text' ? 'file' : 'image'" />
+                        </span>
+                        <span class="tpl-media-viewer-card__body"><b>{{ item.title }}</b><small>{{ item.description }}</small></span>
+                      </div>
+                    </div>
+                    <div class="demo__row" style="margin-top:12px">
+                      <LumaButton icon="eye" @click="mediaViewerIndex = 0; mediaViewerOpen = true">打开媒体预览</LumaButton>
+                      <LumaButton variant="outline" icon="play" @click="mediaViewerIndex = 3; mediaViewerOpen = true">预览视频</LumaButton>
+                      <LumaButton variant="outline" icon="activity" @click="mediaViewerIndex = 4; mediaViewerOpen = true">预览音频</LumaButton>
+                      <LumaButton variant="outline" icon="file" @click="mediaViewerIndex = 5; mediaViewerOpen = true">预览文本</LumaButton>
+                      <span class="demo__note">缩放范围 10%–500%，支持鼠标滚轮、双指捏合、拖动与键盘操作</span>
+                    </div>
+                  </div>
+                </article>
+
+                <article class="demo">
+                  <header class="demo__head">
+                    <div>
+                      <h3 class="demo__title">新手引导 Tour</h3>
+                      <p class="demo__desc">按步骤高亮目标区域并展示引导卡片，支持跳过、上一步与完成。</p>
+                    </div>
+                    <span class="demo__meta">tour</span>
+                  </header>
+                  <div class="demo__stage">
+                    <div class="demo__row">
+                      <LumaButton icon="sparkles" @click="tourIndex = 0; tourOpen = true">开始页面引导 Tour</LumaButton>
+                      <span class="demo__note">引导会依次定位到组件分类与页面模板区域。</span>
+                    </div>
+                  </div>
+                </article>
               </div>
             </section>
 
-            <!-- ======================= 08 加载与空态 ======================= -->
             <section id="states" class="comp-section" aria-labelledby="states-title">
               <header class="comp-head">
                 <div class="comp-head__main">
                   <span class="comp-no">08</span>
                   <div>
                     <h2 id="states-title" class="comp-title">加载与空态 States</h2>
-                    <p class="comp-sub">骨架屏、加载指示与空态插画，让等待和没有结果都有清晰的表达。</p>
+                    <p class="comp-sub">骨架屏、加载指示、空态、结果页与占位组件，让等待和没有结果都有清晰表达。</p>
                   </div>
                 </div>
-                <span class="comp-count">2 组示例</span>
+                <span class="comp-count">3 组示例</span>
               </header>
               <div class="demo-grid">
                 <article class="demo">
@@ -1463,6 +1744,7 @@ onBeforeUnmount(() => window.removeEventListener("scroll", onScrollSpy));
                     </div>
                   </div>
                 </article>
+
                 <article class="demo">
                   <header class="demo__head">
                     <div>
@@ -1507,17 +1789,33 @@ onBeforeUnmount(() => window.removeEventListener("scroll", onScrollSpy));
                     </div>
                   </div>
                 </article>
+
+                <article class="demo demo--full">
+                  <header class="demo__head">
+                    <div>
+                      <h3 class="demo__title">结果、空态与骨架屏</h3>
+                      <p class="demo__desc">Result、Empty 与 Skeleton 组件用于结果反馈、空状态引导与加载占位。</p>
+                    </div>
+                    <span class="demo__meta">result / empty / skeleton</span>
+                  </header>
+                  <div class="demo__stage">
+                    <div class="demo__grid-3">
+                      <div class="card" style="padding:12px;border-radius:14px"><div class="card__title" style="margin-bottom:8px"><LumaIcon name="alert-circle" />Result 结果页</div><LumaResult status="404" title="404 · 页面不存在" description="你访问的页面可能已被移动或删除。" /><LumaButton variant="outline" style="margin-top:8px" data-toast-title="返回首页" data-toast-message="演示环境：返回首页。" data-toast-tone="brand">返回首页</LumaButton></div>
+                      <div class="card" style="padding:12px;border-radius:14px"><div class="card__title" style="margin-bottom:8px"><LumaIcon name="box" />Empty 空态</div><LumaEmpty icon="folder" title="还没有收藏内容" description="收藏的内容会出现在这里，方便下次快速复用。"><LumaButton variant="outline" icon="plus">去收藏</LumaButton></LumaEmpty></div>
+                      <div class="card" style="padding:12px;border-radius:14px"><div class="card__title" style="margin-bottom:10px"><LumaIcon name="layers" />Skeleton 骨架屏</div><div class="demo__row" style="gap:10px;align-items:flex-start"><LumaSkeleton variant="avatar" /><div style="flex:1"><LumaSkeleton variant="title" /><LumaSkeleton :rows="3" style="margin-top:8px" /></div></div><div class="demo__row" style="margin-top:12px"><LumaSkeleton variant="button" /><LumaSkeleton variant="button" /></div><LumaSkeleton variant="rect" style="margin-top:10px;height:54px" /></div>
+                    </div>
+                  </div>
+                </article>
               </div>
             </section>
 
-            <!-- ======================= 09 容器与卡片 ======================= -->
             <section id="containers" class="comp-section" aria-labelledby="containers-title">
               <header class="comp-head">
                 <div class="comp-head__main">
                   <span class="comp-no">09</span>
                   <div>
                     <h2 id="containers-title" class="comp-title">容器与卡片 Containers</h2>
-                    <p class="comp-sub">卡片是柔光渐层的主舞台：基础卡、色调卡、鎏金高亮卡与玻璃卡，对应不同的信息权重。</p>
+                    <p class="comp-sub">基础卡、色调卡、高亮卡与玻璃卡，以及摘要、提示与快捷操作容器。</p>
                   </div>
                 </div>
                 <span class="comp-count">2 组示例</span>
@@ -1606,246 +1904,10 @@ onBeforeUnmount(() => window.removeEventListener("scroll", onScrollSpy));
               </div>
             </section>
 
-            <!-- ======================= 10 高级表单 ======================= -->
-            <section id="advanced-forms" class="comp-section" aria-labelledby="advanced-forms-title">
-              <header class="comp-head">
-                <div class="comp-head__main">
-                  <span class="comp-no">10</span>
-                  <div>
-                    <h2 id="advanced-forms-title" class="comp-title">高级表单 Advanced Forms</h2>
-                    <p class="comp-sub">表单校验、日期时间增强、数字 / 搜索 / 自动完成、多选、穿梭框、颜色、双滑块与图片墙上传。</p>
-                  </div>
-                </div>
-                <span class="comp-count">4 组示例</span>
-              </header>
-              <div class="demo-grid">
-                <article class="demo">
-                  <header class="demo__head"><div><h3 class="demo__title">表单校验 Form</h3><p class="demo__desc">通过 LumaForm + LumaFormItem 统一注册规则，提交时一次性校验并展示错误提示。</p></div><span class="demo__meta">validation</span></header>
-                  <div class="demo__stage">
-                    <LumaForm ref="formRef" :model="formModel" :rules="formRules" aria-label="创建项目表单" @submit="submitForm">
-                      <LumaFormItem prop="name" label="项目名称" required hint="2–20 个字符">
-                        <LumaInput v-model="formModel.name" placeholder="例如：夏日气泡水推广" clearable :maxlength="20" show-count />
-                      </LumaFormItem>
-                      <LumaFormItem prop="email" label="负责人邮箱" required>
-                        <LumaInput v-model="formModel.email" type="email" leading-icon="mail" placeholder="name@company.com" />
-                      </LumaFormItem>
-                      <LumaFormItem prop="plan" label="套餐">
-                        <LumaSelect v-model="formModel.plan" :options="[{ value: 'team', label: '团队版', icon: 'users' }, { value: 'enterprise', label: '企业版', icon: 'shield' }, { value: 'free', label: '基础版', icon: 'box' }]" aria-label="套餐" />
-                      </LumaFormItem>
-                      <LumaFormItem prop="note" label="备注" optional>
-                        <LumaTextarea v-model="formModel.note" placeholder="补充项目背景或协作说明…" :rows="2" />
-                      </LumaFormItem>
-                      <div class="tpl-form-actions"><LumaButton variant="ghost" @click="resetForm">重置</LumaButton><LumaButton icon="check" @click="submitForm">提交表单</LumaButton></div>
-                    </LumaForm>
-                    <p class="demo__note" style="margin-top:10px">当前模型：{{ formModel.name || "—" }} · {{ formModel.email || "—" }} · {{ formModel.plan }}</p>
-                  </div>
-                </article>
-
-                <article class="demo">
-                  <header class="demo__head"><div><h3 class="demo__title">日期、数字与搜索增强</h3><p class="demo__desc">日期、时间、日期时间组合、数字输入、全局搜索、自动完成、双向滑块与颜色选择。</p></div><span class="demo__meta">date / number / search</span></header>
-                  <div class="demo__stage">
-                    <div class="demo__grid-2">
-                      <div class="field"><span class="field__label">日期选择</span><LumaDatePicker v-model="singleDate" clearable aria-label="日期选择" /><span class="field__hint">支持最小 / 最大日期与清除</span></div>
-                      <div class="field"><span class="field__label">时间选择</span><LumaTimePicker v-model="formTime" aria-label="时间选择" /><span class="field__hint">每 30 分钟一个可选时段</span></div>
-                      <div class="field"><span class="field__label">日期 + 时间</span><LumaDateTimePicker v-model="dateTimeValue" aria-label="日期时间" /><span class="field__hint">当前：{{ dateTimeValue.date }} {{ dateTimeValue.time }}</span></div>
-                      <div class="field"><span class="field__label">预算数字输入</span><LumaNumberInput v-model="numberValue" :min="0" :max="500" :step="5" suffix="千元" aria-label="预算数字输入" /><span class="field__hint">支持步进、边界与前后缀</span></div>
-                      <div class="field"><span class="field__label">全局搜索</span><LumaSearchInput v-model="searchValue" placeholder="搜索素材、计划或成员…" shortcut="⌘K" @shortcut="openCommand" /><span class="field__hint">支持快捷键触发命令面板</span></div>
-                      <div class="field"><span class="field__label">自动完成</span><LumaAutoComplete v-model="autoValue" :options="autoOptions" placeholder="输入「夏日」试试…" aria-label="自动完成" /><span class="field__hint">当前值：{{ autoValue || "—" }}</span></div>
-                      <div class="field"><span class="field__label">颜色选择</span><LumaColorPicker v-model="colorValue" aria-label="颜色选择" /><span class="field__hint">当前色值：{{ colorValue }}</span></div>
-                    </div>
-                    <div class="demo__divider"></div>
-                    <div class="field"><div class="field__label"><span>预算区间</span><span class="field__count">{{ rangePair[0] }}% – {{ rangePair[1] }}%</span></div><LumaRangeSlider v-model="rangePair" :min="0" :max="100" suffix="%" aria-label="预算区间" /></div>
-                  </div>
-                </article>
-
-                <article class="demo demo--full">
-                  <header class="demo__head"><div><h3 class="demo__title">多选、自动完成与穿梭框</h3><p class="demo__desc">MultiSelect 支持搜索与多选；Transfer 支持搜索、跨列移动与已选计数。</p></div><span class="demo__meta">multi-select / transfer</span></header>
-                  <div class="demo__stage">
-                    <div class="demo__grid-2">
-                      <div class="field"><span class="field__label">投放渠道（多选）</span><LumaMultiSelect v-model="multiValue" :options="multiOptions" aria-label="投放渠道" /><span class="field__hint">已选 {{ multiValue.length }} 项：{{ multiValue.join("、") || "—" }}</span></div>
-                      <div class="field"><span class="field__label">自动完成</span><LumaAutoComplete v-model="autoValue" :options="autoOptions" placeholder="搜索项目或素材…" aria-label="自动完成搜索" /><span class="field__hint">输入关键词从建议列表中选择</span></div>
-                    </div>
-                    <div class="demo__divider"></div>
-                    <LumaTransfer v-model="transferValue" :data="transferData" :titles="['可选渠道', '已选渠道']" />
-                  </div>
-                </article>
-
-                <article class="demo demo--full">
-                  <header class="demo__head"><div><h3 class="demo__title">图片墙上传 Upload Gallery</h3><p class="demo__desc">支持拖拽或选择多图上传、进度展示、失败重试、移除、悬停预览与数量限制。</p></div><span class="demo__meta">gallery upload</span></header>
-                  <div class="demo__stage">
-                    <LumaUploadGallery v-model="galleryItems" :max="8" @preview="openGalleryPreview" />
-                  </div>
-                </article>
-              </div>
-            </section>
-
-            <!-- ======================= 11 高级组件 ======================= -->
-            <section id="advanced-ui" class="comp-section" aria-labelledby="advanced-ui-title">
-              <header class="comp-head">
-                <div class="comp-head__main">
-                  <span class="comp-no">11</span>
-                  <div>
-                    <h2 id="advanced-ui-title" class="comp-title">高级组件 Advanced UI</h2>
-                    <p class="comp-sub">Tooltip / Popover / Popconfirm / Notification / ProgressCircle / Carousel / Menu / Collapse / Tree / Timeline / Descriptions / Result / Empty / Skeleton 等。</p>
-                  </div>
-                </div>
-                <span class="comp-count">5 组示例</span>
-              </header>
-              <div class="demo-grid">
-                <article class="demo">
-                  <header class="demo__head"><div><h3 class="demo__title">Tooltip、Popover 与 Popconfirm</h3><p class="demo__desc">可访问的悬停提示、气泡卡片与气泡确认；支持 Esc 与点击外部关闭。</p></div><span class="demo__meta">tooltip / popover / popconfirm</span></header>
-                  <div class="demo__stage">
-                    <div class="demo__row">
-                      <LumaTooltip content="这是一条悬停提示"><LumaButton variant="outline" icon="info">悬停查看 Tooltip</LumaButton></LumaTooltip>
-                      <LumaTooltip content="下方提示" position="bottom"><LumaButton variant="outline">底部 Tooltip</LumaButton></LumaTooltip>
-                      <LumaPopover wide aria-label="柔光层叠说明">
-                        <template #trigger="{ toggle, open }"><LumaButton variant="outline" icon="sparkles" :aria-expanded="open ? 'true' : 'false'" @click="toggle">Popover 气泡</LumaButton></template>
-                        <template #default="{ close }">
-                          <div class="demo__row" style="gap:10px;align-items:center;margin-bottom:8px"><span class="icon-tile" data-tone="brand"><LumaIcon name="sparkles" /></span><div><b style="display:block;font-size:13px;color:var(--ink-900)">柔光层叠</b><span style="font-size:11px;color:var(--text-tertiary)">Light layering</span></div></div>
-                          <p style="font-size:12.5px;color:var(--text-secondary);line-height:1.65">同一束光只出现一次：背景染色、描边、图标徽章与阴影都来自同一个语义色。</p>
-                          <div class="demo__row" style="margin-top:10px"><LumaButton variant="outline" @click="close()">知道了</LumaButton></div>
-                        </template>
-                      </LumaPopover>
-                      <LumaPopconfirm title="确认移除该成员？" description="移除后对方将无法访问工作区内容。" confirm-text="移除成员" @confirm="popconfirmResult = '已确认移除'; showToast({ title: '成员已移除', message: '操作已执行（演示环境）。', tone: 'red' })" @cancel="popconfirmResult = '已取消'">
-                        <template #trigger="{ toggle }"><LumaButton variant="outline" icon="trash" @click="toggle">Popconfirm 确认</LumaButton></template>
-                      </LumaPopconfirm>
-                    </div>
-                    <p class="demo__note" style="margin-top:10px">Popconfirm 结果：{{ popconfirmResult }}</p>
-                    <div class="demo__divider"></div>
-                    <div class="demo__row">
-                      <LumaButton variant="outline" icon="bell" @click="openNotification">发送 Notification</LumaButton>
-                      <LumaButton variant="outline" icon="command" @click="openCommand">打开命令面板 ⌘K</LumaButton>
-                      <LumaButton variant="outline" icon="eye" @click="previewOpen = true">图片预览</LumaButton>
-                    </div>
-                  </div>
-                </article>
-
-                <article class="demo demo--full">
-                  <header class="demo__head"><div><h3 class="demo__title">全功能媒体预览 Media Viewer</h3><p class="demo__desc">支持图片、视频、音频与文本；滚轮缩放 10%–500%、拖动平移、旋转、重置、键盘快捷键、上一张 / 下一张与缩略图。</p></div><span class="demo__meta">image · video · audio · text</span></header>
-                  <div class="demo__stage">
-                    <div class="tpl-media-viewer-demo">
-                      <div v-for="(item, idx) in mediaViewerItems" :key="item.title" class="tpl-media-viewer-card" role="button" tabindex="0" :aria-label="`预览 ${item.title}`" @click="mediaViewerIndex = idx; mediaViewerOpen = true" @keydown.enter="mediaViewerIndex = idx; mediaViewerOpen = true">
-                        <span class="tpl-media-viewer-card__media" :style="item.type === 'image' ? { backgroundImage: `url(${item.src})` } : {}">
-                          <LumaIcon :name="item.type === 'video' ? 'play' : item.type === 'audio' ? 'activity' : item.type === 'text' ? 'file' : 'image'" />
-                        </span>
-                        <span class="tpl-media-viewer-card__body"><b>{{ item.title }}</b><small>{{ item.description }}</small></span>
-                      </div>
-                    </div>
-                    <div class="demo__row" style="margin-top:12px">
-                      <LumaButton icon="eye" @click="mediaViewerIndex = 0; mediaViewerOpen = true">打开媒体预览</LumaButton>
-                      <LumaButton variant="outline" icon="play" @click="mediaViewerIndex = 3; mediaViewerOpen = true">预览视频</LumaButton>
-                      <LumaButton variant="outline" icon="activity" @click="mediaViewerIndex = 4; mediaViewerOpen = true">预览音频</LumaButton>
-                      <LumaButton variant="outline" icon="file" @click="mediaViewerIndex = 5; mediaViewerOpen = true">预览文本</LumaButton>
-                      <span class="demo__note">缩放范围 10%–500%，支持鼠标滚轮、双指捏合、拖动与键盘操作</span>
-                    </div>
-                  </div>
-                </article>
-
-                <article class="demo">
-                  <header class="demo__head"><div><h3 class="demo__title">Carousel 与进度组件</h3><p class="demo__desc">轮播、圆环进度、条纹进度与标签 / 键盘键 / 分隔线。</p></div><span class="demo__meta">carousel / progress</span></header>
-                  <div class="demo__stage">
-                    <LumaCarousel v-model="carouselIndex" :items="carouselItems" :autoplay="false" aria-label="组件特性轮播" />
-                    <div class="demo__row" style="margin-top:14px;align-items:center">
-                      <LumaProgressCircle :value="72" :size="86" :stroke="8" label="预算使用" tone="brand" />
-                      <LumaProgressCircle :value="92" :size="86" :stroke="8" label="审核通过" tone="green" />
-                      <div style="flex:1;min-width:140px"><LumaProgress :value="64" striped animated /><LumaProgress :value="38" tone="gold" small style="margin-top:8px" /></div>
-                    </div>
-                    <div class="demo__row demo__row--gap-sm" style="margin-top:14px">
-                      <LumaTag tone="brand" dot>品牌</LumaTag><LumaTag tone="green" icon="check">已发布</LumaTag><LumaTag tone="gold" closable>可关闭标签</LumaTag>
-                      <LumaStatusDot tone="green" label="在线" pulse /><LumaStatusDot tone="gold" label="同步中" />
-                      <LumaKbd>⌘ K</LumaKbd><LumaKbd>Esc</LumaKbd>
-                    </div>
-                    <LumaDivider label="分隔线" />
-                  </div>
-                </article>
-
-                <article class="demo">
-                  <header class="demo__head"><div><h3 class="demo__title">Menu 与 Collapse</h3><p class="demo__desc">分组、子菜单、禁用项的侧边菜单与可折叠面板。</p></div><span class="demo__meta">menu / collapse</span></header>
-                  <div class="demo__stage">
-                    <div class="demo__grid-2">
-                      <div class="card" style="padding:10px;border-radius:14px"><LumaMenu v-model="activeMenuKey" :groups="menuGroups" aria-label="示例菜单" /><p class="demo__note" style="padding:8px 6px 2px">当前：{{ activeMenuKey }}</p></div>
-                      <LumaCollapse v-model="collapseKeys" :items="collapseItems" bordered />
-                    </div>
-                  </div>
-                </article>
-
-                <article class="demo demo--full">
-                  <header class="demo__head"><div><h3 class="demo__title">Tree、Timeline 与 Descriptions</h3><p class="demo__desc">树形层级、事件时间线与键值描述列表，覆盖详情页与结构数据展示。</p></div><span class="demo__meta">tree / timeline / descriptions</span></header>
-                  <div class="demo__stage">
-                    <div class="demo__grid-3">
-                      <div class="card" style="padding:12px;border-radius:14px"><div class="card__title" style="margin-bottom:8px"><LumaIcon name="layers" />工作区目录</div><LumaTree v-model="treeKey" :data="treeData" :default-expanded="['root', 't1', 't2']" aria-label="工作区目录" /><p class="demo__note" style="margin-top:8px">当前节点：{{ treeKey }}</p></div>
-                      <div class="card" style="padding:12px;border-radius:14px"><div class="card__title" style="margin-bottom:10px"><LumaIcon name="clock" />计划动态</div><LumaTimeline :items="timelineItems" /></div>
-                      <div class="card" style="padding:12px;border-radius:14px"><div class="card__title" style="margin-bottom:8px"><LumaIcon name="file" />计划信息</div><LumaDescriptions :items="descItems" :columns="1" bordered /></div>
-                    </div>
-                  </div>
-                </article>
-
-                <article class="demo demo--full">
-                  <header class="demo__head"><div><h3 class="demo__title">Tabs 变体、Steps 垂直、Pagination 与弹层尺寸</h3><p class="demo__desc">卡片 / 垂直标签页、垂直步骤条、简洁分页、每页条数与跳页、Modal 尺寸与 Drawer 四方向。</p></div><span class="demo__meta">variants</span></header>
-                  <div class="demo__stage">
-                    <div class="demo__grid-2">
-                      <div class="demo-group">
-                        <span class="demo-group__label">卡片式标签页</span>
-                        <LumaTabs v-model="cardTab" :options="cardTabOptions" variant="card" aria-label="卡片式标签页" />
-                        <p class="demo__note" style="margin-top:10px">当前面板：{{ cardTab }}</p>
-                        <span class="demo-group__label" style="margin-top:14px">垂直标签页</span>
-                        <div style="display:flex;gap:14px;margin-top:4px"><LumaTabs v-model="verticalTab" :options="verticalTabOptions" variant="vertical" aria-label="垂直标签页" /><p class="demo__note" style="padding-top:6px">当前：{{ verticalTabOptions.find((item) => item.value === verticalTab)?.label }}</p></div>
-                        <span class="demo-group__label" style="margin-top:14px">可关闭 / 可新增标签页</span>
-                        <LumaTabs v-model="editableTab" :options="editableTabs" closable addable aria-label="可编辑标签页" @close="removeEditableTab" @add="addEditableTab" />
-                      </div>
-                      <div class="demo-group">
-                        <span class="demo-group__label">垂直步骤条</span>
-                        <LumaSteps :steps="verticalSteps" orientation="vertical" aria-label="垂直步骤条" />
-                      </div>
-                    </div>
-                    <div class="demo__divider"></div>
-                    <div class="demo-group">
-                      <span class="demo-group__label">简洁分页与每页条数（浮层快速跳转 · 右侧）</span>
-                      <div class="demo__col">
-                        <LumaPagination v-model="simplePage" :total="12" simple aria-label="简洁分页" />
-                        <LumaPagination v-model="enhancedPage" v-model:page-size="pageSizeValue" :total="12" :page-sizes="[10, 20, 50]" show-size-changer show-jumper show-total :total-items="121" aria-label="完整分页增强" />
-                      </div>
-                    </div>
-                    <div class="demo__divider"></div>
-                    <div class="demo-group">
-                      <span class="demo-group__label">Modal 尺寸与 Drawer 方向</span>
-                      <div class="demo__row demo__row--gap-sm">
-                        <LumaButton v-for="item in modalSizes" :key="item.key" variant="outline" @click="sizeModal = item.key; sizeModalOpen = true">{{ item.label }}</LumaButton>
-                      </div>
-                      <div class="demo__row demo__row--gap-sm" style="margin-top:8px">
-                        <LumaButton v-for="placement in (['right', 'left', 'top', 'bottom'] as const)" :key="placement" variant="outline" @click="drawerPlacement = placement; placementDrawerOpen = true">Drawer {{ placement }}</LumaButton>
-                      </div>
-                    </div>
-                    <div class="demo__divider"></div>
-                    <div class="demo__grid-3">
-                      <div class="card" style="padding:12px;border-radius:14px"><div class="card__title" style="margin-bottom:8px"><LumaIcon name="alert-circle" />Result 结果页</div><LumaResult status="404" title="404 · 页面不存在" description="你访问的页面可能已被移动或删除。" /><LumaButton variant="outline" style="margin-top:8px" data-toast-title="返回首页" data-toast-message="演示环境：返回首页。" data-toast-tone="brand">返回首页</LumaButton></div>
-                      <div class="card" style="padding:12px;border-radius:14px"><div class="card__title" style="margin-bottom:8px"><LumaIcon name="box" />Empty 空态</div><LumaEmpty icon="folder" title="还没有收藏内容" description="收藏的内容会出现在这里，方便下次快速复用。"><LumaButton variant="outline" icon="plus">去收藏</LumaButton></LumaEmpty></div>
-                      <div class="card" style="padding:12px;border-radius:14px"><div class="card__title" style="margin-bottom:10px"><LumaIcon name="layers" />Skeleton 骨架屏</div><div class="demo__row" style="gap:10px;align-items:flex-start"><LumaSkeleton variant="avatar" /><div style="flex:1"><LumaSkeleton variant="title" /><LumaSkeleton :rows="3" style="margin-top:8px" /></div></div><div class="demo__row" style="margin-top:12px"><LumaSkeleton variant="button" /><LumaSkeleton variant="button" /></div><LumaSkeleton variant="rect" style="margin-top:10px;height:54px" /></div>
-                    </div>
-                  </div>
-                </article>
-                <article class="demo demo--full">
-                  <header class="demo__head"><div><h3 class="demo__title">Cascader、Statistic、Countdown 与 Tour</h3><p class="demo__desc">级联选择、滚动统计数字、倒计时与新手引导高亮步骤。</p></div><span class="demo__meta">cascader / statistic / countdown / tour</span></header>
-                  <div class="demo__stage">
-                    <div class="demo__grid-2">
-                      <div class="field"><span class="field__label">所在地区（级联选择）</span><LumaCascader v-model="cascaderValue" :options="cascaderOptions" aria-label="所在地区" /><span class="field__hint">当前：{{ cascaderValue.join(" / ") }}</span></div>
-                      <div class="field"><span class="field__label">Statistics 统计数值</span><div class="demo__grid-2"><LumaStatistic title="本周净成交" value="¥36,820" trend="+12.4%" note="较上周" icon="trending-up" tone="green" /><LumaStatistic title="目标完成度" value="82" suffix="%" trend="达标" note="69 / 84 条" icon="target" tone="brand" /></div></div>
-                    </div>
-                    <div class="demo__divider"></div>
-                    <div class="demo__grid-2" style="align-items:center">
-                      <LumaCountdown :target="countdownTarget" title="距离新版本发布还有" />
-                      <div class="demo__row"><LumaButton icon="sparkles" @click="tourIndex = 0; tourOpen = true">开始页面引导 Tour</LumaButton><LumaButton variant="outline" icon="command" @click="openCommand">打开命令面板</LumaButton></div>
-                    </div>
-                  </div>
-                </article>
-              </div>
-            </section>
-
-            <!-- ======================= 12 页面模式 ======================= -->
             <section id="patterns" class="comp-section" aria-labelledby="patterns-title">
               <header class="comp-head">
                 <div class="comp-head__main">
-                  <span class="comp-no">12</span>
+                  <span class="comp-no">10</span>
                   <div>
                     <h2 id="patterns-title" class="comp-title">页面模式 Patterns</h2>
                     <p class="comp-sub">12 套完整页面模板已组合以上组件，点击卡片直达模板库并自动选中对应模板。</p>
@@ -1973,6 +2035,6 @@ onBeforeUnmount(() => window.removeEventListener("scroll", onScrollSpy));
     <LumaImagePreview v-model:open="previewOpen" :images="previewImages" :start-index="0" />
     <LumaImagePreview v-model:open="mediaViewerOpen" :images="mediaViewerItems" :start-index="mediaViewerIndex" />
 
-    <LumaTour v-model:open="tourOpen" v-model:model-value="tourIndex" :steps="tourSteps" aria-label="组件库页面引导" @finish="showToast({ title: '引导完成', message: '你已经了解全部高级组件与页面模板。', tone: 'green' })" @skip="showToast({ title: '已跳过引导', message: '可随时再次点击「开始页面引导」查看。', tone: 'neutral' })" />
+    <LumaTour v-model:open="tourOpen" v-model:model-value="tourIndex" :steps="tourSteps" aria-label="组件库页面引导" @finish="showToast({ title: '引导完成', message: '你已经了解全部组件分类与页面模板。', tone: 'green' })" @skip="showToast({ title: '已跳过引导', message: '可随时再次点击「开始页面引导」查看。', tone: 'neutral' })" />
   </div>
 </template>
