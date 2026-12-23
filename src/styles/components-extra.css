@@ -455,7 +455,7 @@
 .tpl-filter-card { padding: 14px 16px !important; }
 .tpl-filter-grid { display: grid; grid-template-columns: 1.15fr 1fr 1fr 1.75fr auto; gap: 10px; align-items: end; }
 .tpl-filter-actions { display: flex; align-items: center; gap: 6px; padding-bottom: 1px; }
-.tpl-table-card { padding: 0 !important; overflow: hidden; }
+.tpl-table-card { padding: 0 !important; overflow: visible; }
 .tpl-table-card .table-foot { padding: 12px 16px; }
 .tpl-table-card .luma-data-table__tools { padding-right: 16px; }
 
@@ -871,10 +871,10 @@
 .layouts-filter-empty { padding: 20px !important; margin-bottom: 20px; }
 .layouts-filter-empty .luma-empty { padding: 12px; }
 .layout-item[hidden] { display: none !important; }
-.tpl-filter-grid .date-range__inputs .select-trigger { padding: 0 6px; gap: 3px; font-size: 11.5px; }
-.tpl-filter-grid .date-range__inputs .select-trigger__lead { gap: 3px; font-size: 11px; }
-.tpl-filter-grid .date-range__inputs .select-trigger__lead > .icon { display: none; }
-.tpl-filter-grid .date-range__inputs .select-trigger > .icon { width: 13px; height: 13px; }
+.tpl-filter-grid .date-range__inputs { padding: 0 8px; gap: 4px; }
+.tpl-filter-grid .date-range__icon { width: 13px; height: 13px; }
+.tpl-filter-grid .date-range__segment { font-size: 11px; }
+.tpl-filter-grid .date-range__sep { font-size: 10.5px; }
 @media (max-width: 960px) { .pattern-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 640px) { .pattern-grid { grid-template-columns: 1fr; } }
 
@@ -1068,7 +1068,7 @@
 .luma-form-item > .field__label { margin-bottom: 1px; }
 
 /* Unified tables in templates */
-.tpl-campaign-table, .tpl-permission-card, .tpl-invoices-card { padding: 0 !important; overflow: hidden; }
+.tpl-campaign-table, .tpl-permission-card, .tpl-invoices-card { padding: 0 !important; overflow: visible; border-radius: inherit; }
 .tpl-permission-card .luma-table__th, .tpl-invoices-card .luma-table__th { gap: 0; }
 .tpl-permission-card .icon.perm-yes { color: var(--green); width: 16px; height: 16px; }
 .tpl-permission-card .icon.perm-no { color: var(--text-tertiary); width: 15px; height: 15px; opacity: .7; }

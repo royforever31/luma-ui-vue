@@ -126,15 +126,14 @@ watch(() => props.modelValue.start, (value) => {
 
 <template>
   <div ref="root" v-click-outside="close" class="dropdown date-range" :class="{ 'is-open': open }">
-    <div class="date-range__inputs">
-      <button class="select-trigger" type="button" data-range-open aria-haspopup="dialog" :aria-expanded="open ? 'true' : 'false'" :aria-label="`${ariaLabel}：开始日期`" @click="toggleOpen">
-        <span class="select-trigger__lead"><LumaIcon name="calendar" /><span :class="{ 'is-placeholder': !modelValue.start }">{{ modelValue.start || "开始日期" }}</span></span>
-        <LumaIcon name="chevron-down" />
+    <div class="date-range__inputs" data-date-range-input @click="toggleOpen">
+      <LumaIcon class="date-range__icon" name="calendar" />
+      <button class="date-range__segment" type="button" data-range-open aria-haspopup="dialog" :aria-expanded="open ? 'true' : 'false'" :aria-label="`${ariaLabel}：开始日期`">
+        <span :class="{ 'is-placeholder': !modelValue.start }">{{ modelValue.start || "开始日期" }}</span>
       </button>
       <span class="date-range__sep">至</span>
-      <button class="select-trigger" type="button" data-range-open aria-haspopup="dialog" :aria-expanded="open ? 'true' : 'false'" :aria-label="`${ariaLabel}：结束日期`" @click="toggleOpen">
-        <span class="select-trigger__lead"><LumaIcon name="calendar" /><span :class="{ 'is-placeholder': !modelValue.end }">{{ modelValue.end || "结束日期" }}</span></span>
-        <LumaIcon name="chevron-down" />
+      <button class="date-range__segment" type="button" data-range-open aria-haspopup="dialog" :aria-expanded="open ? 'true' : 'false'" :aria-label="`${ariaLabel}：结束日期`">
+        <span :class="{ 'is-placeholder': !modelValue.end }">{{ modelValue.end || "结束日期" }}</span>
       </button>
     </div>
     <div v-show="open" class="menu date-range__menu" role="dialog" :aria-label="ariaLabel">
