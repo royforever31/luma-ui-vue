@@ -12,6 +12,8 @@ const props = withDefaults(defineProps<{
 }>(), { min: 0, max: 100, step: 1, suffix: "", tone: "brand", ariaLabel: "范围滑块" });
 const emit = defineEmits<{ "update:modelValue": [value: [number, number]] }>();
 const local = ref<[number, number]>([props.modelValue[0], props.modelValue[1]]);
+const bump = ref(false);
+let bumpTimer: number | undefined;
 const track = ref<HTMLElement | null>(null);
 let animFrame: number | null = null;
 let animating = false;
@@ -21,6 +23,10 @@ const rightPct = computed(() => ((local.value[1] - props.min) / (props.max - pro
 
 watch(() => props.modelValue, (value) => {
   if (!animating) local.value = [value[0], value[1]];
+  bump.value = false;
+  window.requestAnimationFrame(() => { bump.value = true; });
+  window.clearTimeout(bumpTimer);
+  bumpTimer = window.setTimeout(() => { bump.value = false; }, 260);
 }, { deep: true });
 
 function snap(value: number) {
@@ -92,12 +98,15 @@ function onTrackPointerDown(event: PointerEvent) {
   else animateThumb(1, Math.max(raw, a));
   event.preventDefault();
 }
-onBeforeUnmount(stopAnim);
+onBeforeUnmount(() => {
+  stopAnim();
+  window.clearTimeout(bumpTimer);
+});
 </script>
 
 <template>
   <div class="luma-range-slider" :data-tone="tone">
-    <div class="luma-range-slider__values">
+    <div class="luma-range-slider__values" :class="{ 'is-bump': bump }">
       <span>{{ local[0] }}{{ suffix }}</span>
       <span>{{ local[1] }}{{ suffix }}</span>
     </div>

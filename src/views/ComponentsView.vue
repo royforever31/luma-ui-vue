@@ -945,7 +945,7 @@ onBeforeUnmount(() => window.removeEventListener("scroll", onScrollSpy));
                   </div>
                 </article>
 
-                <article class="demo">
+                <article class="demo demo--full">
                   <header class="demo__head">
                     <div>
                       <h3 class="demo__title">分段、滑块与颜色</h3>
@@ -976,17 +976,18 @@ onBeforeUnmount(() => window.removeEventListener("scroll", onScrollSpy));
                     </div>
 
                     <div class="demo__divider"></div>
-                    <div class="demo__grid-2">
+                    <div class="demo__group">
                       <div class="field">
-                        <div class="field__label"><span>预算区间</span><span class="field__count">{{ rangePair[0] }}% – {{ rangePair[1] }}%</span></div>
+                        <span class="field__label">预算区间</span>
                         <LumaRangeSlider v-model="rangePair" :min="0" :max="100" suffix="%" aria-label="预算区间" />
-                        <span class="field__hint">双滑块用于区间范围选择。</span>
+                        <span class="field__hint">双滑块用于区间范围选择，点击轨道可平滑移动到目标位置。</span>
                       </div>
-                      <div class="field">
-                        <span class="field__label">颜色选择</span>
-                        <LumaColorPicker v-model="colorValue" aria-label="颜色选择" />
-                        <span class="field__hint">当前色值：{{ colorValue }}</span>
-                      </div>
+                    </div>
+                    <div class="demo__divider"></div>
+                    <div class="demo__group">
+                      <span class="demo-group__label">颜色选择</span>
+                      <LumaColorPicker v-model="colorValue" aria-label="颜色选择" />
+                      <span class="field__hint">当前色值：{{ colorValue }}</span>
                     </div>
                   </div>
                 </article>

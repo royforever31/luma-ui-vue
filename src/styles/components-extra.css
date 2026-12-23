@@ -1860,3 +1860,25 @@ body.viewer-open { overflow: hidden; }
 /* Pagination stays on one line on desktop */
 .luma-pagination-wrap { flex-wrap: nowrap; }
 @media (max-width: 640px) { .luma-pagination-wrap { flex-wrap: wrap; } }
+
+/* MultiSelect / Select clear button aligned with AutoComplete clear */
+.input__action.luma-autocomplete__clear { background: var(--surface-4); color: var(--text-tertiary); }
+.input__action.luma-autocomplete__clear:hover { background: var(--line); color: var(--ink-800); }
+.luma-multi-select__clear, .luma-select__clear {
+  display: inline-grid; place-items: center; width: 24px; height: 24px; border-radius: 8px;
+  background: var(--surface-4); color: var(--text-tertiary);
+  transition: background-color var(--dur-fast), color var(--dur-fast);
+}
+.luma-multi-select__clear:hover, .luma-select__clear:hover { background: var(--line); color: var(--ink-800); }
+.luma-multi-select__clear .icon, .luma-select__clear .icon { width: 13px; height: 13px; }
+.luma-multi-select__actions { gap: 5px; }
+
+/* RangeSlider: match LumaSlider styling and motion */
+.luma-range-slider__values { color: var(--tone-deep); font-size: 13px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.luma-range-slider__values.is-bump { animation: range-bump .24s var(--ease-out); }
+.luma-range-slider__track::before { background: var(--track); }
+.luma-range-slider__fill { height: 6px; border-radius: 999px; background: linear-gradient(90deg, var(--tone-bright) 0%, var(--tone) 100%); }
+.luma-range-slider__input::-webkit-slider-thumb { width: 18px; height: 18px; border: 4px solid var(--tone); background: #fff; box-shadow: 0 3px 10px var(--tone-glow); }
+.luma-range-slider__input::-moz-range-thumb { width: 18px; height: 18px; border: 4px solid var(--tone); background: #fff; box-shadow: 0 3px 10px var(--tone-glow); }
+.luma-range-slider__track { cursor: pointer; }
+.luma-range-slider__input { cursor: pointer; }
