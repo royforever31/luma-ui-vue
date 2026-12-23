@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, watch } from "vue";
 import LumaIcon from "../ui/LumaIcon.vue";
+import LumaDropdown from "../overlay/LumaDropdown.vue";
 
 const props = withDefaults(defineProps<{
   modelValue: number;
@@ -57,6 +58,9 @@ function submitJump() {
 function onJumpKeydown(event: KeyboardEvent) {
   if (event.key === "Escape") jump.value = "";
 }
+function choosePageSize(size: number) {
+  if (size !== props.pageSize) emit("update:pageSize", size);
+}
 watch(() => [props.modelValue, props.total, props.pageSize], () => nextTick(measure));
 onMounted(() => {
   nextTick(measure);
@@ -88,12 +92,32 @@ onBeforeUnmount(() => {
       </template>
       <button class="page-btn" type="button" aria-label="下一页" :disabled="modelValue >= total" @click="setPage(modelValue + 1)"><LumaIcon name="chevron-right" /></button>
     </nav>
-    <label v-if="showSizeChanger" class="luma-pagination__size">
+    <div v-if="showSizeChanger" class="luma-pagination__size">
       <span>每页</span>
-      <select class="input luma-pagination__select" :value="pageSize" aria-label="每页条数" @change="emit('update:pageSize', Number(($event.target as HTMLSelectElement).value))">
-        <option v-for="size in pageSizes" :key="size" :value="size">{{ size }} 条</option>
-      </select>
-    </label>
+      <LumaDropdown menu-class="luma-pagination__menu" aria-label="每页条数">
+        <template #trigger="{ open, toggle }">
+          <button class="select-trigger luma-pagination__select-trigger" type="button" aria-haspopup="listbox" :aria-expanded="open ? 'true' : 'false'" aria-label="每页条数" @click="toggle">
+            <span class="select-label">{{ pageSize }} 条</span>
+            <LumaIcon name="chevron-down" />
+          </button>
+        </template>
+        <template #default="{ close }">
+          <button
+            v-for="size in pageSizes"
+            :key="size"
+            class="menu__item"
+            :class="{ 'is-selected': size === pageSize }"
+            type="button"
+            role="option"
+            :aria-selected="size === pageSize ? 'true' : 'false'"
+            @click="choosePageSize(size); close()"
+          >
+            <span>{{ size }} 条</span>
+            <LumaIcon class="menu__check" name="check" />
+          </button>
+        </template>
+      </LumaDropdown>
+    </div>
     <div v-if="showJumper" class="luma-pagination__jumper">
       <span>跳至</span>
       <input v-model="jump" class="input luma-pagination__jump" type="number" min="1" :max="total" aria-label="跳转页码" @keydown="onJumpKeydown" @keydown.enter="submitJump" @blur="submitJump">

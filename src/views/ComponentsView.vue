@@ -346,6 +346,7 @@ function removeEditableTab(value: string) {
 }
 const viewPeriod = ref("day");
 const simplePage = ref(2);
+const enhancedPage = ref(1);
 const pageSizeValue = ref(10);
 const verticalSteps = [
   { title: "提交申请", desc: "填写基础信息", state: "done" as const },
@@ -1702,7 +1703,7 @@ onBeforeUnmount(() => window.removeEventListener("scroll", onScrollSpy));
                         <span class="demo-group__label">简洁分页与每页条数</span>
                         <div class="demo__col">
                           <LumaPagination v-model="simplePage" :total="12" simple aria-label="简洁分页" />
-                          <LumaPagination v-model="pageSizeValue" :total="12" :page-size="10" :page-sizes="[10, 20, 50]" show-size-changer show-jumper show-total :total-items="121" aria-label="完整分页增强" />
+                          <LumaPagination v-model="enhancedPage" v-model:page-size="pageSizeValue" :total="12" :page-sizes="[10, 20, 50]" show-size-changer show-jumper show-total :total-items="121" aria-label="完整分页增强" />
                         </div>
                       </div>
                       <div class="demo-group">

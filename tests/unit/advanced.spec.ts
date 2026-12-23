@@ -111,9 +111,13 @@ describe("advanced data & overlay components", () => {
     expect(simple.text()).toContain("第 1 / 5 页");
     await simple.find('[aria-label="下一页"]').trigger("click");
     expect(simple.emitted("update:modelValue")?.[0]).toEqual([2]);
-    const full = mount(LumaPagination, { props: { modelValue: 1, total: 5, pageSize: 10, showSizeChanger: true, showJumper: true } });
-    await full.find(".luma-pagination__select").setValue("20");
+    const full = mount(LumaPagination, { attachTo: document.body, props: { modelValue: 1, total: 5, pageSize: 10, showSizeChanger: true, showJumper: true } });
+    await full.find(".luma-pagination__select-trigger").trigger("click");
+    const items = document.querySelectorAll<HTMLButtonElement>(".luma-pagination__menu .menu__item");
+    expect(items.length).toBe(3);
+    items[1].click();
     expect(full.emitted("update:pageSize")?.[0]).toEqual([20]);
+    full.unmount();
   });
 
   it("Collapse toggles and respects accordion", async () => {
