@@ -508,7 +508,7 @@ onBeforeUnmount(() => window.removeEventListener("scroll", onScrollSpy));
               <a class="docs-rail__link" :class="{ 'is-active': activeSection === 'buttons' }" href="#buttons"><span class="docs-rail__no">01</span>按钮与操作<span class="docs-rail__count">3</span></a>
               <a class="docs-rail__link" :class="{ 'is-active': activeSection === 'forms' }" href="#forms"><span class="docs-rail__no">02</span>表单输入<span class="docs-rail__count">6</span></a>
               <a class="docs-rail__link" :class="{ 'is-active': activeSection === 'selection' }" href="#selection"><span class="docs-rail__no">03</span>选择控件<span class="docs-rail__count">4</span></a>
-              <a class="docs-rail__link" :class="{ 'is-active': activeSection === 'navigation' }" href="#navigation"><span class="docs-rail__no">04</span>导航与层级<span class="docs-rail__count">6</span></a>
+              <a class="docs-rail__link" :class="{ 'is-active': activeSection === 'navigation' }" href="#navigation"><span class="docs-rail__no">04</span>导航与层级<span class="docs-rail__count">7</span></a>
               <a class="docs-rail__link" :class="{ 'is-active': activeSection === 'data' }" href="#data"><span class="docs-rail__no">05</span>数据展示<span class="docs-rail__count">8</span></a>
               <a class="docs-rail__link" :class="{ 'is-active': activeSection === 'feedback' }" href="#feedback"><span class="docs-rail__no">06</span>反馈提示<span class="docs-rail__count">3</span></a>
               <a class="docs-rail__link" :class="{ 'is-active': activeSection === 'overlays' }" href="#overlays"><span class="docs-rail__no">07</span>浮层与弹窗<span class="docs-rail__count">6</span></a>
@@ -1002,7 +1002,7 @@ onBeforeUnmount(() => window.removeEventListener("scroll", onScrollSpy));
                     <p class="comp-sub">标签页、面包屑、步骤条、分页、侧边菜单与折叠面板，统一层级、激活态与键盘操作。</p>
                   </div>
                 </div>
-                <span class="comp-count">6 组示例</span>
+                <span class="comp-count">7 组示例</span>
               </header>
               <div class="demo-grid">
                 <article class="demo">
@@ -1090,26 +1090,36 @@ onBeforeUnmount(() => window.removeEventListener("scroll", onScrollSpy));
                   </div>
                 </article>
 
+                                <article class="demo">
+                  <header class="demo__head">
+                    <div>
+                      <h3 class="demo__title">垂直步骤条</h3>
+                      <p class="demo__desc">垂直步骤条用于长流程与侧栏流程说明，连接线、圆点与状态保持一致。</p>
+                    </div>
+                    <span class="demo__meta">steps vertical</span>
+                  </header>
+                  <div class="demo__stage">
+                    <div class="demo-group">
+                      <span class="demo-group__label">垂直步骤条</span>
+                      <LumaSteps :steps="verticalSteps" orientation="vertical" aria-label="垂直步骤条" />
+                    </div>
+                  </div>
+                </article>
+
                 <article class="demo demo--full">
                   <header class="demo__head">
                     <div>
-                      <h3 class="demo__title">垂直步骤条与分页 Pagination</h3>
-                      <p class="demo__desc">垂直步骤条用于长流程；简洁分页与完整分页支持每页条数、跳页与右侧对齐。</p>
+                      <h3 class="demo__title">分页 Pagination</h3>
+                      <p class="demo__desc">简洁分页与完整分页独立整行展示，支持每页条数、跳页与右侧对齐，不换行。</p>
                     </div>
-                    <span class="demo__meta">steps · pagination</span>
+                    <span class="demo__meta">pagination</span>
                   </header>
                   <div class="demo__stage">
-                    <div class="demo__grid-2">
-                      <div class="demo-group">
-                        <span class="demo-group__label">垂直步骤条</span>
-                        <LumaSteps :steps="verticalSteps" orientation="vertical" aria-label="垂直步骤条" />
-                      </div>
-                      <div class="demo-group">
-                        <span class="demo-group__label">简洁分页与每页条数（浮层快速跳转 · 右侧）</span>
-                        <div class="demo__col">
-                          <LumaPagination v-model="simplePage" :total="12" simple aria-label="简洁分页" />
-                          <LumaPagination v-model="enhancedPage" v-model:page-size="pageSizeValue" :total="12" :page-sizes="[10, 20, 50]" show-size-changer show-jumper show-total :total-items="121" aria-label="完整分页增强" />
-                        </div>
+                    <div class="demo-group">
+                      <span class="demo-group__label">简洁分页与每页条数（浮层快速跳转 · 右侧）</span>
+                      <div class="demo__col">
+                        <LumaPagination v-model="simplePage" :total="12" simple aria-label="简洁分页" />
+                        <LumaPagination v-model="enhancedPage" v-model:page-size="pageSizeValue" :total="12" :page-sizes="[10, 20, 50]" show-size-changer show-jumper show-total :total-items="121" aria-label="完整分页增强" />
                       </div>
                     </div>
                   </div>

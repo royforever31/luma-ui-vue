@@ -1850,3 +1850,13 @@ body.viewer-open { overflow: hidden; }
 .luma-range-slider__input::-moz-range-thumb:hover { transform: scale(1.12); }
 .luma-range-slider__input:active::-webkit-slider-thumb { transform: scale(1.18); box-shadow: 0 0 0 5px var(--tone-soft), 0 4px 12px var(--tone-glow); cursor: grabbing; }
 .luma-range-slider__input:active::-moz-range-thumb { transform: scale(1.18); box-shadow: 0 0 0 5px var(--tone-soft), 0 4px 12px var(--tone-glow); cursor: grabbing; }
+
+/* Autocomplete: custom clear button instead of native search cancel */
+.luma-autocomplete input::-webkit-search-cancel-button,
+.luma-search-input input::-webkit-search-cancel-button { display: none; -webkit-appearance: none; }
+.luma-autocomplete__clear { color: var(--text-tertiary); }
+.luma-autocomplete__clear:hover { background: var(--surface-hover); color: var(--ink-800); }
+
+/* Pagination stays on one line on desktop */
+.luma-pagination-wrap { flex-wrap: nowrap; }
+@media (max-width: 640px) { .luma-pagination-wrap { flex-wrap: wrap; } }
