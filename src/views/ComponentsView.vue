@@ -75,6 +75,12 @@ import type { FormRule } from "@/components/form/formContext";
 import { showToast } from "@/composables/toast";
 import { showNotification } from "@/composables/notification";
 
+function svgData(svg: string) {
+  return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
+}
+const avatarSample = svgData(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240"><defs><linearGradient id="a" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#B45332"/><stop offset="1" stop-color="#E7A48A"/></linearGradient><linearGradient id="b" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#FFF4EA"/><stop offset="1" stop-color="#F5C9AD"/></linearGradient></defs><rect width="240" height="240" fill="url(#a)"/><circle cx="198" cy="38" r="64" fill="rgba(255,255,255,.14)"/><circle cx="52" cy="208" r="88" fill="rgba(255,255,255,.08)"/><circle cx="120" cy="96" r="38" fill="url(#b)"/><path d="M48 240c4-52 34-80 72-80s68 28 72 80z" fill="url(#b)"/><path d="M85 96c3-28 18-43 36-43s34 15 36 42c-12-5-22-13-28-24-8 14-24 22-44 25z" fill="#432B3A" opacity=".8"/></svg>`);
+const coverSample = svgData(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360"><defs><linearGradient id="c" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#22345C"/><stop offset=".55" stop-color="#6B86B8"/><stop offset="1" stop-color="#E8C5AE"/></linearGradient><linearGradient id="d" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#1B2B4C"/><stop offset="1" stop-color="#3F5E8F"/></linearGradient></defs><rect width="640" height="360" fill="url(#c)"/><circle cx="470" cy="114" r="56" fill="#F5D6BA" opacity=".92"/><circle cx="470" cy="114" r="86" fill="#F5D6BA" opacity=".14"/><path d="M0 300c104-72 194-108 294-82 84 22 138 86 220 68 48-10 90-38 126-76v150H0z" fill="url(#d)" opacity=".82"/><path d="M0 330c128-46 236-52 348-20 112 32 198 8 292-38v88H0z" fill="#17243F" opacity=".8"/><path d="M68 78h176" stroke="rgba(255,255,255,.5)" stroke-width="2" stroke-linecap="round"/><path d="M68 94h112" stroke="rgba(255,255,255,.3)" stroke-width="2" stroke-linecap="round"/></svg>`);
+
 const role = ref("editor");
 const segmentRange = ref("7d");
 const density = ref("comfortable");
@@ -101,16 +107,19 @@ const confirmOpen = ref(false);
 const dateRange = ref({ start: "2025-05-06", end: "2025-06-15" });
 const singleTime = ref("09:30");
 const timeRange = ref({ start: "09:30", end: "18:00" });
-const dropFiles = ref<UploadFileItem[]>([]);
-const inlineFiles = ref<UploadFileItem[]>([
-  { id: "sample-1", name: "投放简报_brief.pdf", size: 2202009 },
-  { id: "sample-2", name: "排期表_0524.xlsx", size: 866304 }
+const dropFiles = ref<UploadFileItem[]>([
+  { id: "sample-drop-1", name: "品牌活动_主视觉.png", size: 3879731, type: "image/png" }
 ]);
-const avatarUrl = ref("");
-const coverUrl = ref("");
+const inlineFiles = ref<UploadFileItem[]>([
+  { id: "sample-1", name: "投放简报_brief.pdf", size: 2202009, type: "application/pdf" },
+  { id: "sample-2", name: "排期表_0524.xlsx", size: 866304, type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" }
+]);
+const avatarUrl = ref(avatarSample);
+const coverUrl = ref(coverSample);
 const queueInitial: QueueRow[] = [
   { id: "q1", name: "夏日气泡水_主视觉.png", size: 4404019, progress: 100, status: "done" },
-  { id: "q2", name: "投放排期表_v2.pdf", size: 1887436, progress: 62, status: "uploading" }
+  { id: "q2", name: "投放排期表_v2.pdf", size: 1887436, progress: 62, status: "uploading" },
+  { id: "q3", name: "口播脚本_终稿.docx", size: 648192, progress: 0, status: "error" }
 ];
 const activeNavTab = ref("overview");
 const activePillTab = ref("all");
@@ -686,34 +695,46 @@ onBeforeUnmount(() => window.removeEventListener("scroll", onScrollSpy));
                   <header class="demo__head">
                     <div>
                       <h3 class="demo__title">文件上传 Upload</h3>
-                      <p class="demo__desc">覆盖拖拽区、行内按钮、头像 / 封面图片与带进度的上传队列四种布局形态。</p>
+                      <p class="demo__desc">统一文件类型标识与状态语言，覆盖拖拽上传、行内附件、图片素材与上传队列四种场景。</p>
                     </div>
-                    <span class="demo__meta">dropzone · inline · avatar · queue</span>
+                    <span class="demo__meta">dropzone · inline · image · queue</span>
                   </header>
                   <div class="demo__stage">
-                    <div class="upload-demo-grid">
-                      <div class="upload-demo-card upload-demo-card--wide">
-                        <div class="upload-demo-card__head"><b>拖拽上传 Dropzone</b><span>默认布局</span></div>
-                        <div>
-                          <LumaUploadDropzone v-model="dropFiles" />
+                    <div class="upload-showcase">
+                      <div class="upload-showcase__item upload-showcase__item--wide">
+                        <div class="upload-showcase__head">
+                          <div class="upload-showcase__title"><span class="upload-showcase__no">01</span><b>拖拽上传</b><em>Dropzone</em></div>
+                          <span>点击选择或拖入文件</span>
                         </div>
+                        <LumaUploadDropzone v-model="dropFiles" />
                       </div>
-                      <div class="upload-demo-card">
-                        <div class="upload-demo-card__head"><b>行内按钮 Inline</b><span>compact</span></div>
+                      <div class="upload-showcase__item">
+                        <div class="upload-showcase__head">
+                          <div class="upload-showcase__title"><span class="upload-showcase__no">02</span><b>行内附件</b><em>Inline</em></div>
+                          <span>紧凑表单</span>
+                        </div>
                         <LumaUploadInline v-model="inlineFiles" />
                       </div>
-                      <div class="upload-demo-card">
-                        <div class="upload-demo-card__head"><b>头像与封面 Image</b><span>preview</span></div>
-                        <LumaAvatarUpload v-model="avatarUrl" label="个人头像" />
-                        <div class="demo__divider" style="margin:1px 0"></div>
-                        <LumaAvatarUpload v-model="coverUrl" label="活动封面图" shape="cover" hint="建议 16:9，PNG / JPG，≤ 5 MB" />
+                      <div class="upload-showcase__item">
+                        <div class="upload-showcase__head">
+                          <div class="upload-showcase__title"><span class="upload-showcase__no">03</span><b>图片素材</b><em>Avatar &amp; Cover</em></div>
+                          <span>点击 / 拖入替换</span>
+                        </div>
+                        <div class="upload-showcase__images">
+                          <LumaAvatarUpload v-model="avatarUrl" label="个人头像" />
+                          <div class="upload-showcase__hr"></div>
+                          <LumaAvatarUpload v-model="coverUrl" label="活动封面图" shape="cover" hint="建议 16:9，PNG / JPG，≤ 5 MB" />
+                        </div>
                       </div>
-                      <div class="upload-demo-card upload-demo-card--wide">
-                        <div class="upload-demo-card__head"><b>上传队列 Progress list</b><span>进度 / 状态 / 移除</span></div>
+                      <div class="upload-showcase__item upload-showcase__item--wide">
+                        <div class="upload-showcase__head">
+                          <div class="upload-showcase__title"><span class="upload-showcase__no">04</span><b>上传队列</b><em>Queue</em></div>
+                          <span>进度 / 完成 / 失败重试</span>
+                        </div>
                         <LumaUploadQueue :initial="queueInitial" />
                       </div>
                     </div>
-                    <p class="demo__note">文件仅保存在浏览器内存中，用于演示不同上传形态、选择、进度与移除交互，不会真正上传。</p>
+                    <p class="demo__note">文件仅保存在浏览器内存中，用于演示选择、拖入、进度、完成与重试交互，不会真正上传。</p>
                   </div>
                 </article>
               </div>
@@ -1532,7 +1553,7 @@ onBeforeUnmount(() => window.removeEventListener("scroll", onScrollSpy));
                 </article>
 
                 <article class="demo demo--full">
-                  <header class="demo__head"><div><h3 class="demo__title">图片墙上传 Upload Gallery</h3><p class="demo__desc">网格缩略图展示，支持上传进度、失败重试、移除与点击预览。</p></div><span class="demo__meta">gallery upload</span></header>
+                  <header class="demo__head"><div><h3 class="demo__title">图片墙上传 Upload Gallery</h3><p class="demo__desc">支持拖拽或选择多图上传、进度展示、失败重试、移除、悬停预览与数量限制。</p></div><span class="demo__meta">gallery upload</span></header>
                   <div class="demo__stage">
                     <LumaUploadGallery v-model="galleryItems" :max="8" @preview="openGalleryPreview" />
                   </div>
