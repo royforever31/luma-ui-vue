@@ -271,6 +271,7 @@ function formatCell(value: unknown) { return value === null || value === undefin
         :show-size-changer="showPageSize"
         :total-items="filtered.length"
         show-total
+        show-jumper
         aria-label="表格分页"
         @update:page-size="localPageSize = $event"
       />
