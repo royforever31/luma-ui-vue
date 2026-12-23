@@ -1565,3 +1565,7 @@ body.viewer-open { overflow: hidden; }
 .luma-pagination__jump-input:hover { border-bottom-color: var(--brand-line-strong); }
 .luma-pagination__jump-input:focus { border-bottom-color: var(--brand); color: var(--brand-deep); box-shadow: none; }
 .luma-pagination__jump-input::selection { background: var(--brand-soft); color: var(--brand-deep); }
+
+/* Unified alert borders across all semantic tones */
+.alert { border-color: var(--line); }
+.alert__icon { border-color: var(--line); }
