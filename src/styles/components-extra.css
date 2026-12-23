@@ -1327,3 +1327,11 @@ body.viewer-open { overflow: hidden; }
 .luma-pagination__menu { width: 108px; min-width: 108px; padding: 4px; }
 .luma-pagination__menu .menu__item { min-height: 30px; padding: 6px 8px; font-size: 12px; }
 .luma-pagination__menu .menu__check { width: 14px; height: 14px; }
+
+/* Pagination quick-jump panel opens upward so it never stretches the page height */
+.luma-pagination__jump-panel.menu { top: auto; bottom: calc(100% + 8px); transform-origin: bottom right; }
+.dropdown.is-open > .luma-pagination__jump-panel.menu { animation: pagination-jump-up .22s var(--ease-out) both; }
+@keyframes pagination-jump-up {
+  from { opacity: 0; transform: translateY(6px) scale(.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
