@@ -1670,3 +1670,8 @@ body.viewer-open { overflow: hidden; }
   color: var(--brand-deep);
 }
 .time-range__inputs .time-picker--bare.time-range__picker--end > .time-menu { left: 0; right: auto; }
+
+/* Stepper: only outer container shows focus ring */
+.stepper__input,
+.stepper__input:focus,
+.stepper__input:focus-visible { outline: none; box-shadow: none; }
