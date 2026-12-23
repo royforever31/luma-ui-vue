@@ -1836,14 +1836,14 @@ onBeforeUnmount(() => window.removeEventListener("scroll", onScrollSpy));
                   <header class="demo__head">
                     <div>
                       <h3 class="demo__title">卡片家族</h3>
-                      <p class="demo__desc">基础白卡承载常规信息，色调卡与高亮卡突出指标，玻璃卡浮在极光背景之上。</p>
+                      <p class="demo__desc">中性柔光卡承载常规信息，色调卡与高亮卡突出指标，玻璃卡浮在极光背景之上且不使用白色边框。</p>
                     </div>
                     <span class="demo__meta">4 surfaces</span>
                   </header>
                   <div class="demo__stage demo__stage--aurora">
                     <div class="demo__grid-4">
-                      <div class="card card--pad" style="padding:16px;border-radius:16px">
-                        <span class="card__eyebrow" style="color:var(--text-tertiary)">Basic</span>
+                      <div class="card card--tone card--pad" data-tone="neutral" style="padding:16px;border-radius:16px">
+                        <span class="card__eyebrow">Neutral</span>
                         <div class="card__title" style="font-size:14px">本周计划</div>
                         <p class="card__desc">84 条内容等待发布，覆盖 3 个渠道。</p>
                         <LumaProgress :value="68" small style="margin:14px 0 8px" />

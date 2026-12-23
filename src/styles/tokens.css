@@ -121,7 +121,7 @@
   --surface-2: #FBFBFE;
   --surface-3: #F7F7FC;
   --surface-4: #F2F2F9;
-  --surface-glass: rgba(255, 255, 255, .62);
+  --surface-glass: rgba(255, 255, 255, .46);
   --surface-float: rgba(255, 255, 255, .97);
   --surface-input: #FFFFFF;
   --surface-input-disabled: #F7F7FB;
@@ -159,7 +159,7 @@
   --line-strong: #D8D8E9;
   --line-stronger: #C6C6DC;
   --float-border: rgba(255, 255, 255, .9);
-  --glass-border: rgba(255, 255, 255, .82);
+  --glass-border: rgba(95, 95, 120, .16);
   --track: #E6E6F2;
   --track-soft: #EAEAF5;
   --skeleton-a: #ECECF6;
