@@ -1517,3 +1517,51 @@ body.viewer-open { overflow: hidden; }
 /* Avoid double border/shadow around reference-style demo table inside flush stage */
 .demo__stage--flush.dt-demo-stage { border: 0; border-radius: 0; background: transparent; overflow: visible; }
 .dt-demo-card { border-radius: 16px; }
+
+/* ==========================================================================
+   Pagination · combined pill group + light page buttons
+   ========================================================================== */
+.luma-pagination__total { font-size: 12px; }
+.luma-pagination__total b { color: var(--ink-900); font-weight: 700; font-variant-numeric: tabular-nums; }
+.luma-pagination__group { display: inline-flex; align-items: stretch; height: 30px; border: 1px solid var(--line-strong); border-radius: 10px; background: var(--surface); box-shadow: var(--shadow-xs); }
+.luma-pagination__group .luma-pagination__jumper,
+.luma-pagination__group .luma-pagination__size { display: inline-flex; align-items: center; gap: 5px; height: 100%; padding: 0 9px; margin: 0; border: 0; background: transparent; color: var(--text-tertiary); font-size: 11.5px; }
+.luma-pagination__group .luma-pagination__jumper + .luma-pagination__size { border-left: 1px solid var(--line-soft); }
+.luma-pagination__group .luma-pagination__size > span:first-child { color: var(--text-tertiary); font-size: 11.5px; }
+.luma-pagination__group .luma-pagination__unit { color: var(--text-tertiary); font-size: 11.5px; }
+.luma-pagination__group .dropdown { display: inline-flex; align-items: center; height: 100%; }
+.luma-pagination__group .luma-pagination__jump-trigger { display: inline-flex; align-items: center; gap: 5px; height: 24px; padding: 0; border: 0; border-radius: 0; background: transparent; box-shadow: none; color: var(--text-tertiary); font-size: 11.5px; font-weight: 500; }
+.luma-pagination__group .luma-pagination__jump-trigger:hover { border: 0; background: transparent; box-shadow: none; color: var(--text-tertiary); }
+.luma-pagination__group .luma-pagination__jump-trigger .jump-trigger__value { min-width: 22px; padding: 0 2px 1px; border-bottom: 1.5px solid var(--line-strong); color: var(--ink-900); font-size: 12.5px; font-weight: 700; line-height: 1.2; text-align: center; }
+.luma-pagination__group .luma-pagination__jump-trigger:hover .jump-trigger__value { border-bottom-color: var(--brand); color: var(--brand-deep); }
+.luma-pagination__group .luma-pagination__select-trigger { display: inline-flex; align-items: center; gap: 2px; width: auto; min-width: 38px; height: 24px; padding: 0; border: 0; border-radius: 0; background: transparent; box-shadow: none; color: var(--ink-900); font-size: 12.5px; font-weight: 650; }
+.luma-pagination__group .luma-pagination__select-trigger:hover { border: 0; background: transparent; box-shadow: none; color: var(--brand-deep); }
+.luma-pagination__group .luma-pagination__select-trigger .select-label { font-size: 12.5px; font-weight: 650; color: inherit; font-variant-numeric: tabular-nums; }
+.luma-pagination__group .luma-pagination__select-trigger .icon { width: 13px; height: 13px; color: var(--text-tertiary); }
+.luma-pagination__group .luma-pagination__select-trigger:hover .icon { color: var(--brand); }
+.luma-pagination__group .luma-pagination__jump-trigger:focus-visible,
+.luma-pagination__group .luma-pagination__select-trigger:focus-visible { outline: none; border-radius: 6px; box-shadow: var(--focus-ring); }
+.luma-pagination__menu { width: 92px; min-width: 92px; padding: 4px; }
+.luma-pagination__menu .menu__item { min-height: 30px; padding: 6px 8px; font-size: 12px; }
+
+/* Lighter page buttons (surface button style) */
+.luma-pagination-wrap .page-btn { min-width: 30px; height: 30px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); color: var(--ink-700); font-size: 12.5px; font-weight: 650; box-shadow: var(--shadow-xs); transition: background var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out), box-shadow var(--dur-fast) var(--ease-out); }
+.luma-pagination-wrap .page-btn:hover { background: var(--surface); border-color: var(--brand-line); color: var(--brand-deep); box-shadow: var(--shadow-sm); }
+.luma-pagination-wrap .page-btn.is-active,
+.luma-pagination-wrap .page-btn[aria-current="page"] { background: var(--brand-soft); border-color: var(--brand-line); color: var(--brand-deep); box-shadow: 0 4px 10px rgba(var(--primary-rgb), .1); }
+.luma-pagination-wrap .pagination__thumb { border: 1px solid var(--brand-line); border-radius: 10px; background: var(--brand-soft); box-shadow: 0 4px 10px rgba(var(--primary-rgb), .1); }
+.luma-pagination-wrap .pagination.is-enhanced .page-btn.is-active,
+.luma-pagination-wrap .pagination.is-enhanced .page-btn[aria-current="page"] { background: transparent; border-color: transparent; box-shadow: none; color: var(--brand-deep); }
+.luma-pagination-wrap .page-btn .icon { width: 14px; height: 14px; }
+
+/* Lighter quick-jump panel page buttons */
+.pagination-jump-panel__page { border: 1px solid var(--line); border-radius: 9px; background: var(--surface); color: var(--ink-700); box-shadow: var(--shadow-xs); }
+.pagination-jump-panel__page:hover { background: var(--surface); border-color: var(--brand-line); color: var(--brand-deep); box-shadow: var(--shadow-sm); }
+.pagination-jump-panel__page.is-active { background: var(--brand-soft); border-color: var(--brand-line); color: var(--brand-deep); box-shadow: 0 4px 10px rgba(var(--primary-rgb), .12); }
+
+/* Inline jump input inside combined pagination group */
+.luma-pagination__group .luma-pagination__jumper { gap: 5px; }
+.luma-pagination__jump-input { width: 26px; height: 24px; padding: 0 2px 1px; border: 0; border-bottom: 1.5px solid var(--line-strong); border-radius: 0; background: transparent; color: var(--ink-900); font: inherit; font-size: 12.5px; font-weight: 700; line-height: 1.2; text-align: center; outline: none; font-variant-numeric: tabular-nums; caret-color: var(--brand); transition: border-color var(--dur) var(--ease-out), color var(--dur) var(--ease-out); }
+.luma-pagination__jump-input:hover { border-bottom-color: var(--brand-line-strong); }
+.luma-pagination__jump-input:focus { border-bottom-color: var(--brand); color: var(--brand-deep); box-shadow: none; }
+.luma-pagination__jump-input::selection { background: var(--brand-soft); color: var(--brand-deep); }

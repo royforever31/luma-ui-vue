@@ -120,19 +120,17 @@ describe("advanced data & overlay components", () => {
     full.unmount();
   });
 
-  it("Pagination floating quick jump grid and custom input", async () => {
+  it("Pagination jump input submits on enter/blur and clamps to range", async () => {
     const wrapper = mount(LumaPagination, { attachTo: document.body, props: { modelValue: 1, total: 12, showJumper: true } });
-    await wrapper.find(".luma-pagination__jump-trigger").trigger("click");
-    const pages = document.querySelectorAll<HTMLButtonElement>(".pagination-jump-panel__page");
-    expect(pages.length).toBe(12);
-    pages[4].click();
-    expect(wrapper.emitted("update:modelValue")?.[0]).toEqual([5]);
-    await wrapper.find(".luma-pagination__jump-trigger").trigger("click");
-    const input = wrapper.find<HTMLInputElement>(".pagination-jump-panel__input");
-    await input.setValue("3abc");
-    expect(input.element.value).toBe("3");
+    const input = wrapper.find<HTMLInputElement>(".luma-pagination__jump-input");
+    expect(input.element.value).toBe("1");
+    await input.setValue("5abc");
+    expect(input.element.value).toBe("5");
     await input.trigger("keydown.enter");
-    expect(wrapper.emitted("update:modelValue")?.[1]).toEqual([3]);
+    expect(wrapper.emitted("update:modelValue")?.[0]).toEqual([5]);
+    await input.setValue("99");
+    await input.trigger("blur");
+    expect(wrapper.emitted("update:modelValue")?.[1]).toEqual([12]);
     wrapper.unmount();
   });
 
