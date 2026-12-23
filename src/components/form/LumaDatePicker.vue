@@ -10,7 +10,8 @@ const props = withDefaults(defineProps<{
   max?: string;
   ariaLabel?: string;
   clearable?: boolean;
-}>(), { placeholder: "选择日期", clearable: false, ariaLabel: "选择日期" });
+  bare?: boolean;
+}>(), { placeholder: "选择日期", clearable: false, ariaLabel: "选择日期", bare: false });
 const emit = defineEmits<{ "update:modelValue": [value: string] }>();
 const open = ref(false);
 const root = ref<HTMLElement | null>(null);
@@ -40,6 +41,8 @@ const cells = computed(() => {
 
 function toggle() { open.value = !open.value; }
 function close() { open.value = false; }
+function openPicker() { open.value = true; }
+defineExpose({ openPicker });
 function move(delta: number) { view.value = new Date(view.value.getFullYear(), view.value.getMonth() + delta, 1); }
 function pick(cell: { iso?: string; muted?: boolean; disabled?: boolean }) {
   if (!cell.iso || cell.muted || cell.disabled) return;
@@ -56,10 +59,10 @@ watch(() => props.modelValue, (value) => { if (!value) return; const d = parse(v
 </script>
 
 <template>
-  <div ref="root" v-click-outside="close" class="dropdown date-range date-picker" :class="{ 'is-open': open }">
+  <div ref="root" v-click-outside="close" class="dropdown date-range date-picker" :class="{ 'is-open': open, 'date-picker--bare': bare }">
     <button class="select-trigger" type="button" aria-haspopup="dialog" :aria-expanded="open ? 'true' : 'false'" :aria-label="ariaLabel" @click="toggle">
-      <span class="select-trigger__lead"><LumaIcon name="calendar" /><span :class="{ 'is-placeholder': !modelValue }">{{ modelValue || placeholder }}</span></span>
-      <LumaIcon name="chevron-down" />
+      <span class="select-trigger__lead"><LumaIcon v-if="!bare" name="calendar" /><span :class="{ 'is-placeholder': !modelValue }">{{ modelValue || placeholder }}</span></span>
+      <LumaIcon v-if="!bare" name="chevron-down" />
     </button>
     <div v-show="open" class="menu date-range__menu" role="dialog" :aria-label="ariaLabel">
       <div class="calendar">

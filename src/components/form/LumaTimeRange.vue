@@ -95,7 +95,7 @@ onBeforeUnmount(() => document.removeEventListener("keydown", onKeydown));
   <div class="field time-range">
     <span v-if="label" class="field__label">{{ label }}</span>
     <div ref="root" v-click-outside="close" class="dropdown time-range__dropdown" :class="{ 'is-open': open }">
-      <div class="time-range__inputs" data-time-range-input>
+      <div class="time-range__inputs" data-time-range-input @click="openPanel(active)">
         <LumaIcon class="time-range__icon" name="clock" />
         <button
           class="time-range__segment"
@@ -105,7 +105,7 @@ onBeforeUnmount(() => document.removeEventListener("keydown", onKeydown));
           aria-haspopup="listbox"
           :aria-expanded="open ? 'true' : 'false'"
           aria-label="选择开始时间"
-          @click="openPanel('start')"
+          @click.stop="openPanel('start')"
         >{{ modelValue.start || "开始时间" }}</button>
         <span class="time-range__sep">至</span>
         <button
@@ -116,7 +116,7 @@ onBeforeUnmount(() => document.removeEventListener("keydown", onKeydown));
           aria-haspopup="listbox"
           :aria-expanded="open ? 'true' : 'false'"
           aria-label="选择结束时间"
-          @click="openPanel('end')"
+          @click.stop="openPanel('end')"
         >{{ modelValue.end || "结束时间" }}</button>
       </div>
       <div v-show="open" class="menu time-range__menu" role="dialog" aria-label="选择开始与结束时间">

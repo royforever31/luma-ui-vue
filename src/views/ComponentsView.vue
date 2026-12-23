@@ -295,6 +295,7 @@ const searchValue = ref("");
 const autoValue = ref("");
 const autoOptions = ["夏日气泡水推广", "夏日气泡水 · 15s 种草", "通勤包开箱脚本", "早八人的早餐", "周末露营清单", "办公室咖啡角"];
 const singleDate = ref("2025-05-20");
+const formTime = ref("09:30");
 const dateTimeValue = ref({ date: "2025-05-20", time: "09:30" });
 const multiOptions = [
   { value: "douyin", label: "抖音", description: "短视频与直播投放" },
@@ -1641,10 +1642,11 @@ onBeforeUnmount(() => window.removeEventListener("scroll", onScrollSpy));
                 </article>
 
                 <article class="demo">
-                  <header class="demo__head"><div><h3 class="demo__title">日期、数字与搜索增强</h3><p class="demo__desc">单日期、日期时间、数字输入、全局搜索、自动完成、双向滑块与颜色选择。</p></div><span class="demo__meta">date / number / search</span></header>
+                  <header class="demo__head"><div><h3 class="demo__title">日期、数字与搜索增强</h3><p class="demo__desc">日期、时间、日期时间组合、数字输入、全局搜索、自动完成、双向滑块与颜色选择。</p></div><span class="demo__meta">date / number / search</span></header>
                   <div class="demo__stage">
                     <div class="demo__grid-2">
-                      <div class="field"><span class="field__label">单日期选择</span><LumaDatePicker v-model="singleDate" clearable aria-label="单日期选择" /><span class="field__hint">支持最小 / 最大日期与清除</span></div>
+                      <div class="field"><span class="field__label">日期选择</span><LumaDatePicker v-model="singleDate" clearable aria-label="日期选择" /><span class="field__hint">支持最小 / 最大日期与清除</span></div>
+                      <div class="field"><span class="field__label">时间选择</span><LumaTimePicker v-model="formTime" aria-label="时间选择" /><span class="field__hint">每 30 分钟一个可选时段</span></div>
                       <div class="field"><span class="field__label">日期 + 时间</span><LumaDateTimePicker v-model="dateTimeValue" aria-label="日期时间" /><span class="field__hint">当前：{{ dateTimeValue.date }} {{ dateTimeValue.time }}</span></div>
                       <div class="field"><span class="field__label">预算数字输入</span><LumaNumberInput v-model="numberValue" :min="0" :max="500" :step="5" suffix="千元" aria-label="预算数字输入" /><span class="field__hint">支持步进、边界与前后缀</span></div>
                       <div class="field"><span class="field__label">全局搜索</span><LumaSearchInput v-model="searchValue" placeholder="搜索素材、计划或成员…" shortcut="⌘K" @shortcut="openCommand" /><span class="field__hint">支持快捷键触发命令面板</span></div>
