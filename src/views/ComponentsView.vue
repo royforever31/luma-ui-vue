@@ -206,13 +206,13 @@ function replayKpi() {
 }
 
 const tableColumns: DataColumn[] = [
-  { key: "name", label: "素材" },
-  { key: "platform", label: "平台" },
-  { key: "status", label: "状态" },
-  { key: "cost", label: "消耗", align: "right" },
-  { key: "roi", label: "ROI", align: "right" },
-  { key: "owner", label: "负责人" },
-  { key: "action", label: "操作", align: "right" }
+  { key: "name", label: "素材", sortable: true },
+  { key: "platform", label: "平台", width: "96px", sortable: true },
+  { key: "status", label: "状态", width: "108px" },
+  { key: "cost", label: "消耗", align: "right", width: "116px", sortable: true },
+  { key: "roi", label: "ROI", align: "right", width: "80px", sortable: true },
+  { key: "owner", label: "负责人", width: "108px" },
+  { key: "action", label: "操作", align: "right", width: "72px" }
 ];
 const tableRows: DataRow[] = [
   { id: "s1", name: "夏日气泡水 · 15s 种草", code: "S-0241", platform: "抖音", status: "已发布", statusTone: "green", cost: "¥6,420.00", roi: "4.82", owner: "周予", ownerTone: "blue", ownerName: "周", thumbTone: "brand", thumbIcon: "image", hidden: "已发布 抖音 夏日气泡水 周予 已发布" },
@@ -1089,12 +1089,12 @@ onBeforeUnmount(() => window.removeEventListener("scroll", onScrollSpy));
                   <header class="demo__head">
                     <div>
                       <h3 class="demo__title">数据表格</h3>
-                      <p class="demo__desc">支持全选 / 半选、行选择与实时搜索。输入关键词试试，例如「气泡水」或「小红书」。</p>
+                      <p class="demo__desc">支持全选 / 半选、排序、展开行、行选择与实时搜索，列布局与页面模板中的业务表格保持一致。</p>
                     </div>
-                    <span class="demo__meta">select / search</span>
+                    <span class="demo__meta">select / sort / expand</span>
                   </header>
                   <div class="demo__stage demo__stage--flush">
-                    <LumaDataTable :columns="tableColumns" :rows="tableRows" :search-keys="['name', 'code', 'platform', 'owner', 'status', 'hidden']">
+                    <LumaDataTable :columns="tableColumns" :rows="tableRows" :search-keys="['name', 'code', 'platform', 'owner', 'status', 'hidden']" sortable expandable>
                       <template #cell-name="{ row }">
                         <div class="cell-main">
                           <span class="thumb" :data-tone="row.thumbTone"><LumaIcon :name="String(row.thumbIcon)" /></span>
@@ -1110,6 +1110,15 @@ onBeforeUnmount(() => window.removeEventListener("scroll", onScrollSpy));
                       </template>
                       <template #cell-action>
                         <LumaIconButton icon="more-horizontal" label="更多操作" />
+                      </template>
+                      <template #expand="{ row }">
+                        <div class="tpl-expand-row">
+                          <div class="tpl-expand-item"><span>素材编号</span><b>{{ row.code }}</b></div>
+                          <div class="tpl-expand-item"><span>投放平台</span><b>{{ row.platform }}</b></div>
+                          <div class="tpl-expand-item"><span>当前状态</span><b>{{ row.status }}</b></div>
+                          <div class="tpl-expand-item"><span>负责人</span><b>{{ row.owner }}</b></div>
+                          <div class="tpl-expand-item"><span>消耗 / ROI</span><b>{{ row.cost }} · {{ row.roi }}</b></div>
+                        </div>
                       </template>
                     </LumaDataTable>
                   </div>

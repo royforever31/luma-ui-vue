@@ -469,13 +469,13 @@ onBeforeUnmount(() => {
                               <thead>
                                 <tr>
                                   <th class="col-check"><input class="check__input" type="checkbox" data-check-all aria-label="全选当前列表"><span class="check__box" aria-hidden="true"><svg class="check__mark" viewBox="0 0 16 16" aria-hidden="true"><path class="check__tick" d="M3.4 8.5l2.9 2.9 6.3-6.5"/><path class="check__dash" d="M4.2 8h7.6"/></svg></span></th>
-                                  <th>素材</th>
-                                  <th>渠道</th>
-                                  <th>状态</th>
-                                  <th class="num">消耗</th>
-                                  <th class="num">ROI</th>
-                                  <th class="num">成交金额</th>
-                                  <th class="col-actions"><span class="sr-only">操作</span></th>
+                                  <th class="is-sortable" data-sort-key="name"><span class="luma-table__th">素材 <svg class="luma-table__sort icon" aria-hidden="true"><use href="#i-sort"></use></svg></span></th>
+                                  <th class="is-sortable" data-sort-key="channel"><span class="luma-table__th">渠道 <svg class="luma-table__sort icon" aria-hidden="true"><use href="#i-sort"></use></svg></span></th>
+                                  <th class="is-sortable" data-sort-key="status"><span class="luma-table__th">状态 <svg class="luma-table__sort icon" aria-hidden="true"><use href="#i-sort"></use></svg></span></th>
+                                  <th class="num is-sortable" data-sort-key="cost"><span class="luma-table__th">消耗 <svg class="luma-table__sort icon" aria-hidden="true"><use href="#i-sort"></use></svg></span></th>
+                                  <th class="num is-sortable" data-sort-key="roi"><span class="luma-table__th">ROI <svg class="luma-table__sort icon" aria-hidden="true"><use href="#i-sort"></use></svg></span></th>
+                                  <th class="num is-sortable" data-sort-key="amount"><span class="luma-table__th">成交金额 <svg class="luma-table__sort icon" aria-hidden="true"><use href="#i-sort"></use></svg></span></th>
+                                  <th class="col-actions">操作</th>
                                 </tr>
                               </thead>
                               <tbody>

@@ -2,6 +2,7 @@
 import { ref } from "vue";
 import LumaIcon from "@/components/ui/LumaIcon.vue";
 import LumaButton from "@/components/ui/LumaButton.vue";
+import LumaIconButton from "@/components/ui/LumaIconButton.vue";
 import LumaBadge from "@/components/ui/LumaBadge.vue";
 import LumaSegmented from "@/components/ui/LumaSegmented.vue";
 import LumaDateRange from "@/components/form/LumaDateRange.vue";
@@ -34,10 +35,11 @@ const campaigns: DataRow[] = [
 ];
 const campaignColumns: DataColumn[] = [
   { key: "name", label: "素材 / 计划", sortable: true },
-  { key: "channel", label: "渠道" },
-  { key: "cost", label: "消耗", align: "right", sortable: true },
-  { key: "roi", label: "ROI", align: "right", sortable: true },
-  { key: "progress", label: "预算使用", width: "34%" }
+  { key: "channel", label: "渠道", width: "96px", sortable: true },
+  { key: "cost", label: "消耗", align: "right", width: "104px", sortable: true },
+  { key: "roi", label: "ROI", align: "right", width: "80px", sortable: true },
+  { key: "progress", label: "预算使用", width: "26%", sortable: true },
+  { key: "action", label: "操作", align: "right", width: "68px" }
 ];
 const channels = [
   { name: "抖音", value: 46, amount: "¥35,156.45", color: "var(--brand)" },
@@ -143,7 +145,7 @@ function exportReport() { showToast({ title: "报表导出中", message: "正在
     </div>
 
     <section class="card tpl-campaign-table">
-      <LumaDataTable :columns="campaignColumns" :rows="campaigns" title="素材表现排行" subtitle="按 ROI 排序 · 展示消耗进度" :searchable="false" :selectable="false" sortable>
+      <LumaDataTable :columns="campaignColumns" :rows="campaigns" title="素材表现排行" subtitle="按 ROI 排序 · 展示消耗进度" :searchable="false" sortable expandable>
         <template #cell-name="{ row }">
           <div class="cell-main"><span class="thumb" :data-tone="String(row.tone)"><LumaIcon name="image" /></span><div><span class="cell-title">{{ row.name }}</span><span class="cell-sub">进行中 · 目标 ROI 4.0</span></div></div>
         </template>
@@ -151,6 +153,16 @@ function exportReport() { showToast({ title: "报表导出中", message: "正在
         <template #cell-cost="{ row }"><span class="cell-num">{{ row.cost }}</span></template>
         <template #cell-roi="{ row }"><span class="cell-num" style="color:var(--brand-deep);font-weight:650">{{ row.roi }}</span></template>
         <template #cell-progress="{ row }"><LumaProgress :value="Number(row.progress)" :tone="String(row.tone)" small /></template>
+        <template #cell-action><LumaIconButton icon="more-horizontal" label="更多操作" /></template>
+        <template #expand="{ row }">
+          <div class="tpl-expand-row">
+            <div class="tpl-expand-item"><span>投放渠道</span><b>{{ row.channel }}</b></div>
+            <div class="tpl-expand-item"><span>消耗</span><b>{{ row.cost }}</b></div>
+            <div class="tpl-expand-item"><span>投产 ROI</span><b>{{ row.roi }}</b></div>
+            <div class="tpl-expand-item"><span>预算使用</span><b>{{ row.progress }}%</b></div>
+            <div class="tpl-expand-item"><span>优化建议</span><b>保持当前出价，继续观察 3 天</b></div>
+          </div>
+        </template>
       </LumaDataTable>
     </section>
   </div>

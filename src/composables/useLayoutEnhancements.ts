@@ -74,6 +74,48 @@ export function useLayoutEnhancements(rootRef: Ref<HTMLElement | null>) {
     if (count) count.textContent = String(selected);
   }
 
+  function sortLayoutTable(tableRoot: HTMLElement, th: HTMLElement) {
+    const table = $one<HTMLElement>(tableRoot, "[data-filter-table]");
+    const tbody = table?.querySelector<HTMLElement>("tbody");
+    if (!table || !tbody) return;
+    const key = th.dataset.sortKey || "";
+    const headers = $all<HTMLElement>(table, "thead th");
+    const index = headers.indexOf(th);
+    if (!key || index < 0) return;
+    const order = th.dataset.sortOrder === "asc" ? "desc" : "asc";
+    headers.forEach((header) => {
+      header.dataset.sortOrder = "";
+      header.classList.remove("is-sorted");
+      header.removeAttribute("aria-sort");
+      const use = header.querySelector<SVGUseElement>(".luma-table__sort use");
+      if (use) use.setAttribute("href", "#i-sort");
+    });
+    th.dataset.sortOrder = order;
+    th.classList.add("is-sorted");
+    th.setAttribute("aria-sort", order === "asc" ? "ascending" : "descending");
+    const use = th.querySelector<SVGUseElement>(".luma-table__sort use");
+    if (use) use.setAttribute("href", order === "asc" ? "#i-chevron-up" : "#i-chevron-down");
+    const rows = $all<HTMLTableRowElement>(tbody, "tr:not(.table-empty)");
+    const emptyRow = $one<HTMLElement>(tbody, "tr.table-empty");
+    const isNumeric = ["cost", "roi", "amount"].includes(key);
+    const valueOf = (row: HTMLTableRowElement) => {
+      const cell = row.children[index] as HTMLElement | undefined;
+      const text = (cell?.textContent || "").trim();
+      if (isNumeric) {
+        const parsed = parseFloat(text.replace(/[^0-9.-]/g, ""));
+        return Number.isFinite(parsed) ? parsed : -Infinity;
+      }
+      return text;
+    };
+    const sorted = [...rows].sort((a, b) => {
+      const av = valueOf(a);
+      const bv = valueOf(b);
+      if (isNumeric) return order === "asc" ? Number(av) - Number(bv) : Number(bv) - Number(av);
+      return order === "asc" ? String(av).localeCompare(String(bv), "zh-CN") : String(bv).localeCompare(String(av), "zh-CN");
+    });
+    sorted.forEach((row) => tbody.insertBefore(row, emptyRow || null));
+  }
+
   function closeFullscreen() {
     const root = rootRef.value;
     if (!root) return;
@@ -189,6 +231,12 @@ export function useLayoutEnhancements(rootRef: Ref<HTMLElement | null>) {
         const seg = billing.closest<HTMLElement>(".segmented");
         if (seg) measureSegmented(seg);
         return;
+      }
+
+      const sortHeader = target.closest<HTMLElement>("th[data-sort-key]");
+      if (sortHeader) {
+        const tableRoot = sortHeader.closest<HTMLElement>("[data-table-root]");
+        if (tableRoot) { sortLayoutTable(tableRoot, sortHeader); return; }
       }
 
       const filter = target.closest<HTMLElement>("[data-filter]");
