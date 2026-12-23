@@ -2,6 +2,7 @@
 import { ref } from "vue";
 import LumaIcon from "../ui/LumaIcon.vue";
 import { formatBytes } from "@/utils/format";
+import { fileExtension, fileKind, fileKindLabel } from "@/utils/upload";
 
 export interface UploadFileItem {
   id: string;
@@ -44,32 +45,47 @@ function onDrop(event: DragEvent) {
   dragging.value = false;
   addFiles(event.dataTransfer?.files ?? null);
 }
+function onDragLeave(event: DragEvent) {
+  const current = event.currentTarget as HTMLElement | null;
+  if (current && event.relatedTarget instanceof Node && current.contains(event.relatedTarget)) return;
+  dragging.value = false;
+}
 function removeFile(id: string) {
   emit("update:modelValue", props.modelValue.filter((file) => file.id !== id));
 }
 </script>
 
 <template>
-  <div>
+  <div class="upload-dropzone">
     <label
-      class="upload"
+      class="upload-zone"
       :class="{ 'is-dragover': dragging }"
       @dragover.prevent="dragging = true"
-      @dragleave.prevent="dragging = false"
+      @dragleave.prevent="onDragLeave"
       @drop.prevent="onDrop"
     >
       <input ref="input" class="upload__input" type="file" :multiple="multiple" :accept="accept" :aria-label="ariaLabel" @change="onChange">
-      <span class="upload__icon"><LumaIcon name="upload" /></span>
-      <span class="upload__title"><em>点击上传</em>，或将文件拖到这里</span>
-      <span class="upload__hint">{{ hint }}</span>
-    </label>
-    <div class="upload__list">
-      <span v-for="file in modelValue" :key="file.id" class="file-chip">
-        <LumaIcon name="file" />
-        <b style="font-weight:600">{{ file.name }}</b>
-        <small>{{ formatBytes(file.size) }}</small>
-        <button type="button" :aria-label="`移除 ${file.name}`" @click="removeFile(file.id)"><LumaIcon name="x" /></button>
+      <span class="upload-zone__icon"><LumaIcon name="upload" /></span>
+      <span class="upload-zone__copy">
+        <span class="upload-zone__title">将文件拖到这里，或<em>点击上传</em></span>
+        <span class="upload-zone__hint">{{ hint }}</span>
       </span>
-    </div>
+      <span class="upload-zone__action" aria-hidden="true"><LumaIcon name="plus" />选择文件</span>
+      <span class="upload-zone__release" aria-hidden="true">
+        <span class="upload-zone__release-icon"><LumaIcon name="download" /></span>
+        <b>松开鼠标，添加到上传</b>
+        <small>支持一次拖入多个文件</small>
+      </span>
+    </label>
+    <ul v-if="modelValue.length" class="upload-file-list">
+      <li v-for="file in modelValue" :key="file.id" class="upload-file">
+        <span class="upload-type" :data-kind="fileKind(file.name, file.type)">{{ fileExtension(file.name) }}</span>
+        <span class="upload-file__info">
+          <b class="upload-file__name" :title="file.name">{{ file.name }}</b>
+          <small class="upload-file__meta">{{ formatBytes(file.size) }} · {{ fileKindLabel(fileKind(file.name, file.type)) }}</small>
+        </span>
+        <button class="upload-file__remove" type="button" :aria-label="`移除 ${file.name}`" @click="removeFile(file.id)"><LumaIcon name="x" /></button>
+      </li>
+    </ul>
   </div>
 </template>

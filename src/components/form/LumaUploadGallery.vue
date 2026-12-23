@@ -20,11 +20,12 @@ const props = withDefaults(defineProps<{
 }>(), { max: 8, accept: "image/*", ariaLabel: "上传图片" });
 const emit = defineEmits<{ "update:modelValue": [items: GalleryUploadItem[]]; preview: [item: GalleryUploadItem] }>();
 const input = ref<HTMLInputElement | null>(null);
+const dragging = ref(false);
 
-function onChange(event: Event) {
-  const files = (event.target as HTMLInputElement).files;
-  if (!files) return;
-  const incoming = Array.from(files).slice(0, Math.max(0, props.max - props.modelValue.length)).map((file, index) => {
+function addFiles(fileList: FileList | null) {
+  if (!fileList || !fileList.length) return;
+  const files = Array.from(fileList);
+  const incoming = files.slice(0, Math.max(0, props.max - props.modelValue.length)).map((file, index) => {
     let src = "";
     try { if (typeof URL !== "undefined" && URL.createObjectURL) src = URL.createObjectURL(file); } catch { /* ignore */ }
     return {
@@ -37,7 +38,19 @@ function onChange(event: Event) {
     };
   });
   emit("update:modelValue", [...props.modelValue, ...incoming]);
+}
+function onChange(event: Event) {
+  addFiles((event.target as HTMLInputElement).files);
   if (input.value) input.value.value = "";
+}
+function onDrop(event: DragEvent) {
+  dragging.value = false;
+  addFiles(event.dataTransfer?.files ?? null);
+}
+function onDragLeave(event: DragEvent) {
+  const current = event.currentTarget as HTMLElement | null;
+  if (current && event.relatedTarget instanceof Node && current.contains(event.relatedTarget)) return;
+  dragging.value = false;
 }
 function remove(id: string) {
   emit("update:modelValue", props.modelValue.filter((item) => item.id !== id));
@@ -48,12 +61,21 @@ function retry(id: string) {
 </script>
 
 <template>
-  <div class="luma-upload-gallery">
+  <div
+    class="luma-upload-gallery"
+    :class="{ 'is-dragover': dragging }"
+    @dragover.prevent="dragging = true"
+    @dragleave.prevent="onDragLeave"
+    @drop.prevent="onDrop"
+  >
     <div class="luma-upload-gallery__grid">
       <div v-for="item in modelValue" :key="item.id" class="luma-upload-gallery__card" :class="`is-${item.status}`">
         <div class="luma-upload-gallery__thumb" :style="item.src ? { backgroundImage: `url(${item.src})` } : { background: item.background || 'var(--grad-brand-soft)' }">
           <LumaIcon v-if="!item.src && !item.background" name="image" />
-          <span v-if="item.status === 'uploading'" class="luma-upload-gallery__mask"><b>{{ item.progress || 0 }}%</b><span class="progress" data-tone="brand"><span class="progress__bar" :style="{ width: `${item.progress || 0}%` }"></span></span></span>
+          <span v-if="item.status === 'uploading'" class="luma-upload-gallery__mask">
+            <b>{{ item.progress || 0 }}%</b>
+            <span class="luma-upload-gallery__bar"><span :style="{ width: `${item.progress || 0}%` }"></span></span>
+          </span>
           <span v-else-if="item.status === 'error'" class="luma-upload-gallery__mask is-error"><LumaIcon name="alert-circle" /><b>上传失败</b></span>
           <div v-else class="luma-upload-gallery__actions">
             <button type="button" aria-label="预览图片" @click="emit('preview', item)"><LumaIcon name="eye" /></button>
@@ -69,8 +91,8 @@ function retry(id: string) {
       </div>
       <label v-if="modelValue.length < max" class="luma-upload-gallery__add">
         <input ref="input" class="upload__input" type="file" :multiple="true" :accept="accept" :aria-label="ariaLabel" @change="onChange">
-        <LumaIcon name="plus" />
-        <span>上传图片</span>
+        <span class="luma-upload-gallery__add-icon"><LumaIcon name="plus" /></span>
+        <span>添加图片</span>
         <small>{{ modelValue.length }} / {{ max }}</small>
       </label>
     </div>
