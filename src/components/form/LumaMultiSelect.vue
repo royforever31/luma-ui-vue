@@ -1,9 +1,10 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, onMounted, ref } from "vue";
 import LumaIcon from "../ui/LumaIcon.vue";
+import LumaCheckbox from "./LumaCheckbox.vue";
 import { clickOutside } from "@/directives/clickOutside";
 
-export interface MultiOption { value: string; label: string; description?: string; }
+export interface MultiOption { value: string; label: string; description?: string; disabled?: boolean; }
 const props = withDefaults(defineProps<{
   modelValue: string[];
   options: MultiOption[];
@@ -24,6 +25,8 @@ const filtered = computed(() => {
 function toggle() { open.value = !open.value; }
 function close() { open.value = false; keyword.value = ""; }
 function toggleOption(value: string) {
+  const option = props.options.find((item) => item.value === value);
+  if (option?.disabled) return;
   emit("update:modelValue", props.modelValue.includes(value) ? props.modelValue.filter((item) => item !== value) : [...props.modelValue, value]);
 }
 function clear() { emit("update:modelValue", []); }
@@ -50,19 +53,19 @@ onBeforeUnmount(() => document.removeEventListener("keydown", onKeydown));
         <LumaIcon name="search" />
         <input v-model="keyword" type="search" placeholder="搜索选项…" aria-label="搜索选项">
       </div>
-      <button
+      <LumaCheckbox
         v-for="option in filtered"
         :key="option.value"
-        class="menu__item"
-        :class="{ 'is-selected': modelValue.includes(option.value) }"
-        type="button"
+        class="menu__item luma-multi-select__option"
+        :class="{ 'is-selected': modelValue.includes(option.value), 'is-disabled': option.disabled }"
+        :model-value="modelValue.includes(option.value)"
+        :disabled="option.disabled"
         role="option"
         :aria-selected="modelValue.includes(option.value) ? 'true' : 'false'"
-        @click="toggleOption(option.value)"
+        @update:model-value="toggleOption(option.value)"
       >
-        <span class="luma-multi-select__check"><LumaIcon v-if="modelValue.includes(option.value)" name="check" /></span>
-        <span class="luma-multi-select__option"><b>{{ option.label }}</b><small v-if="option.description">{{ option.description }}</small></span>
-      </button>
+        <span class="luma-multi-select__copy"><b>{{ option.label }}</b><small v-if="option.description">{{ option.description }}</small></span>
+      </LumaCheckbox>
       <div v-if="!filtered.length" class="luma-multi-select__empty">没有匹配的选项</div>
     </div>
   </div>
