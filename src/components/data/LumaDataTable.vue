@@ -232,7 +232,13 @@ function formatCell(value: unknown) { return value === null || value === undefin
               <td v-if="expandable" class="luma-table__expand-cell">
                 <button class="icon-btn icon-btn--sm" type="button" :aria-label="expanded.includes(row.id) ? '收起行' : '展开行'" :aria-expanded="expanded.includes(row.id) ? 'true' : 'false'" @click.stop="toggleExpand(row)"><LumaIcon :name="expanded.includes(row.id) ? 'chevron-down' : 'chevron-right'" /></button>
               </td>
-              <td v-for="column in visibleColumns" :key="column.key" :class="{ num: column.align === 'right' }">
+              <td
+                v-for="(column, colIndex) in visibleColumns"
+                :key="column.key"
+                :class="{ num: column.align === 'right', 'is-primary': colIndex === 0 }"
+                :data-key="column.key"
+                :data-label="column.label"
+              >
                 <slot :name="`cell-${column.key}`" :row="row" :value="row[column.key]">{{ formatCell(row[column.key]) }}</slot>
               </td>
             </tr>

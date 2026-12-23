@@ -140,7 +140,7 @@ const summaryItems = [
             </LumaFormItem>
           </div>
           <LumaFormItem prop="type" label="活动类型" required>
-            <LumaSegmented v-model="model.type" :options="typeOptions" fill aria-label="活动类型" />
+            <LumaSegmented v-model="model.type" :options="typeOptions" fill class="tpl-type-switch" aria-label="活动类型" />
           </LumaFormItem>
           <LumaFormItem prop="description" label="活动备注" optional hint="最多 120 个字符">
             <LumaTextarea v-model="model.description" :maxlength="120" placeholder="补充目标人群、核心卖点或投放注意事项…" />
