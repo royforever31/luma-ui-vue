@@ -345,7 +345,7 @@ const menuGroups: MenuGroup[] = [
   ] },
   { label: "协作", items: [{ key: "team", label: "团队成员", icon: "users" }, { key: "settings", label: "工作区设置", icon: "settings" }] }
 ];
-const activeMenuKey = ref("dashboard");
+const activeMenuKey = ref("library-all");
 const collapseItems: CollapseItem[] = [
   { key: "c1", title: "如何切换主色方案与明暗主题？", icon: "palette", content: "点击右上角外观菜单，可在 6 套主色与浅色 / 深色 / 系统模式之间即时切换，设置会自动保存在本地。" },
   { key: "c2", title: "为什么控件统一为 32px？", icon: "ruler", content: "紧凑后台优先保证信息密度；中号与大号控件样式已移除，所有交互控件默认统一为 32px。" },
@@ -1130,7 +1130,7 @@ onBeforeUnmount(() => window.removeEventListener("scroll", onScrollSpy));
                   <header class="demo__head"><div><h3 class="demo__title">Menu 与 Collapse</h3><p class="demo__desc">分组、子菜单、禁用项的侧边菜单与可折叠面板。</p></div><span class="demo__meta">menu / collapse</span></header>
                   <div class="demo__stage">
                     <div class="demo__grid-2">
-                      <div class="card" style="padding:10px;border-radius:14px"><LumaMenu v-model="activeMenuKey" :groups="menuGroups" aria-label="示例菜单" /><p class="demo__note" style="padding:8px 6px 2px">当前：{{ activeMenuKey }}</p></div>
+                      <div class="card luma-menu-demo" style="padding:10px 8px;border-radius:18px"><LumaMenu v-model="activeMenuKey" :groups="menuGroups" aria-label="示例菜单" /><p class="demo__note luma-menu-demo__current"><span>当前</span><b>{{ activeMenuKey }}</b></p></div>
                       <LumaCollapse v-model="collapseKeys" :items="collapseItems" bordered />
                     </div>
                   </div>

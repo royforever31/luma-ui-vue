@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref } from "vue";
+import { ref, watch } from "vue";
 import LumaIcon from "./LumaIcon.vue";
 
 export interface MenuItem {
@@ -15,7 +15,7 @@ export interface MenuGroup {
   items: MenuItem[];
 }
 
-withDefaults(defineProps<{
+const props = withDefaults(defineProps<{
   groups: MenuGroup[];
   modelValue?: string;
   collapsed?: boolean;
@@ -33,15 +33,24 @@ function select(item: MenuItem) {
   emit("update:modelValue", item.key);
   emit("select", item);
 }
-function isActive(item: MenuItem) {
-  return item.key === (arguments.length ? "" : "");
+function expandActiveParent() {
+  if (!props.modelValue) return;
+  for (const group of props.groups) {
+    for (const item of group.items) {
+      if (item.children?.some((child) => child.key === props.modelValue)) {
+        expanded.value = { ...expanded.value, [item.key]: true };
+      }
+    }
+  }
 }
+watch(() => props.modelValue, expandActiveParent, { immediate: true });
+watch(() => props.groups, expandActiveParent, { deep: true });
 </script>
 
 <template>
   <nav class="side-nav luma-menu" :class="{ 'luma-menu--collapsed': collapsed }" :aria-label="ariaLabel">
-    <template v-for="(group, groupIndex) in groups" :key="groupIndex">
-      <span v-if="group.label" class="side-nav__label">{{ group.label }}</span>
+    <div v-for="(group, groupIndex) in groups" :key="groupIndex" class="luma-menu__group">
+      <span v-if="group.label" class="side-nav__label luma-menu__group-title">{{ group.label }}</span>
       <template v-for="item in group.items" :key="item.key">
         <button
           class="side-link luma-menu__item"
@@ -54,23 +63,24 @@ function isActive(item: MenuItem) {
         >
           <LumaIcon v-if="item.icon" :name="item.icon" />
           <span v-if="!collapsed" class="luma-menu__label">{{ item.label }}</span>
-          <span v-if="item.badge !== undefined && !collapsed" class="side-badge">{{ item.badge }}</span>
-          <LumaIcon v-if="item.children?.length && !collapsed" class="luma-menu__chevron" :name="expanded[item.key] ? 'chevron-down' : 'chevron-right'" />
+          <span v-if="item.badge !== undefined && !collapsed" class="side-badge luma-menu__badge">{{ item.badge }}</span>
+          <LumaIcon v-if="item.children?.length && !collapsed" class="luma-menu__chevron" :class="{ 'is-open': !!expanded[item.key] }" name="chevron-down" />
         </button>
         <div v-if="item.children?.length && expanded[item.key] && !collapsed" class="luma-menu__children">
           <button
             v-for="child in item.children"
             :key="child.key"
             class="side-link luma-menu__child"
-            :class="{ 'is-active': child.key === modelValue }"
+            :class="{ 'is-active': child.key === modelValue, 'is-disabled': child.disabled }"
             type="button"
+            :aria-current="child.key === modelValue ? 'page' : undefined"
             :disabled="child.disabled"
             @click="select(child)"
           >
-            <LumaIcon v-if="child.icon" :name="child.icon" />{{ child.label }}
+            <LumaIcon v-if="child.icon" :name="child.icon" /><span>{{ child.label }}</span>
           </button>
         </div>
       </template>
-    </template>
+    </div>
   </nav>
 </template>
