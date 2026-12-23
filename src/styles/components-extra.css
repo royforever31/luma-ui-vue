@@ -1933,3 +1933,6 @@ body.viewer-open { overflow: hidden; }
 .card--tone { border-color: color-mix(in srgb, var(--tone) 30%, var(--surface)); }
 .card--hl { border-color: color-mix(in srgb, var(--gold) 40%, var(--surface)); }
 .card--glass { border-color: color-mix(in srgb, var(--ink-500) 18%, var(--surface)); }
+
+/* Card tone surfaces must not pick up backdrop through transparent gradient stops */
+.card--tone, .card--hl { background-color: var(--surface); }
