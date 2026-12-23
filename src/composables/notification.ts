@@ -1,4 +1,4 @@
-import { reactive, readonly } from "vue";
+import { computed, reactive, readonly } from "vue";
 
 export interface NotificationItem {
   id: number;
@@ -10,8 +10,35 @@ export interface NotificationItem {
   persistent?: boolean;
 }
 
-const items = reactive<NotificationItem[]>([]);
-let nextId = 1;
+const items = reactive<NotificationItem[]>([
+  {
+    id: 1,
+    title: "投放计划已通过审核",
+    message: "「夏日气泡水 · 15s 种草」已通过审核，将于今日 09:30 开始投放。",
+    tone: "green",
+    time: "2 分钟前",
+    read: false
+  },
+  {
+    id: 2,
+    title: "周予在素材中提到了你",
+    message: "「通勤包里有什么 · 开箱」的封面还需要你确认。",
+    tone: "brand",
+    time: "18 分钟前",
+    read: false
+  },
+  {
+    id: 3,
+    title: "本周预算已使用 80%",
+    message: "按当前消耗速度，预计 4 小时后预算耗尽。",
+    tone: "gold",
+    time: "1 小时前",
+    read: false
+  }
+]);
+let nextId = 4;
+
+export const unreadNotificationCount = computed(() => items.filter((item) => !item.read).length);
 
 export function showNotification(options: Omit<NotificationItem, "id">): number {
   const id = nextId++;
@@ -35,6 +62,7 @@ export function clearNotifications(): void {
 export function useNotifications() {
   return {
     notifications: readonly(items),
+    unreadCount: unreadNotificationCount,
     showNotification,
     dismissNotification,
     markNotificationRead,

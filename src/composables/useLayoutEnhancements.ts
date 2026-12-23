@@ -252,12 +252,20 @@ export function useLayoutEnhancements(rootRef: Ref<HTMLElement | null>) {
       }
     };
 
+    const updateCounter = (el: HTMLElement) => {
+      if (!(el instanceof HTMLInputElement || el instanceof HTMLTextAreaElement)) return;
+      const counter = root.querySelector<HTMLElement>(`[data-counter-for="${el.id}"]`);
+      if (!counter) return;
+      const max = el.maxLength > 0 ? ` / ${el.maxLength}` : "";
+      counter.textContent = `${el.value.length}${max}`;
+    };
     const onInput = (event: Event) => {
       const target = event.target as HTMLElement | null;
       if (target && target.matches("[data-table-search]")) {
         const tableRoot = target.closest<HTMLElement>("[data-table-root]");
         if (tableRoot) updateTable(tableRoot);
       }
+      if (target && target.matches("[data-counter]")) updateCounter(target);
     };
     const onChange = (event: Event) => {
       const target = event.target as HTMLInputElement | null;
@@ -302,8 +310,9 @@ export function useLayoutEnhancements(rootRef: Ref<HTMLElement | null>) {
       document.removeEventListener("keydown", onKeydown);
     });
 
-    // initial table states
+    // initial table states and character counters
     $all(root, "[data-table-root]").forEach((tableRoot) => updateTable(tableRoot));
+    $all(root, "[data-counter]").forEach(updateCounter);
   }
 
   onMounted(() => nextTick(() => enhance()));

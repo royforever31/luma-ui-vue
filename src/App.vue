@@ -4,7 +4,6 @@ import { RouterView, useRoute, useRouter } from "vue-router";
 import AppTopbar from "@/components/layout/AppTopbar.vue";
 import PageLoader from "@/components/layout/PageLoader.vue";
 import ToastHost from "@/components/feedback/ToastHost.vue";
-import NotificationHost from "@/components/feedback/NotificationHost.vue";
 import LumaCommandPalette, { type CommandItem } from "@/components/overlay/LumaCommandPalette.vue";
 import { applyPrimary, applyTheme, toggleTheme, useTheme } from "@/composables/theme";
 import { showToast } from "@/composables/toast";
@@ -18,7 +17,7 @@ const commands: CommandItem[] = [
   { id: "home", label: "总览", description: "品牌 Hero、设计原则与板块入口", icon: "sparkles", group: "页面", shortcut: "G H", keywords: "home index 首页" },
   { id: "foundations", label: "设计基础", description: "色彩、字体、间距、动效、图标与无障碍", icon: "ruler", group: "页面", shortcut: "G F", keywords: "foundations token 基础" },
   { id: "components", label: "组件库", description: "9 大分类组件与交互演示", icon: "layers", group: "页面", shortcut: "G C", keywords: "components 组件" },
-  { id: "layouts", label: "页面布局", description: "6 套完整业务布局模板", icon: "layout", group: "页面", shortcut: "G L", keywords: "layouts 布局" },
+  { id: "layouts", label: "页面布局", description: "6 套统一工作区布局模板", icon: "layout", group: "页面", shortcut: "G L", keywords: "layouts 布局" },
   { id: "templates", label: "更多页面模板", description: "CRUD、向导、报表、日历、看板等 12+ 模板", icon: "box", group: "页面", keywords: "templates 模板" },
   { id: "sec-buttons", label: "组件 · 按钮 Button", description: "按钮、图标按钮、按钮组、分裂菜单", icon: "mouse-pointer", group: "组件分类", keywords: "button 按钮" },
   { id: "sec-forms", label: "组件 · 表单输入 Form", description: "输入框、选择器、日期时间与上传", icon: "edit", group: "组件分类", keywords: "form input 表单" },
@@ -26,7 +25,7 @@ const commands: CommandItem[] = [
   { id: "sec-overlays", label: "组件 · 浮层与弹窗", description: "Dropdown、Modal、Drawer、Popconfirm", icon: "layers", group: "组件分类", keywords: "overlay modal drawer 弹窗" },
   { id: "theme-dark", label: "切换深色模式", description: "在浅色与深色主题间快速切换", icon: "moon", group: "快捷操作", keywords: "dark theme 深色" },
   { id: "theme-light", label: "切换浅色模式", description: "使用明亮柔和的纸白主题", icon: "sun", group: "快捷操作", keywords: "light theme 浅色" },
-  { id: "notify", label: "发送示例通知", description: "在右上角弹出持久通知", icon: "bell", group: "快捷操作", keywords: "notification toast 通知" },
+  { id: "notify", label: "发送示例通知", description: "在左下角用户弹窗中查看通知", icon: "bell", group: "快捷操作", keywords: "notification toast 通知" },
   { id: "toast", label: "发送示例 Toast", description: "在右上角弹出轻提示", icon: "zap", group: "快捷操作", keywords: "toast 提示" }
 ];
 const toastTones = ["brand", "blue", "green", "gold", "red", "pink", "neutral"] as const;
@@ -38,7 +37,7 @@ function asTone(value: string | null): ToastTone {
 
 function runCommand(command: CommandItem) {
   if (command.id === "theme-dark" || command.id === "theme-light") { applyTheme(command.id === "theme-dark" ? "dark" : "light"); return; }
-  if (command.id === "notify") { showNotification({ title: "这是一条持久通知", message: "通知会停留在右上角，点击标记已读或手动关闭。", tone: "brand" }); return; }
+  if (command.id === "notify") { showNotification({ title: "这是一条持久通知", message: "通知会停留在左下角用户弹窗中，点击标记已读或手动删除。", tone: "brand" }); showToast({ title: "通知已发送", message: "请打开布局示例左下角的用户弹窗查看。", tone: "brand" }); return; }
   if (command.id === "toast") { showToast({ title: "命令已执行", message: "通过命令面板触发的轻提示。", tone: "brand" }); return; }
   const sectionMap: Record<string, string> = { "sec-buttons": "buttons", "sec-forms": "forms", "sec-data": "data", "sec-overlays": "overlays" };
   if (sectionMap[command.id]) {
@@ -181,6 +180,5 @@ watch(() => route.fullPath, () => {
     <component :is="Component" />
   </RouterView>
   <ToastHost />
-  <NotificationHost />
   <LumaCommandPalette v-model:open="commandOpen" :commands="commands" @select="runCommand" />
 </template>

@@ -335,6 +335,7 @@ function removeEditableTab(value: string) {
   editableTabs.value.splice(index, 1);
   if (editableTab.value === value) editableTab.value = editableTabs.value[Math.max(0, index - 1)].value;
 }
+const viewPeriod = ref("day");
 const simplePage = ref(2);
 const pageSizeValue = ref(10);
 const verticalSteps = [
@@ -370,7 +371,7 @@ function submitForm() {
   showToast({ title: "表单提交成功", message: `项目「${formModel.name}」已创建。`, tone: "green" });
 }
 function resetForm() { formRef.value?.clearValidate(); Object.assign(formModel, { name: "", email: "", plan: "team", note: "" }); }
-function openNotification() { showNotification({ title: "素材审核通过", message: "「夏日气泡水 · 15s 种草」已通过审核并加入发布队列。", tone: "green" }); }
+function openNotification() { showNotification({ title: "素材审核通过", message: "「夏日气泡水 · 15s 种草」已通过审核并加入发布队列。", tone: "green" }); showToast({ title: "通知已发送", message: "通知已进入工作区左下角用户弹窗，可前往「页面布局」查看。", tone: "green" }); }
 function openCommand() { window.dispatchEvent(new CustomEvent("luma:open-command")); }
 function openGalleryPreview(item: GalleryUploadItem) {
   previewImages.splice(0, previewImages.length, { background: item.background || "var(--grad-brand)", title: item.name });
@@ -543,9 +544,9 @@ onBeforeUnmount(() => window.removeEventListener("scroll", onScrollSpy));
                       <span class="field__label">组合操作</span>
                       <div class="demo__row" style="margin-top:8px">
                         <div class="btn-group" role="group" aria-label="视图切换">
-                          <LumaButton variant="outline">日</LumaButton>
-                          <LumaButton variant="outline">周</LumaButton>
-                          <LumaButton variant="outline">月</LumaButton>
+                          <LumaButton variant="outline" :pressed="viewPeriod === 'day'" @click="viewPeriod = 'day'">日</LumaButton>
+                          <LumaButton variant="outline" :pressed="viewPeriod === 'week'" @click="viewPeriod = 'week'">周</LumaButton>
+                          <LumaButton variant="outline" :pressed="viewPeriod === 'month'" @click="viewPeriod = 'month'">月</LumaButton>
                         </div>
                         <LumaSplitButton label="导出" icon="download" aria-label="更多导出格式" @primary="toast('已开始导出', '正在生成当前视图的 CSV 文件。', 'green')">
                           <template #default="{ close }">

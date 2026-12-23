@@ -2,18 +2,16 @@
 import { computed, onBeforeUnmount, onMounted, ref } from "vue";
 import LumaIcon from "../ui/LumaIcon.vue";
 import LumaSegmented from "../ui/LumaSegmented.vue";
+import NotificationPanel from "./NotificationPanel.vue";
 import { clickOutside } from "@/directives/clickOutside";
 import { useTheme } from "@/composables/theme";
+import { useNotifications } from "@/composables/notification";
 import { showToast } from "@/composables/toast";
 
-const props = withDefaults(defineProps<{
-  variant?: "side" | "settings" | "avatar" | "topnav";
-}>(), { variant: "avatar" });
-
 const { state, schemes, applyPrimary, applyTheme } = useTheme();
+const { unreadCount } = useNotifications();
 const open = ref(false);
 const root = ref<HTMLElement | null>(null);
-const up = computed(() => props.variant === "side" || props.variant === "settings");
 const themeOptions = [
   { value: "light", label: "浅色", icon: "sun" },
   { value: "dark", label: "深色", icon: "moon" },
@@ -31,18 +29,20 @@ const actions = [
   { key: "help", label: "帮助中心", icon: "help-circle", title: "帮助中心", message: "演示环境：打开使用指南与常见问题。", tone: "neutral" }
 ] as const;
 
+const unreadLabel = computed(() => unreadCount.value > 9 ? "9+" : String(unreadCount.value));
+
 function toggle() { open.value = !open.value; }
 function close() { open.value = false; }
 function runAction(action: typeof actions[number] | { label: "退出登录"; icon: "log-out"; title: string; message: string; tone: "red" }) {
   showToast({ title: action.title, message: action.message, tone: action.tone as "brand" | "blue" | "neutral" | "red" });
   close();
-  root.value?.querySelector<HTMLElement>(".user-trigger, .user-avatar-trigger")?.focus();
+  root.value?.querySelector<HTMLElement>(".user-trigger")?.focus();
 }
 function onKeydown(event: KeyboardEvent) {
   if (event.key === "Escape" && open.value) {
     event.stopPropagation();
     close();
-    root.value?.querySelector<HTMLElement>(".user-trigger, .user-avatar-trigger")?.focus();
+    root.value?.querySelector<HTMLElement>(".user-trigger")?.focus();
   }
 }
 onMounted(() => document.addEventListener("keydown", onKeydown));
@@ -53,44 +53,23 @@ onBeforeUnmount(() => document.removeEventListener("keydown", onKeydown));
   <div
     ref="root"
     v-click-outside="close"
-    class="user-menu-wrap"
-    :class="[up ? 'user-menu-wrap--up' : 'user-menu-wrap--end', { 'is-open': open }]"
+    class="user-menu-wrap user-menu-wrap--up"
+    :class="{ 'is-open': open }"
   >
     <button
-      v-if="variant === 'side' || variant === 'settings'"
       class="side-user user-trigger"
-      :class="{ 'settings-user': variant === 'settings' }"
       type="button"
       aria-haspopup="dialog"
       :aria-expanded="open ? 'true' : 'false'"
+      :aria-label="`打开用户菜单${unreadCount ? `，${unreadCount} 条未读通知` : ''}`"
       @click="toggle"
     >
-      <span class="avatar avatar--round avatar--solid" data-tone="brand">林</span>
+      <span class="side-user__avatar">
+        <span class="avatar avatar--round avatar--solid" data-tone="brand">林</span>
+        <i v-if="unreadCount" class="side-user__dot" aria-hidden="true">{{ unreadLabel }}</i>
+      </span>
       <span class="side-user__body"><b>林夏</b><span>工作区管理员</span></span>
       <LumaIcon :name="open ? 'chevron-down' : 'chevron-up'" />
-    </button>
-    <button
-      v-else-if="variant === 'topnav'"
-      class="topnav-user user-trigger"
-      type="button"
-      aria-haspopup="dialog"
-      :aria-expanded="open ? 'true' : 'false'"
-      @click="toggle"
-    >
-      <span class="avatar avatar--round avatar--solid" data-tone="brand">林</span>
-      <b>林夏</b>
-      <LumaIcon name="chevron-down" />
-    </button>
-    <button
-      v-else
-      class="user-avatar-trigger"
-      type="button"
-      aria-label="打开用户菜单"
-      aria-haspopup="dialog"
-      :aria-expanded="open ? 'true' : 'false'"
-      @click="toggle"
-    >
-      <span class="avatar avatar--round avatar--solid" data-tone="brand">林</span>
     </button>
 
     <div v-if="open" class="user-menu" role="dialog" aria-label="用户菜单">
@@ -102,6 +81,9 @@ onBeforeUnmount(() => document.removeEventListener("keydown", onKeydown));
           <small>linxia@luma.app</small>
         </div>
       </div>
+
+      <NotificationPanel />
+
       <div class="user-menu__section">
         <div class="user-menu__label">显示模式</div>
         <LumaSegmented v-model="pref" :options="themeOptions" fill aria-label="显示模式" class="user-menu__theme" />

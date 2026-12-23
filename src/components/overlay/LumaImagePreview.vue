@@ -69,11 +69,7 @@ const textContent = computed(() => {
   if (!item) return "";
   return item.content ?? textCache[index.value] ?? "";
 });
-const canDownload = computed(() => {
-  const item = current.value;
-  if (!item) return false;
-  return Boolean(item.src) || Boolean(item.content);
-});
+const canDownload = computed(() => Boolean(current.value));
 const typeLabels: Record<string, string> = { image: "图片", video: "视频", audio: "音频", text: "文本", pdf: "PDF" };
 
 function clampZoom(value: number) {
@@ -221,18 +217,35 @@ function togglePlay() {
     if (audioEl.value.paused) audioEl.value.play().catch(() => {}); else audioEl.value.pause();
   }
 }
+function escapeXml(value: string) {
+  return value.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+}
+function baseName(value: string) {
+  return value.replace(/\.[a-z0-9]+$/i, "") || "luma-media";
+}
 function downloadCurrent() {
   const item = current.value;
   if (!item) return;
-  const filename = item.title || "luma-media";
+  const title = item.title || item.alt || "luma-media";
   let href = item.src || "";
+  let filename = title;
   let revoke = false;
   if (!href && item.content) {
     const blob = new Blob([item.content], { type: item.mime || "text/plain;charset=utf-8" });
     href = URL.createObjectURL(blob);
+    filename = /\.[a-z0-9]+$/i.test(title) ? title : `${baseName(title)}.txt`;
+    revoke = true;
+  } else if (!href) {
+    const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="800" viewBox="0 0 1280 800"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0F7B84"/><stop offset=".55" stop-color="#3AB8C2"/><stop offset="1" stop-color="#D3F3F5"/></linearGradient><radialGradient id="r" cx=".82" cy=".16" r=".7"><stop offset="0" stop-color="#fff" stop-opacity=".4"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient></defs><rect width="1280" height="800" fill="url(#g)"/><rect width="1280" height="800" fill="url(#r)"/><text x="64" y="700" font-family="system-ui, -apple-system, sans-serif" font-size="48" font-weight="700" fill="#fff">${escapeXml(title)}</text><text x="66" y="748" font-family="system-ui, -apple-system, sans-serif" font-size="22" fill="#fff" opacity=".8">Luma Design System</text></svg>`;
+    const blob = new Blob([svg], { type: "image/svg+xml;charset=utf-8" });
+    href = URL.createObjectURL(blob);
+    filename = `${baseName(title)}.svg`;
     revoke = true;
   }
-  if (!href) return;
+  if (href && !/\.[a-z0-9]+(?:\.|$)/i.test(filename)) {
+    const match = href.match(/\.[a-z0-9]+(?:\?|$)/i);
+    if (match) filename += match[0].replace(/\?$/, "");
+  }
   const link = document.createElement("a");
   link.href = href;
   link.download = filename;
@@ -312,7 +325,8 @@ onBeforeUnmount(() => {
           </div>
           <div class="luma-viewer__top-actions">
             <span class="luma-viewer__counter">{{ index + 1 }} / {{ images.length }}</span>
-            <button ref="closeBtn" class="luma-viewer__icon-btn luma-image-preview__close" type="button" aria-label="关闭预览" @click="close"><LumaIcon name="x" /></button>
+            <button class="luma-viewer__icon-btn luma-viewer__download" type="button" aria-label="下载当前文件" data-tip="下载" :disabled="!canDownload" @click="downloadCurrent"><LumaIcon name="download" /></button>
+            <button ref="closeBtn" class="luma-viewer__icon-btn luma-image-preview__close" type="button" aria-label="关闭预览" data-tip="关闭 Esc" @click="close"><LumaIcon name="x" /></button>
           </div>
         </header>
 
@@ -387,7 +401,6 @@ onBeforeUnmount(() => {
               <button v-if="mediaType === 'image' || mediaType === 'text'" class="luma-viewer__tool" type="button" aria-label="顺时针旋转" data-tip="旋转 R" @click="rotate(1)"><LumaIcon name="rotate-cw" /></button>
             </template>
             <button v-if="mediaType === 'video' || mediaType === 'audio'" class="luma-viewer__tool" type="button" aria-label="播放或暂停" @click="togglePlay"><LumaIcon name="play" /></button>
-            <button v-if="canDownload" class="luma-viewer__tool" type="button" aria-label="下载当前文件" data-tip="下载" @click="downloadCurrent"><LumaIcon name="download" /></button>
           </div>
           <div class="luma-image-preview__bar luma-viewer__meta">
             <span class="luma-viewer__meta-title">{{ current.title || current.alt || "媒体预览" }}</span>
