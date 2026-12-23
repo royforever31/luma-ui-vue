@@ -1741,3 +1741,6 @@ body.viewer-open { overflow: hidden; }
   gap: 10px;
 }
 .tpl-viewport.is-mobile .steps--clickable:not(.steps--vertical) .step__body { padding: 0; }
+
+/* Steps: connector lines flush with both edges of the clickable capsule */
+.steps--clickable:not(.steps--vertical) .step__line { margin: 0; }
