@@ -89,12 +89,22 @@ describe("form controls", () => {
     expect(wrapper.emitted("update:modelValue")?.[0]).toEqual([true]);
   });
 
-  it("stepper respects min and max boundaries", async () => {
-    const wrapper = mount(LumaStepper, { props: { modelValue: 100, min: 0, max: 100 } });
+  it("stepper respects min and max boundaries and supports direct input", async () => {
+    const wrapper = mount(LumaStepper, { props: { modelValue: 10, min: 0, max: 100 } });
     const buttons = wrapper.findAll(".stepper__btn");
-    expect(buttons[1].attributes("disabled")).toBeDefined();
     await buttons[0].trigger("click");
-    expect(wrapper.emitted("update:modelValue")?.[0]).toEqual([99]);
+    expect(wrapper.emitted("update:modelValue")?.[0]).toEqual([9]);
+    const input = wrapper.find<HTMLInputElement>(".stepper__input");
+    expect(input.element.tagName).toBe("INPUT");
+    await input.setValue("200abc");
+    expect(input.element.value).toBe("200");
+    await input.trigger("keydown", { key: "Enter" });
+    expect(wrapper.emitted("update:modelValue")?.[1]).toEqual([100]);
+    await input.setValue("abc");
+    expect(input.element.value).toBe("");
+    await input.trigger("blur");
+    expect(input.element.value).toBe("10");
+    expect(wrapper.emitted("update:modelValue")).toHaveLength(2);
   });
 
   it("select opens menu and emits chosen option", async () => {

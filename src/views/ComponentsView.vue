@@ -712,7 +712,7 @@ onBeforeUnmount(() => window.removeEventListener("scroll", onScrollSpy));
                   <header class="demo__head">
                     <div>
                       <h3 class="demo__title">文本域、步进器与下拉选择</h3>
-                      <p class="demo__desc">文本域带实时字数统计；步进器在到达边界时自动禁用对应按钮。</p>
+                      <p class="demo__desc">文本域带实时字数统计；步进器支持直接输入数值，到达边界时自动禁用对应按钮。</p>
                     </div>
                     <span class="demo__meta">interactive</span>
                   </header>
@@ -729,7 +729,7 @@ onBeforeUnmount(() => window.removeEventListener("scroll", onScrollSpy));
                       <div class="field">
                         <span class="field__label">单次预算</span>
                         <LumaStepper v-model="budget" :min="0" :max="200" aria-label="单次预算" />
-                        <span class="field__hint">单位：千元</span>
+                        <span class="field__hint">单位：千元 · 支持直接输入</span>
                       </div>
                       <div class="field">
                         <span class="field__label">投放区域</span>
