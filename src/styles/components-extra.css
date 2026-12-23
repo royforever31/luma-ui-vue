@@ -1660,3 +1660,13 @@ body.viewer-open { overflow: hidden; }
 .stepper__input::-webkit-outer-spin-button,
 .stepper__input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
 .stepper__input::selection { background: var(--brand-soft); color: var(--brand-deep); }
+
+/* TimeRange: keep single wrapper focus ring; align both time menus inside the field */
+.dropdown.time-picker--bare.is-open > .select-trigger,
+.dropdown.time-picker--bare.is-open > .select-trigger:hover {
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+  color: var(--brand-deep);
+}
+.time-range__inputs .time-picker--bare.time-range__picker--end > .time-menu { left: 0; right: auto; }
