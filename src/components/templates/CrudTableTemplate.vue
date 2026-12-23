@@ -110,19 +110,15 @@ function toggleColumn(key: string) {
       <div class="tpl-crud-filter">
         <div class="tpl-filter-grid">
           <div class="field">
-            <span class="field__label">关键词</span>
             <LumaSearchInput v-model="search" placeholder="搜索计划…" />
           </div>
           <div class="field">
-            <span class="field__label">投放状态</span>
             <LumaSelect v-model="status" :options="statusOptions" aria-label="投放状态" />
           </div>
           <div class="field">
-            <span class="field__label">投放地区</span>
             <LumaSelect v-model="region" :options="regionOptions" aria-label="投放地区" />
           </div>
           <div class="field">
-            <span class="field__label">投放周期</span>
             <LumaDateRange v-model="dateRange" aria-label="投放周期" />
           </div>
           <div class="tpl-filter-actions">

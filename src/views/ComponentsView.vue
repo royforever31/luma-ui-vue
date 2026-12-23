@@ -1253,19 +1253,15 @@ onBeforeUnmount(() => window.removeEventListener("scroll", onScrollSpy));
                       <div class="tpl-crud-filter">
                         <div class="tpl-filter-grid">
                           <div class="field">
-                            <span class="field__label">关键词</span>
                             <LumaSearchInput v-model="tableSearch" placeholder="搜索素材…" aria-label="搜索素材" />
                           </div>
                           <div class="field">
-                            <span class="field__label">投放状态</span>
                             <LumaSelect v-model="tableStatus" :options="tableStatusOptions" aria-label="投放状态" />
                           </div>
                           <div class="field">
-                            <span class="field__label">投放平台</span>
                             <LumaSelect v-model="tablePlatform" :options="tablePlatformOptions" aria-label="投放平台" />
                           </div>
                           <div class="field">
-                            <span class="field__label">投放周期</span>
                             <LumaDateRange v-model="tableDateRange" aria-label="投放周期" />
                           </div>
                           <div class="tpl-filter-actions">

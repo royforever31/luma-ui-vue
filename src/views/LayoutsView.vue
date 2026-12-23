@@ -537,19 +537,15 @@ onBeforeUnmount(() => {
                           <div class="tpl-crud-filter">
                             <div class="tpl-filter-grid">
                               <div class="field">
-                                <span class="field__label">关键词</span>
                                 <LumaSearchInput v-model="assetSearch" placeholder="搜索素材…" aria-label="搜索素材" />
                               </div>
                               <div class="field">
-                                <span class="field__label">投放状态</span>
                                 <LumaSelect v-model="assetStatus" :options="assetStatusOptions" aria-label="投放状态" />
                               </div>
                               <div class="field">
-                                <span class="field__label">投放平台</span>
                                 <LumaSelect v-model="assetPlatform" :options="assetPlatformOptions" aria-label="投放平台" />
                               </div>
                               <div class="field">
-                                <span class="field__label">发布日期</span>
                                 <LumaDateRange v-model="assetDateRange" aria-label="发布日期" />
                               </div>
                               <div class="tpl-filter-actions">
