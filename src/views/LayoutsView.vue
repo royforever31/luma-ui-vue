@@ -1,15 +1,102 @@
 <script setup lang="ts">
-import { nextTick, onBeforeUnmount, onMounted, ref, watch } from "vue";
+import { computed, nextTick, onBeforeUnmount, onMounted, reactive, ref, watch } from "vue";
 import { useRouter } from "vue-router";
 import WorkspaceShell from "@/components/layout/WorkspaceShell.vue";
 import LumaSearchInput from "@/components/form/LumaSearchInput.vue";
+import LumaSelect from "@/components/form/LumaSelect.vue";
+import LumaDateRange from "@/components/form/LumaDateRange.vue";
 import LumaEmpty from "@/components/ui/LumaEmpty.vue";
 import LumaButton from "@/components/ui/LumaButton.vue";
+import LumaIconButton from "@/components/ui/LumaIconButton.vue";
+import LumaIcon from "@/components/ui/LumaIcon.vue";
+import LumaBadge from "@/components/ui/LumaBadge.vue";
+import LumaDataTable, { type DataColumn, type DataRow } from "@/components/data/LumaDataTable.vue";
+import { clickOutside } from "@/directives/clickOutside";
+import { showToast } from "@/composables/toast";
 import { useLayoutEnhancements } from "@/composables/useLayoutEnhancements";
 
 const root = ref<HTMLElement | null>(null);
 const router = useRouter();
 useLayoutEnhancements(root);
+
+const assetSearch = ref("");
+const assetStatus = ref("all");
+const assetPlatform = ref("all");
+const assetDateRange = ref({ start: "2025-05-01", end: "2025-05-31" });
+const appliedAsset = reactive({ status: "all", platform: "all", dateRange: { start: "2025-05-01", end: "2025-05-31" } });
+const assetStatusOptions = [
+  { value: "all", label: "全部状态" },
+  { value: "published", label: "已发布" },
+  { value: "review", label: "审核中" },
+  { value: "draft", label: "草稿" },
+  { value: "attention", label: "需关注" }
+];
+const assetPlatformOptions = [
+  { value: "all", label: "全部平台" },
+  { value: "抖音", label: "抖音" },
+  { value: "小红书", label: "小红书" },
+  { value: "视频号", label: "视频号" }
+];
+const assetColumns: DataColumn[] = [
+  { key: "name", label: "素材" },
+  { key: "channel", label: "渠道", width: "96px" },
+  { key: "status", label: "状态", width: "108px" },
+  { key: "cost", label: "消耗", align: "right", width: "108px" },
+  { key: "roi", label: "ROI", align: "right", width: "76px" },
+  { key: "amount", label: "成交金额", align: "right", width: "112px" },
+  { key: "action", label: "操作", align: "right", width: "64px" }
+];
+const assetRows: DataRow[] = [
+  { id: "a1", name: "夏日气泡水 · 15s 种草", code: "S-0241", type: "视频", channel: "抖音", status: "published", statusLabel: "已发布", statusTone: "green", date: "2025-05-24", dateLabel: "05-24 发布", cost: "¥420.00", roi: "5.12", amount: "¥2,150.40", thumbTone: "brand", hidden: "夏日气泡水 15s 种草 S-0241 视频 抖音 已发布 05-24" },
+  { id: "a2", name: "通勤包里有什么 · 开箱", code: "S-0238", type: "图文", channel: "小红书", status: "published", statusLabel: "已发布", statusTone: "green", date: "2025-05-23", dateLabel: "05-23 发布", cost: "¥286.50", roi: "4.38", amount: "¥1,254.87", thumbTone: "blue", hidden: "通勤包里有什么 开箱 S-0238 图文 小红书 已发布 05-23" },
+  { id: "a3", name: "早八人的早餐 · 场景", code: "S-0235", type: "视频", channel: "视频号", status: "review", statusLabel: "审核中", statusTone: "gold", date: "2025-05-21", dateLabel: "待审核", cost: "¥150.00", roi: "3.26", amount: "¥489.00", thumbTone: "gold", hidden: "早八人的早餐 场景 S-0235 视频 视频号 审核中" },
+  { id: "a4", name: "周末露营清单 · 合集", code: "S-0229", type: "图文", channel: "小红书", status: "draft", statusLabel: "草稿", statusTone: "neutral", date: "2025-05-19", dateLabel: "草稿", cost: "—", roi: "—", amount: "—", thumbTone: "neutral", hidden: "周末露营清单 合集 S-0229 图文 小红书 草稿" },
+  { id: "a5", name: "办公室咖啡角 · vlog", code: "S-0231", type: "视频", channel: "抖音", status: "published", statusLabel: "已发布", statusTone: "green", date: "2025-05-21", dateLabel: "05-21 发布", cost: "¥178.23", roi: "4.02", amount: "¥716.48", thumbTone: "pink", hidden: "办公室咖啡角 vlog S-0231 视频 抖音 已发布 05-21" },
+  { id: "a6", name: "敏感肌防晒 · 测评", code: "S-0224", type: "视频", channel: "视频号", status: "attention", statusLabel: "需关注", statusTone: "red", date: "2025-05-18", dateLabel: "退款率偏高", cost: "¥512.40", roi: "2.14", amount: "¥1,096.54", thumbTone: "red", hidden: "敏感肌防晒 测评 S-0224 视频 视频号 需关注" },
+  { id: "a7", name: "小户型收纳 · 改造", code: "S-0219", type: "图文", channel: "小红书", status: "published", statusLabel: "已发布", statusTone: "green", date: "2025-05-17", dateLabel: "05-19 发布", cost: "¥364.10", roi: "4.42", amount: "¥1,609.32", thumbTone: "green", hidden: "小户型收纳 改造 S-0219 图文 小红书 已发布 05-19" }
+];
+const assetRowsFiltered = computed(() => assetRows.filter((row) => {
+  if (appliedAsset.status !== "all" && row.status !== appliedAsset.status) return false;
+  if (appliedAsset.platform !== "all" && row.channel !== appliedAsset.platform) return false;
+  const start = appliedAsset.dateRange.start;
+  const end = appliedAsset.dateRange.end;
+  if (start && String(row.date) < start) return false;
+  if (end && String(row.date) > end) return false;
+  return true;
+}));
+const assetPageSize = ref(5);
+const assetHidden = ref<string[]>([]);
+const assetColMenuOpen = ref(false);
+const assetColMenu = ref<HTMLElement | null>(null);
+const assetLoading = ref(false);
+const assetSelected = ref<Array<string | number>>([]);
+function applyAssetFilters() {
+  appliedAsset.status = assetStatus.value;
+  appliedAsset.platform = assetPlatform.value;
+  appliedAsset.dateRange = { ...assetDateRange.value };
+  showToast({ title: "筛选已应用", message: `当前匹配 ${assetRowsFiltered.value.length} 条素材。`, tone: "blue" });
+}
+function resetAssetFilters() {
+  assetSearch.value = "";
+  assetStatus.value = "all";
+  assetPlatform.value = "all";
+  assetDateRange.value = { start: "2025-05-01", end: "2025-05-31" };
+  appliedAsset.status = "all";
+  appliedAsset.platform = "all";
+  appliedAsset.dateRange = { start: "2025-05-01", end: "2025-05-31" };
+  showToast({ title: "筛选已重置", message: "已恢复默认查询条件。", tone: "neutral" });
+}
+function refreshAssets() {
+  assetLoading.value = true;
+  window.setTimeout(() => { assetLoading.value = false; showToast({ title: "数据已刷新", message: "最新素材表现数据已同步。", tone: "green" }); }, 650);
+}
+function toggleAssetColumn(key: string) {
+  if (assetHidden.value.includes(key)) assetHidden.value = assetHidden.value.filter((item) => item !== key);
+  else {
+    if (assetColumns.length - assetHidden.value.length <= 1) return;
+    assetHidden.value = [...assetHidden.value, key];
+  }
+}
 
 const layoutQuery = ref("");
 const layoutCat = ref("all");
@@ -397,7 +484,7 @@ onBeforeUnmount(() => {
       <span class="f-no">02</span>
       <div>
         <h2 class="layout-item__title" id="lay-table-title">数据列表 · 素材库</h2>
-        <p class="layout-item__sub">复用同一工作区外壳与页头，承载四格统计条 + 可搜索、可按状态筛选的数据表格。搜索「气泡水」或切换状态标签试试。</p>
+        <p class="layout-item__sub">复用同一工作区外壳与页头，承载四格统计条 + 可搜索、可按状态下拉筛选的数据表格。搜索「气泡水」或切换投放状态试试。</p>
       </div>
     </div>
     <div class="layout-item__tags">
@@ -446,130 +533,88 @@ onBeforeUnmount(() => {
                           </div>
                         </div>
 
-                        <div class="card table-card" data-table-root>
-                          <div class="table-toolbar">
-                            <div class="search-box">
-                              <svg class="input__icon icon" aria-hidden="true"><use href="#i-search"></use></svg>
-                              <input class="input" type="search" data-table-search placeholder="搜索素材名称或平台…" aria-label="搜索素材">
+                        <section class="card tpl-crud-card dt-assets-card">
+                          <div class="tpl-crud-filter">
+                            <div class="tpl-filter-grid">
+                              <div class="field">
+                                <span class="field__label">关键词</span>
+                                <LumaSearchInput v-model="assetSearch" placeholder="搜索素材…" aria-label="搜索素材" />
+                              </div>
+                              <div class="field">
+                                <span class="field__label">投放状态</span>
+                                <LumaSelect v-model="assetStatus" :options="assetStatusOptions" aria-label="投放状态" />
+                              </div>
+                              <div class="field">
+                                <span class="field__label">投放平台</span>
+                                <LumaSelect v-model="assetPlatform" :options="assetPlatformOptions" aria-label="投放平台" />
+                              </div>
+                              <div class="field">
+                                <span class="field__label">发布日期</span>
+                                <LumaDateRange v-model="assetDateRange" aria-label="发布日期" />
+                              </div>
+                              <div class="tpl-filter-actions">
+                                <LumaButton icon="filter" @click="applyAssetFilters">查询</LumaButton>
+                                <LumaButton variant="ghost" @click="resetAssetFilters">重置</LumaButton>
+                                <span class="tpl-filter-actions__divider" aria-hidden="true"></span>
+                                <div ref="assetColMenu" v-click-outside="() => (assetColMenuOpen = false)" class="dropdown dropdown--end luma-table-cols" :class="{ 'is-open': assetColMenuOpen }">
+                                  <LumaIconButton icon="sliders" label="列设置" tooltip="列设置" surface :aria-expanded="assetColMenuOpen ? 'true' : 'false'" @click="assetColMenuOpen = !assetColMenuOpen" />
+                                  <div v-show="assetColMenuOpen" class="menu menu--sm luma-table-cols__menu" role="menu">
+                                    <div class="menu__label">显示列</div>
+                                    <label v-for="column in assetColumns" :key="column.key" class="luma-table-cols__item">
+                                      <input type="checkbox" :checked="!assetHidden.includes(column.key)" @change="toggleAssetColumn(column.key)">
+                                      <span>{{ column.label }}</span>
+                                    </label>
+                                  </div>
+                                </div>
+                                <LumaIconButton icon="refresh" label="刷新数据" tooltip="刷新数据" surface :disabled="assetLoading" @click="refreshAssets" />
+                              </div>
                             </div>
-                            <div class="chip-filter" role="group" aria-label="按状态筛选">
-                              <button class="chip is-active" type="button" data-filter="all" aria-pressed="true">全部<span class="chip__count">7</span></button>
-                              <button class="chip" type="button" data-filter="published" aria-pressed="false">已发布<span class="chip__count">4</span></button>
-                              <button class="chip" type="button" data-filter="review" aria-pressed="false">审核中<span class="chip__count">1</span></button>
-                              <button class="chip" type="button" data-filter="draft" aria-pressed="false">草稿<span class="chip__count">1</span></button>
-                              <button class="chip" type="button" data-filter="attention" aria-pressed="false">需关注<span class="chip__count">1</span></button>
-                            </div>
-                            <button class="btn btn--outline btn--sm" type="button" data-toast-title="更多筛选" data-toast-message="演示环境：这里会展开渠道、负责人与时间范围筛选。" data-toast-tone="brand">
-                              <svg class="icon" aria-hidden="true"><use href="#i-sliders"></use></svg>筛选
-                            </button>
                           </div>
-
-                          <div class="table-wrap">
-                            <table class="table" data-filter-table>
-                              <thead>
-                                <tr>
-                                  <th class="col-check"><input class="check__input" type="checkbox" data-check-all aria-label="全选当前列表"><span class="check__box" aria-hidden="true"><svg class="check__mark" viewBox="0 0 16 16" aria-hidden="true"><path class="check__tick" d="M3.4 8.5l2.9 2.9 6.3-6.5"/><path class="check__dash" d="M4.2 8h7.6"/></svg></span></th>
-                                  <th class="is-sortable" data-sort-key="name"><span class="luma-table__th">素材 <svg class="luma-table__sort icon" aria-hidden="true"><use href="#i-sort"></use></svg></span></th>
-                                  <th class="is-sortable" data-sort-key="channel"><span class="luma-table__th">渠道 <svg class="luma-table__sort icon" aria-hidden="true"><use href="#i-sort"></use></svg></span></th>
-                                  <th class="is-sortable" data-sort-key="status"><span class="luma-table__th">状态 <svg class="luma-table__sort icon" aria-hidden="true"><use href="#i-sort"></use></svg></span></th>
-                                  <th class="num is-sortable" data-sort-key="cost"><span class="luma-table__th">消耗 <svg class="luma-table__sort icon" aria-hidden="true"><use href="#i-sort"></use></svg></span></th>
-                                  <th class="num is-sortable" data-sort-key="roi"><span class="luma-table__th">ROI <svg class="luma-table__sort icon" aria-hidden="true"><use href="#i-sort"></use></svg></span></th>
-                                  <th class="num is-sortable" data-sort-key="amount"><span class="luma-table__th">成交金额 <svg class="luma-table__sort icon" aria-hidden="true"><use href="#i-sort"></use></svg></span></th>
-                                  <th class="col-actions">操作</th>
-                                </tr>
-                              </thead>
-                              <tbody>
-                                <tr data-status="published" data-search="夏日气泡水 15s 种草 S-0241 视频 抖音 已发布">
-                                  <td class="col-check"><input class="check__input" type="checkbox" data-row-check aria-label="选择 夏日气泡水"><span class="check__box" aria-hidden="true"><svg class="check__mark" viewBox="0 0 16 16" aria-hidden="true"><path class="check__tick" d="M3.4 8.5l2.9 2.9 6.3-6.5"/><path class="check__dash" d="M4.2 8h7.6"/></svg></span></td>
-                                  <td><div class="cell-main"><span class="thumb" data-tone="brand"><svg class="icon" aria-hidden="true"><use href="#i-image"></use></svg></span><div><span class="cell-title">夏日气泡水 · 15s 种草</span><span class="cell-sub">S-0241 · 视频 · 05-24 发布</span></div></div></td>
-                                  <td><span class="tag">抖音</span></td>
-                                  <td><span class="badge" data-tone="green"><span class="badge__dot"></span>已发布</span></td>
-                                  <td class="num">¥420.00</td>
-                                  <td class="num"><b style="color:var(--ink-900)">5.12</b></td>
-                                  <td class="num">¥2,150.40</td>
-                                  <td class="col-actions"><button class="icon-btn icon-btn--sm" type="button" aria-label="更多操作"><svg class="icon" aria-hidden="true"><use href="#i-more-horizontal"></use></svg></button></td>
-                                </tr>
-                                <tr data-status="published" data-search="通勤包里有什么 开箱 S-0238 图文 小红书 已发布">
-                                  <td class="col-check"><input class="check__input" type="checkbox" data-row-check aria-label="选择 通勤包里有什么"><span class="check__box" aria-hidden="true"><svg class="check__mark" viewBox="0 0 16 16" aria-hidden="true"><path class="check__tick" d="M3.4 8.5l2.9 2.9 6.3-6.5"/><path class="check__dash" d="M4.2 8h7.6"/></svg></span></td>
-                                  <td><div class="cell-main"><span class="thumb" data-tone="blue"><svg class="icon" aria-hidden="true"><use href="#i-image"></use></svg></span><div><span class="cell-title">通勤包里有什么 · 开箱</span><span class="cell-sub">S-0238 · 图文 · 05-23 发布</span></div></div></td>
-                                  <td><span class="tag">小红书</span></td>
-                                  <td><span class="badge" data-tone="green"><span class="badge__dot"></span>已发布</span></td>
-                                  <td class="num">¥286.50</td>
-                                  <td class="num"><b style="color:var(--ink-900)">4.38</b></td>
-                                  <td class="num">¥1,254.87</td>
-                                  <td class="col-actions"><button class="icon-btn icon-btn--sm" type="button" aria-label="更多操作"><svg class="icon" aria-hidden="true"><use href="#i-more-horizontal"></use></svg></button></td>
-                                </tr>
-                                <tr data-status="review" data-search="早八人的早餐 场景 S-0235 视频 视频号 审核中">
-                                  <td class="col-check"><input class="check__input" type="checkbox" data-row-check aria-label="选择 早八人的早餐"><span class="check__box" aria-hidden="true"><svg class="check__mark" viewBox="0 0 16 16" aria-hidden="true"><path class="check__tick" d="M3.4 8.5l2.9 2.9 6.3-6.5"/><path class="check__dash" d="M4.2 8h7.6"/></svg></span></td>
-                                  <td><div class="cell-main"><span class="thumb" data-tone="gold"><svg class="icon" aria-hidden="true"><use href="#i-image"></use></svg></span><div><span class="cell-title">早八人的早餐 · 场景</span><span class="cell-sub">S-0235 · 视频 · 待审核</span></div></div></td>
-                                  <td><span class="tag">视频号</span></td>
-                                  <td><span class="badge" data-tone="gold"><span class="badge__dot"></span>审核中</span></td>
-                                  <td class="num">¥150.00</td>
-                                  <td class="num"><b style="color:var(--ink-900)">3.26</b></td>
-                                  <td class="num">¥489.00</td>
-                                  <td class="col-actions"><button class="icon-btn icon-btn--sm" type="button" aria-label="更多操作"><svg class="icon" aria-hidden="true"><use href="#i-more-horizontal"></use></svg></button></td>
-                                </tr>
-                                <tr data-status="draft" data-search="周末露营清单 合集 S-0229 图文 小红书 草稿">
-                                  <td class="col-check"><input class="check__input" type="checkbox" data-row-check aria-label="选择 周末露营清单"><span class="check__box" aria-hidden="true"><svg class="check__mark" viewBox="0 0 16 16" aria-hidden="true"><path class="check__tick" d="M3.4 8.5l2.9 2.9 6.3-6.5"/><path class="check__dash" d="M4.2 8h7.6"/></svg></span></td>
-                                  <td><div class="cell-main"><span class="thumb" data-tone="neutral"><svg class="icon" aria-hidden="true"><use href="#i-image"></use></svg></span><div><span class="cell-title">周末露营清单 · 合集</span><span class="cell-sub">S-0229 · 图文 · 草稿</span></div></div></td>
-                                  <td><span class="tag">小红书</span></td>
-                                  <td><span class="badge" data-tone="neutral"><span class="badge__dot"></span>草稿</span></td>
-                                  <td class="num" style="color:var(--text-tertiary)">—</td>
-                                  <td class="num" style="color:var(--text-tertiary)">—</td>
-                                  <td class="num" style="color:var(--text-tertiary)">—</td>
-                                  <td class="col-actions"><button class="icon-btn icon-btn--sm" type="button" aria-label="更多操作"><svg class="icon" aria-hidden="true"><use href="#i-more-horizontal"></use></svg></button></td>
-                                </tr>
-                                <tr data-status="published" data-search="办公室咖啡角 vlog S-0231 视频 抖音 已发布">
-                                  <td class="col-check"><input class="check__input" type="checkbox" data-row-check aria-label="选择 办公室咖啡角"><span class="check__box" aria-hidden="true"><svg class="check__mark" viewBox="0 0 16 16" aria-hidden="true"><path class="check__tick" d="M3.4 8.5l2.9 2.9 6.3-6.5"/><path class="check__dash" d="M4.2 8h7.6"/></svg></span></td>
-                                  <td><div class="cell-main"><span class="thumb" data-tone="pink"><svg class="icon" aria-hidden="true"><use href="#i-image"></use></svg></span><div><span class="cell-title">办公室咖啡角 · vlog</span><span class="cell-sub">S-0231 · 视频 · 05-21 发布</span></div></div></td>
-                                  <td><span class="tag">抖音</span></td>
-                                  <td><span class="badge" data-tone="green"><span class="badge__dot"></span>已发布</span></td>
-                                  <td class="num">¥178.23</td>
-                                  <td class="num"><b style="color:var(--ink-900)">4.02</b></td>
-                                  <td class="num">¥716.48</td>
-                                  <td class="col-actions"><button class="icon-btn icon-btn--sm" type="button" aria-label="更多操作"><svg class="icon" aria-hidden="true"><use href="#i-more-horizontal"></use></svg></button></td>
-                                </tr>
-                                <tr data-status="attention" data-search="敏感肌防晒 测评 S-0224 视频 视频号 需关注">
-                                  <td class="col-check"><input class="check__input" type="checkbox" data-row-check aria-label="选择 敏感肌防晒"><span class="check__box" aria-hidden="true"><svg class="check__mark" viewBox="0 0 16 16" aria-hidden="true"><path class="check__tick" d="M3.4 8.5l2.9 2.9 6.3-6.5"/><path class="check__dash" d="M4.2 8h7.6"/></svg></span></td>
-                                  <td><div class="cell-main"><span class="thumb" data-tone="red"><svg class="icon" aria-hidden="true"><use href="#i-image"></use></svg></span><div><span class="cell-title">敏感肌防晒 · 测评</span><span class="cell-sub">S-0224 · 视频 · 退款率偏高</span></div></div></td>
-                                  <td><span class="tag">视频号</span></td>
-                                  <td><span class="badge" data-tone="red"><span class="badge__dot"></span>需关注</span></td>
-                                  <td class="num">¥512.40</td>
-                                  <td class="num"><b style="color:var(--red-deep)">2.14</b></td>
-                                  <td class="num">¥1,096.54</td>
-                                  <td class="col-actions"><button class="icon-btn icon-btn--sm" type="button" aria-label="更多操作"><svg class="icon" aria-hidden="true"><use href="#i-more-horizontal"></use></svg></button></td>
-                                </tr>
-                                <tr data-status="published" data-search="小户型收纳 改造 S-0219 图文 小红书 已发布">
-                                  <td class="col-check"><input class="check__input" type="checkbox" data-row-check aria-label="选择 小户型收纳"><span class="check__box" aria-hidden="true"><svg class="check__mark" viewBox="0 0 16 16" aria-hidden="true"><path class="check__tick" d="M3.4 8.5l2.9 2.9 6.3-6.5"/><path class="check__dash" d="M4.2 8h7.6"/></svg></span></td>
-                                  <td><div class="cell-main"><span class="thumb" data-tone="green"><svg class="icon" aria-hidden="true"><use href="#i-image"></use></svg></span><div><span class="cell-title">小户型收纳 · 改造</span><span class="cell-sub">S-0219 · 图文 · 05-19 发布</span></div></div></td>
-                                  <td><span class="tag">小红书</span></td>
-                                  <td><span class="badge" data-tone="green"><span class="badge__dot"></span>已发布</span></td>
-                                  <td class="num">¥364.10</td>
-                                  <td class="num"><b style="color:var(--ink-900)">4.42</b></td>
-                                  <td class="num">¥1,609.32</td>
-                                  <td class="col-actions"><button class="icon-btn icon-btn--sm" type="button" aria-label="更多操作"><svg class="icon" aria-hidden="true"><use href="#i-more-horizontal"></use></svg></button></td>
-                                </tr>
-                                <tr class="table-empty" data-empty-row hidden>
-                                  <td colspan="8">
-                                    <div class="table-empty__inner">
-                                      <svg class="icon" aria-hidden="true"><use href="#i-search"></use></svg>
-                                      <span>没有符合条件的素材，试试清空搜索或切换状态。</span>
-                                    </div>
-                                  </td>
-                                </tr>
-                              </tbody>
-                            </table>
-                          </div>
-
-                          <div class="table-foot">
-                            <span>显示 <b data-visible-count style="color:var(--ink-900)">7</b> 条，共 121 条 · 已选 <b data-selected-count style="color:var(--ink-900)">0</b> 项</span>
-                            <nav class="pagination" data-pagination="simple" data-current-page="1" data-page-count="18" aria-label="素材列表分页">
-                              <button class="page-btn" type="button" data-page-prev aria-label="上一页"><svg class="icon" aria-hidden="true"><use href="#i-chevron-left"></use></svg></button>
-                              <span class="u-num demo__note" data-pagination-label style="padding:0 8px">第 1 / 18 页</span>
-                              <button class="page-btn" type="button" data-page-next aria-label="下一页"><svg class="icon" aria-hidden="true"><use href="#i-chevron-right"></use></svg></button>
-                            </nav>
-                          </div>
-                        </div>
+                          <LumaDataTable
+                            v-model:page-size="assetPageSize"
+                            :columns="assetColumns"
+                            :rows="assetRowsFiltered"
+                            :show-header="false"
+                            :hidden-column-keys="assetHidden"
+                            :searchable="false"
+                            :search-value="assetSearch"
+                            :search-keys="['name', 'code', 'channel', 'statusLabel', 'hidden']"
+                            :page-sizes="[5, 10, 20]"
+                            :loading="assetLoading"
+                            sortable
+                            expandable
+                            batch-actions
+                            show-page-size
+                            @selection-change="assetSelected = $event"
+                          >
+                            <template #cell-name="{ row }">
+                              <div class="cell-main">
+                                <span class="thumb" :data-tone="String(row.thumbTone)"><LumaIcon :name="'image'" /></span>
+                                <div><span class="cell-title">{{ row.name }}</span><span class="cell-sub">{{ row.code }} · {{ row.type }} · {{ row.dateLabel }}</span></div>
+                              </div>
+                            </template>
+                            <template #cell-channel="{ row }"><span class="tag">{{ row.channel }}</span></template>
+                            <template #cell-status="{ row }"><LumaBadge :tone="String(row.statusTone)" dot>{{ row.statusLabel }}</LumaBadge></template>
+                            <template #cell-cost="{ row }"><span class="cell-num" :class="{ 'is-muted': row.cost === '—' }">{{ row.cost }}</span></template>
+                            <template #cell-roi="{ row }"><span class="cell-num" :style="row.roi === '—' ? 'color:var(--text-tertiary)' : row.status === 'attention' ? 'color:var(--red-deep);font-weight:650' : 'color:var(--ink-900);font-weight:650'">{{ row.roi }}</span></template>
+                            <template #cell-amount="{ row }"><span class="cell-num" :class="{ 'is-muted': row.amount === '—' }">{{ row.amount }}</span></template>
+                            <template #cell-action>
+                              <LumaIconButton icon="more-horizontal" label="更多操作" />
+                            </template>
+                            <template #expand="{ row }">
+                              <div class="tpl-expand-row">
+                                <div class="tpl-expand-item"><span>素材编号</span><b>{{ row.code }}</b></div>
+                                <div class="tpl-expand-item"><span>内容类型</span><b>{{ row.type }}</b></div>
+                                <div class="tpl-expand-item"><span>投放平台</span><b>{{ row.channel }}</b></div>
+                                <div class="tpl-expand-item"><span>发布日期</span><b>{{ row.date }}</b></div>
+                                <div class="tpl-expand-item"><span>成交金额</span><b>{{ row.amount }}</b></div>
+                              </div>
+                            </template>
+                            <template #batch-actions="{ selected }">
+                              <LumaButton variant="outline" icon="download" @click="showToast({ title: '已导出所选素材', message: `已导出 ${selected.length} 条素材数据（演示环境）。`, tone: 'green' })">导出所选</LumaButton>
+                            </template>
+                          </LumaDataTable>
+                        </section>
       </WorkspaceShell>
     </div>
   </div>

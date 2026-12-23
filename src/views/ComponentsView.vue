@@ -73,6 +73,7 @@ import LumaColorPicker from "@/components/form/LumaColorPicker.vue";
 import LumaUploadGallery, { type GalleryUploadItem } from "@/components/form/LumaUploadGallery.vue";
 import type { FormRule } from "@/components/form/formContext";
 import { showToast } from "@/composables/toast";
+import { clickOutside } from "@/directives/clickOutside";
 import { showNotification } from "@/composables/notification";
 
 function svgData(svg: string) {
@@ -215,12 +216,70 @@ const tableColumns: DataColumn[] = [
   { key: "action", label: "操作", align: "right", width: "72px" }
 ];
 const tableRows: DataRow[] = [
-  { id: "s1", name: "夏日气泡水 · 15s 种草", code: "S-0241", platform: "抖音", status: "已发布", statusTone: "green", cost: "¥6,420.00", roi: "4.82", owner: "周予", ownerTone: "blue", ownerName: "周", thumbTone: "brand", thumbIcon: "image", hidden: "已发布 抖音 夏日气泡水 周予 已发布" },
-  { id: "s2", name: "通勤包里有什么 · 开箱", code: "S-0238", platform: "小红书", status: "已发布", statusTone: "green", cost: "¥4,180.00", roi: "4.15", owner: "林夏", ownerTone: "brand", ownerName: "林", thumbTone: "blue", thumbIcon: "image", hidden: "已发布 小红书 通勤包 林夏 已发布" },
-  { id: "s3", name: "早八人的早餐 · 场景", code: "S-0235", platform: "视频号", status: "待发布", statusTone: "gold", cost: "¥3,260.00", roi: "3.76", owner: "苏禾", ownerTone: "pink", ownerName: "苏", thumbTone: "gold", thumbIcon: "image", hidden: "待发布 视频号 早餐 苏禾 待发布" },
-  { id: "s4", name: "周末露营清单 · 合集", code: "S-0229", platform: "小红书", status: "已排期", statusTone: "blue", cost: "¥2,910.00", roi: "3.42", owner: "周予", ownerTone: "blue", ownerName: "周", thumbTone: "pink", thumbIcon: "image", hidden: "已排期 小红书 露营 周予 已排期" },
-  { id: "s5", name: "新品尝鲜 · 图文", code: "S-0224", platform: "抖音", status: "草稿", statusTone: "neutral", cost: "¥0.00", roi: "—", owner: "苏禾", ownerTone: "pink", ownerName: "苏", thumbTone: "neutral", thumbIcon: "image", hidden: "草稿 抖音 新品 苏禾 草稿" }
+  { id: "s1", name: "夏日气泡水 · 15s 种草", code: "S-0241", platform: "抖音", status: "已发布", statusTone: "green", date: "2025-05-24", cost: "¥6,420.00", roi: "4.82", owner: "周予", ownerTone: "blue", ownerName: "周", thumbTone: "brand", thumbIcon: "image", hidden: "已发布 抖音 夏日气泡水 周予 已发布" },
+  { id: "s2", name: "通勤包里有什么 · 开箱", code: "S-0238", platform: "小红书", status: "已发布", statusTone: "green", date: "2025-05-23", cost: "¥4,180.00", roi: "4.15", owner: "林夏", ownerTone: "brand", ownerName: "林", thumbTone: "blue", thumbIcon: "image", hidden: "已发布 小红书 通勤包 林夏 已发布" },
+  { id: "s3", name: "早八人的早餐 · 场景", code: "S-0235", platform: "视频号", status: "待发布", statusTone: "gold", date: "2025-05-21", cost: "¥3,260.00", roi: "3.76", owner: "苏禾", ownerTone: "pink", ownerName: "苏", thumbTone: "gold", thumbIcon: "image", hidden: "待发布 视频号 早餐 苏禾 待发布" },
+  { id: "s4", name: "周末露营清单 · 合集", code: "S-0229", platform: "小红书", status: "已排期", statusTone: "blue", date: "2025-05-19", cost: "¥2,910.00", roi: "3.42", owner: "周予", ownerTone: "blue", ownerName: "周", thumbTone: "pink", thumbIcon: "image", hidden: "已排期 小红书 露营 周予 已排期" },
+  { id: "s5", name: "新品尝鲜 · 图文", code: "S-0224", platform: "抖音", status: "草稿", statusTone: "neutral", date: "2025-05-17", cost: "¥0.00", roi: "—", owner: "苏禾", ownerTone: "pink", ownerName: "苏", thumbTone: "neutral", thumbIcon: "image", hidden: "草稿 抖音 新品 苏禾 草稿" }
 ];
+const tableSearch = ref("");
+const tableStatus = ref("all");
+const tablePlatform = ref("all");
+const tableDateRange = ref({ start: "2025-05-01", end: "2025-05-31" });
+const appliedTable = reactive({ status: "all", platform: "all", dateRange: { start: "2025-05-01", end: "2025-05-31" } });
+const tableStatusOptions = [
+  { value: "all", label: "全部状态" },
+  { value: "已发布", label: "已发布" },
+  { value: "待发布", label: "待发布" },
+  { value: "已排期", label: "已排期" },
+  { value: "草稿", label: "草稿" }
+];
+const tablePlatformOptions = [
+  { value: "all", label: "全部平台" },
+  { value: "抖音", label: "抖音" },
+  { value: "小红书", label: "小红书" },
+  { value: "视频号", label: "视频号" }
+];
+const tableRowsFiltered = computed(() => tableRows.filter((row) => {
+  if (appliedTable.status !== "all" && row.status !== appliedTable.status) return false;
+  if (appliedTable.platform !== "all" && row.platform !== appliedTable.platform) return false;
+  if (appliedTable.dateRange.start && String(row.date) < appliedTable.dateRange.start) return false;
+  if (appliedTable.dateRange.end && String(row.date) > appliedTable.dateRange.end) return false;
+  return true;
+}));
+const tableHidden = ref<string[]>([]);
+const tableColMenuOpen = ref(false);
+const tableColMenu = ref<HTMLElement | null>(null);
+const tableLoading = ref(false);
+const tableSelected = ref<Array<string | number>>([]);
+const tablePageSize = ref(5);
+function applyTableFilters() {
+  appliedTable.status = tableStatus.value;
+  appliedTable.platform = tablePlatform.value;
+  appliedTable.dateRange = { ...tableDateRange.value };
+  showToast({ title: "筛选已应用", message: `当前匹配 ${tableRowsFiltered.value.length} 条素材。`, tone: "blue" });
+}
+function resetTableFilters() {
+  tableSearch.value = "";
+  tableStatus.value = "all";
+  tablePlatform.value = "all";
+  tableDateRange.value = { start: "2025-05-01", end: "2025-05-31" };
+  appliedTable.status = "all";
+  appliedTable.platform = "all";
+  appliedTable.dateRange = { start: "2025-05-01", end: "2025-05-31" };
+  showToast({ title: "筛选已重置", message: "已恢复默认查询条件。", tone: "neutral" });
+}
+function refreshTableData() {
+  tableLoading.value = true;
+  window.setTimeout(() => { tableLoading.value = false; showToast({ title: "数据已刷新", message: "最新素材数据已同步。", tone: "green" }); }, 650);
+}
+function toggleTableColumn(key: string) {
+  if (tableHidden.value.includes(key)) tableHidden.value = tableHidden.value.filter((item) => item !== key);
+  else {
+    if (tableColumns.length - tableHidden.value.length <= 1) return;
+    tableHidden.value = [...tableHidden.value, key];
+  }
+}
 function toast(title = "操作完成", message = "这是演示环境的轻提示反馈。", tone = "brand") {
   showToast({ title, message, tone: tone as "brand" });
 }
@@ -1089,12 +1148,49 @@ onBeforeUnmount(() => window.removeEventListener("scroll", onScrollSpy));
                   <header class="demo__head">
                     <div>
                       <h3 class="demo__title">数据表格</h3>
-                      <p class="demo__desc">支持全选 / 半选、排序、展开行、行选择与实时搜索，列布局与页面模板中的业务表格保持一致。</p>
+                      <p class="demo__desc">筛选栏、列设置、排序、展开行与底部分页均与 CRUD 参考表一致，支持全选 / 半选与实时搜索。</p>
                     </div>
-                    <span class="demo__meta">select / sort / expand</span>
+                    <span class="demo__meta">filter / select / sort / pagination</span>
                   </header>
                   <div class="demo__stage demo__stage--flush">
-                    <LumaDataTable :columns="tableColumns" :rows="tableRows" :search-keys="['name', 'code', 'platform', 'owner', 'status', 'hidden']" sortable expandable>
+                    <section class="card tpl-crud-card dt-demo-card">
+                      <div class="tpl-crud-filter">
+                        <div class="tpl-filter-grid">
+                          <div class="field">
+                            <span class="field__label">关键词</span>
+                            <LumaSearchInput v-model="tableSearch" placeholder="搜索素材…" aria-label="搜索素材" />
+                          </div>
+                          <div class="field">
+                            <span class="field__label">投放状态</span>
+                            <LumaSelect v-model="tableStatus" :options="tableStatusOptions" aria-label="投放状态" />
+                          </div>
+                          <div class="field">
+                            <span class="field__label">投放平台</span>
+                            <LumaSelect v-model="tablePlatform" :options="tablePlatformOptions" aria-label="投放平台" />
+                          </div>
+                          <div class="field">
+                            <span class="field__label">投放周期</span>
+                            <LumaDateRange v-model="tableDateRange" aria-label="投放周期" />
+                          </div>
+                          <div class="tpl-filter-actions">
+                            <LumaButton icon="filter" @click="applyTableFilters">查询</LumaButton>
+                            <LumaButton variant="ghost" @click="resetTableFilters">重置</LumaButton>
+                            <span class="tpl-filter-actions__divider" aria-hidden="true"></span>
+                            <div ref="tableColMenu" v-click-outside="() => (tableColMenuOpen = false)" class="dropdown dropdown--end luma-table-cols" :class="{ 'is-open': tableColMenuOpen }">
+                              <LumaIconButton icon="sliders" label="列设置" tooltip="列设置" surface :aria-expanded="tableColMenuOpen ? 'true' : 'false'" @click="tableColMenuOpen = !tableColMenuOpen" />
+                              <div v-show="tableColMenuOpen" class="menu menu--sm luma-table-cols__menu" role="menu">
+                                <div class="menu__label">显示列</div>
+                                <label v-for="column in tableColumns" :key="column.key" class="luma-table-cols__item">
+                                  <input type="checkbox" :checked="!tableHidden.includes(column.key)" @change="toggleTableColumn(column.key)">
+                                  <span>{{ column.label }}</span>
+                                </label>
+                              </div>
+                            </div>
+                            <LumaIconButton icon="refresh" label="刷新数据" tooltip="刷新数据" surface :disabled="tableLoading" @click="refreshTableData" />
+                          </div>
+                        </div>
+                      </div>
+                      <LumaDataTable v-model:page-size="tablePageSize" :columns="tableColumns" :rows="tableRowsFiltered" :show-header="false" :hidden-column-keys="tableHidden" :searchable="false" :search-value="tableSearch" :search-keys="['name', 'code', 'platform', 'owner', 'status', 'hidden']" :page-sizes="[5, 10, 20]" :loading="tableLoading" sortable expandable show-page-size @selection-change="tableSelected = $event">
                       <template #cell-name="{ row }">
                         <div class="cell-main">
                           <span class="thumb" :data-tone="row.thumbTone"><LumaIcon :name="String(row.thumbIcon)" /></span>
@@ -1115,12 +1211,14 @@ onBeforeUnmount(() => window.removeEventListener("scroll", onScrollSpy));
                         <div class="tpl-expand-row">
                           <div class="tpl-expand-item"><span>素材编号</span><b>{{ row.code }}</b></div>
                           <div class="tpl-expand-item"><span>投放平台</span><b>{{ row.platform }}</b></div>
+                          <div class="tpl-expand-item"><span>发布日期</span><b>{{ row.date }}</b></div>
                           <div class="tpl-expand-item"><span>当前状态</span><b>{{ row.status }}</b></div>
                           <div class="tpl-expand-item"><span>负责人</span><b>{{ row.owner }}</b></div>
                           <div class="tpl-expand-item"><span>消耗 / ROI</span><b>{{ row.cost }} · {{ row.roi }}</b></div>
                         </div>
                       </template>
-                    </LumaDataTable>
+                      </LumaDataTable>
+                    </section>
                   </div>
                 </article>
 

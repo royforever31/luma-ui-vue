@@ -1497,3 +1497,19 @@ body.viewer-open { overflow: hidden; }
   .tpl-acct-otp span { width: 27px; height: 30px; font-size: 12px; }
   .tpl-acct-otp span:nth-child(5) { width: 14px; }
 }
+
+/* Reference-style table cards used in Components demo and Layouts workspace */
+@media (max-width: 960px) {
+  .dt-demo-card .tpl-filter-grid,
+  .dt-assets-card .tpl-filter-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .dt-demo-card .tpl-filter-actions,
+  .dt-assets-card .tpl-filter-actions { grid-column: 1 / -1; flex-wrap: wrap; }
+}
+@media (max-width: 640px) {
+  .dt-demo-card .tpl-filter-grid,
+  .dt-assets-card .tpl-filter-grid { grid-template-columns: 1fr; }
+  .dt-demo-card .tpl-filter-actions,
+  .dt-assets-card .tpl-filter-actions { grid-column: auto; }
+  .dt-demo-card .tpl-crud-filter,
+  .dt-assets-card .tpl-crud-filter { padding: 12px; }
+}
