@@ -335,6 +335,7 @@ function removeEditableTab(value: string) {
   editableTabs.value.splice(index, 1);
   if (editableTab.value === value) editableTab.value = editableTabs.value[Math.max(0, index - 1)].value;
 }
+const viewPeriod = ref("day");
 const simplePage = ref(2);
 const pageSizeValue = ref(10);
 const verticalSteps = [
@@ -543,9 +544,9 @@ onBeforeUnmount(() => window.removeEventListener("scroll", onScrollSpy));
                       <span class="field__label">组合操作</span>
                       <div class="demo__row" style="margin-top:8px">
                         <div class="btn-group" role="group" aria-label="视图切换">
-                          <LumaButton variant="outline">日</LumaButton>
-                          <LumaButton variant="outline">周</LumaButton>
-                          <LumaButton variant="outline">月</LumaButton>
+                          <LumaButton variant="outline" :pressed="viewPeriod === 'day'" @click="viewPeriod = 'day'">日</LumaButton>
+                          <LumaButton variant="outline" :pressed="viewPeriod === 'week'" @click="viewPeriod = 'week'">周</LumaButton>
+                          <LumaButton variant="outline" :pressed="viewPeriod === 'month'" @click="viewPeriod = 'month'">月</LumaButton>
                         </div>
                         <LumaSplitButton label="导出" icon="download" aria-label="更多导出格式" @primary="toast('已开始导出', '正在生成当前视图的 CSV 文件。', 'green')">
                           <template #default="{ close }">

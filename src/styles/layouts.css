@@ -1806,7 +1806,7 @@ body.preview-open {
   gap: 9px;
 }
 
-.detail-owner b {
+.detail-owner > div > b {
   display: block;
   color: var(--ink-900);
   font-size: 12.5px;
@@ -1814,7 +1814,7 @@ body.preview-open {
   line-height: 1.4;
 }
 
-.detail-owner span {
+.detail-owner > div > span {
   display: block;
   color: var(--text-tertiary);
   font-size: 10.5px;
