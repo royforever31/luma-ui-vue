@@ -5,7 +5,7 @@ import LumaIconButton from "./LumaIconButton.vue";
 import LumaButton from "./LumaButton.vue";
 
 export interface KanbanColumn { key: string; title: string; tone?: string; icon?: string }
-export interface KanbanCardBase { id: string | number; column: string }
+export type KanbanCardBase = Record<string, any> & { id: string | number; column: string };
 const props = withDefaults(defineProps<{
   columns: KanbanColumn[];
   cards: KanbanCardBase[];

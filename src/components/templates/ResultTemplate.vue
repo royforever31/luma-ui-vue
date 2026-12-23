@@ -5,6 +5,7 @@ import LumaSegmented from "@/components/ui/LumaSegmented.vue";
 import LumaButton from "@/components/ui/LumaButton.vue";
 import LumaIcon from "@/components/ui/LumaIcon.vue";
 import { showToast } from "@/composables/toast";
+import LumaCard from "@/components/ui/LumaCard.vue";
 
 type ResultStatus = "success" | "error" | "warning" | "info" | "403" | "404" | "500" | "maintenance";
 const status = ref<ResultStatus>("success");
@@ -36,7 +37,7 @@ function retry() { showToast({ title: "正在重试", message: "已重新发起�
       </div>
     </header>
 
-    <section class="card tpl-result-card">
+    <LumaCard variant="default" padding="none" class="tpl-result-card">
       <div class="tpl-result-switch">
         <LumaSegmented v-model="status" :options="options" aria-label="结果页状态" />
       </div>
@@ -50,13 +51,13 @@ function retry() { showToast({ title: "正在重试", message: "已重新发起�
           </template>
         </LumaResult>
       </div>
-    </section>
+    </LumaCard>
 
     <div class="tpl-hint-grid">
-      <div v-for="hint in hints" :key="hint.title" class="card tpl-hint-card">
+      <LumaCard variant="default" padding="none" class="tpl-hint-card" v-for="hint in hints" :key="hint.title">
         <span class="icon-tile" data-tone="brand"><LumaIcon :name="hint.icon" /></span>
         <div><b>{{ hint.title }}</b><span>{{ hint.desc }}</span></div>
-      </div>
+      </LumaCard>
     </div>
   </div>
 </template>

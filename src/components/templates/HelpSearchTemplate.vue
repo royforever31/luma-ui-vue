@@ -8,6 +8,7 @@ import LumaEmpty from "@/components/ui/LumaEmpty.vue";
 import LumaTag from "@/components/ui/LumaTag.vue";
 import LumaBadge from "@/components/ui/LumaBadge.vue";
 import { showToast } from "@/composables/toast";
+import LumaCard from "@/components/ui/LumaCard.vue";
 
 interface Article { id: number; title: string; desc: string; category: string; tone: string; icon: string; views: string; }
 const query = ref("");
@@ -53,42 +54,42 @@ function resetSearch() { query.value = ""; category.value = "all"; }
     <section class="tpl-help-hero">
       <div class="tpl-help-search">
         <LumaSearchInput v-model="query" placeholder="搜索文档、功能或问题，例如「上传」「计费」「主色」…" shortcut="" />
-        <div class="tpl-help-hot"><span>热门搜索：</span><button v-for="tag in ['上传', '主色', '计费', 'SSO', '表格']" :key="tag" type="button" class="luma-tag" @click="query = tag; category = 'all'">{{ tag }}</button></div>
+        <div class="tpl-help-hot"><span>热门搜索：</span><LumaTag v-for="tag in ['上传', '主色', '计费', 'SSO', '表格']" :key="tag" class="luma-tag" role="button" tabindex="0" @click="query = tag; category = 'all'">{{ tag }}</LumaTag></div>
       </div>
     </section>
 
     <div class="tpl-help-layout">
       <aside class="tpl-help-side">
-        <div class="card tpl-help-cats">
+        <LumaCard variant="default" padding="none" class="tpl-help-cats">
           <div class="card__title"><LumaIcon name="book-open" />文档分类</div>
-          <button v-for="item in categories" :key="item.key" class="tpl-help-cat" :class="{ 'is-active': category === item.key }" type="button" @click="category = item.key">
+          <LumaButton v-for="item in categories" :key="item.key" variant="ghost" class="tpl-help-cat" :class="{ 'is-active': category === item.key }" @click="category = item.key">
             <LumaIcon :name="item.icon" /><span>{{ item.label }}</span><em>{{ item.count }}</em>
-          </button>
-        </div>
-        <div class="card card--tone" data-tone="brand">
+          </LumaButton>
+        </LumaCard>
+        <LumaCard variant="tone" tone="brand" padding="none">
           <div class="card__title"><LumaIcon name="message" />需要人工帮助？</div>
           <p class="card__desc" style="margin-top:6px">方案顾问会在 10 分钟内响应，团队版支持工作日全天在线支持。</p>
           <LumaButton variant="outline" icon="send" style="margin-top:12px" data-toast-title="已发起咨询" data-toast-message="演示环境：方案顾问会尽快联系你。" data-toast-tone="brand">联系方案顾问</LumaButton>
-        </div>
+        </LumaCard>
       </aside>
 
       <div class="tpl-help-main">
-        <section class="card">
+        <LumaCard variant="default" padding="none">
           <div class="card__head"><div><div class="card__title"><LumaIcon name="file" />{{ query ? `“${query}” 的搜索结果` : "推荐文档" }}</div><p class="card__desc">共 {{ filtered.length }} 篇文档</p></div><LumaButton v-if="query || category !== 'all'" variant="ghost" icon="refresh" @click="resetSearch">重置筛选</LumaButton></div>
           <div v-if="filtered.length" class="tpl-help-articles">
-            <button v-for="article in filtered" :key="article.id" class="tpl-help-article" type="button" @click="showToast({ title: '已打开文档', message: article.title, tone: 'brand' })">
+            <LumaButton v-for="article in filtered" :key="article.id" variant="ghost" class="tpl-help-article" @click="showToast({ title: '已打开文档', message: article.title, tone: 'brand' })">
               <span class="icon-tile" :data-tone="article.tone"><LumaIcon :name="article.icon" /></span>
               <span class="tpl-help-article__body"><span class="tpl-help-article__top"><b>{{ article.title }}</b><em>{{ article.views }} 阅读</em></span><span>{{ article.desc }}</span><LumaTag :tone="article.tone">{{ categories.find((item) => item.key === article.category)?.label }}</LumaTag></span>
               <LumaIcon name="chevron-right" />
-            </button>
+            </LumaButton>
           </div>
           <LumaEmpty v-else icon="search" title="没有找到相关文档" description="换个关键词试试，或联系方案顾问获取帮助。"><LumaButton variant="outline" @click="resetSearch">清空搜索条件</LumaButton></LumaEmpty>
-        </section>
+        </LumaCard>
 
-        <section class="card">
+        <LumaCard variant="default" padding="none">
           <div class="card__head"><div><div class="card__title"><LumaIcon name="help-circle" />常见问题</div><p class="card__desc">点击展开查看详细说明</p></div><LumaBadge tone="green" dot>实时更新</LumaBadge></div>
           <LumaCollapse v-model="activeFaq" :items="faq" bordered />
-        </section>
+        </LumaCard>
       </div>
     </div>
   </div>

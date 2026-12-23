@@ -9,6 +9,8 @@ import LumaSearchInput from "@/components/form/LumaSearchInput.vue";
 import LumaSegmented from "@/components/ui/LumaSegmented.vue";
 import LumaSwitch from "@/components/form/LumaSwitch.vue";
 import { showToast } from "@/composables/toast";
+import LumaIconButton from "@/components/ui/LumaIconButton.vue";
+import LumaCard from "@/components/ui/LumaCard.vue";
 
 const tab = ref("home");
 const query = ref("");
@@ -57,7 +59,7 @@ function quickAction(label: string) { showToast({ title: label, message: "演示
       <div class="tpl-phone__status"><span>9:41</span><span><LumaIcon name="activity" /> 5G <i></i></span></div>
       <header class="tpl-phone__head">
         <div class="brand"><span class="brand-mark brand-mark--sm" aria-hidden="true"><LumaIcon name="sparkles" /></span><span class="brand-word">Luma<small>移动端</small></span></div>
-        <div class="tpl-phone__head-actions"><button class="icon-btn icon-btn--surface" type="button" aria-label="筛选" @click="filterSheet = true"><LumaIcon name="filter" /></button><LumaAvatar name="林" tone="brand" size="sm" solid /></div>
+        <div class="tpl-phone__head-actions"><LumaIconButton icon="filter" label="筛选" surface @click="filterSheet = true" /><LumaAvatar name="林" tone="brand" size="sm" solid /></div>
       </header>
 
       <div class="tpl-phone__content">
@@ -73,7 +75,7 @@ function quickAction(label: string) { showToast({ title: label, message: "演示
             <div><b>4.08</b><span>投产 ROI</span><em>高于均值</em></div>
           </div>
           <div class="tpl-mobile-quick">
-            <button v-for="action in quickActions" :key="action.label" type="button" @click="quickAction(action.label)"><span class="icon-tile" :data-tone="action.tone"><LumaIcon :name="action.icon" /></span><span>{{ action.label }}</span></button>
+            <LumaButton v-for="action in quickActions" :key="action.label" variant="ghost" @click="quickAction(action.label)"><span class="icon-tile" :data-tone="action.tone"><LumaIcon :name="action.icon" /></span><span>{{ action.label }}</span></LumaButton>
           </div>
           <div class="tpl-mobile-section-head"><b>我的任务</b><LumaButton variant="link" @click="tab = 'tasks'">查看全部</LumaButton></div>
           <div class="tpl-mobile-list">
@@ -86,7 +88,7 @@ function quickAction(label: string) { showToast({ title: label, message: "演示
           <LumaSearchInput v-model="query" placeholder="搜索任务…" />
           <div class="tpl-mobile-list" style="margin-top:10px">
             <div v-for="task in filteredTasks" :key="task.id" class="tpl-mobile-task" :class="{ 'is-done': task.status === 'done' }">
-              <button class="tpl-mobile-task__check" type="button" :aria-label="task.status === 'done' ? '标记为未完成' : '标记为已完成'" @click="toggleTask(task)"><LumaIcon :name="task.status === 'done' ? 'check-circle' : 'clock'" /></button>
+              <LumaIconButton class="tpl-mobile-task__check" :icon="task.status === 'done' ? 'check-circle' : 'clock'" :label="task.status === 'done' ? '标记为未完成' : '标记为已完成'" @click="toggleTask(task)" />
               <div><b>{{ task.title }}</b><span>{{ task.desc }} · {{ task.due }}</span></div>
               <LumaBadge :tone="task.tone" dot>{{ task.status === "done" ? "已完成" : "进行中" }}</LumaBadge>
             </div>
@@ -101,16 +103,16 @@ function quickAction(label: string) { showToast({ title: label, message: "演示
         </template>
 
         <template v-else>
-          <div class="card tpl-mobile-profile">
+          <LumaCard variant="default" padding="none" class="tpl-mobile-profile">
             <LumaAvatar name="林" tone="brand" size="lg" solid />
             <div><b>林夏</b><span>投放策略负责人 · 灵犀工作室</span></div>
             <LumaButton variant="outline" icon="settings" @click="quickAction('账号设置')">账号设置</LumaButton>
-          </div>
-          <div class="card tpl-mobile-settings">
+          </LumaCard>
+          <LumaCard variant="default" padding="none" class="tpl-mobile-settings">
             <div class="switch-row"><div><div class="switch-row__title">消息推送</div><div class="switch-row__desc">任务与审核结果实时通知</div></div><LumaSwitch :model-value="true" label="消息推送" /></div>
             <div class="switch-row"><div><div class="switch-row__title">深色模式</div><div class="switch-row__desc">跟随系统或手动切换</div></div><LumaSwitch :model-value="false" label="深色模式" /></div>
             <div class="switch-row"><div><div class="switch-row__title">仅 Wi-Fi 上传</div><div class="switch-row__desc">节省移动网络流量</div></div><LumaSwitch :model-value="true" label="仅 Wi-Fi 上传" /></div>
-          </div>
+          </LumaCard>
           <LumaButton variant="outline" block icon="log-out" style="margin-top:12px" data-toast-title="已退出演示账号" data-toast-message="演示环境：结束当前移动端会话。" data-toast-tone="red">退出登录</LumaButton>
         </template>
       </div>
@@ -119,7 +121,7 @@ function quickAction(label: string) { showToast({ title: label, message: "演示
     </div>
 
     <aside class="tpl-mobile-notes">
-      <div class="card">
+      <LumaCard variant="default" padding="none">
         <div class="card__title"><LumaIcon name="smartphone" />移动端布局说明</div>
         <ul class="tpl-check-list">
           <li><LumaIcon name="check-circle" />390px 手机视口与安全区适配</li>
@@ -128,11 +130,11 @@ function quickAction(label: string) { showToast({ title: label, message: "演示
           <li><LumaIcon name="check-circle" />任务可快速完成，搜索与筛选联动</li>
         </ul>
         <LumaButton variant="outline" icon="sliders" block @click="filterSheet = true">打开底部筛选抽屉</LumaButton>
-      </div>
-      <div class="card card--tone" data-tone="brand">
+      </LumaCard>
+      <LumaCard variant="tone" tone="brand" padding="none">
         <div class="card__title"><LumaIcon name="lightbulb" />移动端设计要点</div>
         <p class="card__desc">移动端优先保证单手操作区、触控目标 ≥ 40px、列表信息不超过三层；复杂筛选放入底部抽屉，主要操作固定在底部。</p>
-      </div>
+      </LumaCard>
     </aside>
 
     <LumaModal v-model:open="filterSheet" title="筛选任务" description="按状态与关键词筛选移动端任务列表。" icon="filter" size="sm">

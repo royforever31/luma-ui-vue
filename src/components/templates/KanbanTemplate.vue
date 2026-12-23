@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, reactive, ref } from "vue";
 import LumaIcon from "@/components/ui/LumaIcon.vue";
+import LumaKanbanBoard from "@/components/ui/LumaKanbanBoard.vue";
 import LumaButton from "@/components/ui/LumaButton.vue";
 import LumaBadge from "@/components/ui/LumaBadge.vue";
 import LumaAvatar from "@/components/ui/LumaAvatar.vue";
@@ -66,6 +67,12 @@ function createCard() {
   modalOpen.value = false;
   showToast({ title: "任务已创建", message: `已添加到「${columns.find((item) => item.key === newCard.column)?.title}」。`, tone: "green" });
 }
+function applyMove(payload: { card: { id: string | number }; column: string }) {
+  const target = cards.value.find((item) => item.id === payload.card.id);
+  if (!target) return;
+  target.column = payload.column;
+  showToast({ title: "卡片已移动", message: `「${target.title}」已移至「${columns.find((item) => item.key === payload.column)?.title}」。`, tone: "brand" });
+}
 function advanceCard(card: KanbanCard) {
   const order = columns.map((item) => item.key);
   const next = order[Math.min(order.length - 1, order.indexOf(card.column) + 1)];
@@ -90,29 +97,19 @@ function advanceCard(card: KanbanCard) {
       <span class="demo__note">拖拽卡片到其他列，或点击卡片右下角箭头推进状态。</span>
     </div>
 
-    <div class="tpl-kanban">
-      <section v-for="column in boardColumns" :key="column.key" class="tpl-kanban-col" :class="{ 'is-dragover': dragOverColumn === column.key }" @dragover.prevent="dragOverColumn = column.key" @dragleave="dragOverColumn = ''" @drop.prevent="drop(column.key)">
-        <header class="tpl-kanban-col__head">
-          <span class="tpl-kanban-col__title"><span class="icon-tile icon-tile--sm" :data-tone="column.tone"><LumaIcon :name="column.icon" /></span><b>{{ column.title }}</b><em>{{ column.cards.length }}</em></span>
-          <LumaIconButton icon="plus" label="在此列新建任务" @click="openModal(column.key)" />
-        </header>
-        <div class="tpl-kanban-col__body">
-          <article v-for="card in column.cards" :key="card.id" class="tpl-kanban-card" draggable="true" @dragstart="startDrag(card.id, $event)" @dragend="draggingId = null; dragOverColumn = ''">
-            <div class="tpl-kanban-card__top"><LumaBadge :tone="card.tone" dot>{{ card.tag }}</LumaBadge><LumaBadge :tone="card.priorityTone">{{ card.priority }}</LumaBadge></div>
-            <b class="tpl-kanban-card__title">{{ card.title }}</b>
-            <p>{{ card.desc }}</p>
-            <div class="tpl-kanban-card__foot">
-              <span class="owner-cell"><LumaAvatar :name="card.avatar" :tone="card.ownerTone" size="sm" />{{ card.owner }}</span>
-              <span class="tpl-kanban-card__due"><LumaIcon name="calendar" />{{ card.due }}</span>
-              <button v-if="card.column !== 'done'" class="icon-btn icon-btn--sm" type="button" aria-label="推进到下一列" @click="advanceCard(card)"><LumaIcon name="arrow-right" /></button>
-              <LumaIcon v-else name="check-circle" class="tpl-kanban-card__done" />
-            </div>
-          </article>
-          <div v-if="!column.cards.length" class="tpl-kanban-empty"><LumaIcon name="box" /><span>暂无任务</span></div>
+        <LumaKanbanBoard :columns="columns" :cards="filteredCards" aria-label="内容协作看板" @move="applyMove" @add="openModal">
+      <template #card="{ card }">
+        <div class="tpl-kanban-card__top"><LumaBadge :tone="card.tone" dot>{{ card.tag }}</LumaBadge><LumaBadge :tone="card.priorityTone">{{ card.priority }}</LumaBadge></div>
+        <b class="tpl-kanban-card__title">{{ card.title }}</b>
+        <p>{{ card.desc }}</p>
+        <div class="tpl-kanban-card__foot">
+          <span class="owner-cell"><LumaAvatar :name="card.avatar" :tone="card.ownerTone" size="sm" />{{ card.owner }}</span>
+          <span class="tpl-kanban-card__due"><LumaIcon name="calendar" />{{ card.due }}</span>
+          <LumaIconButton v-if="card.column !== 'done'" icon="arrow-right" label="推进到下一列" class="icon-btn--sm" @click="advanceCard(card as KanbanCard)" />
+          <LumaIcon v-else name="check-circle" class="tpl-kanban-card__done" />
         </div>
-        <button class="tpl-kanban-add" type="button" @click="openModal(column.key)"><LumaIcon name="plus" />添加任务</button>
-      </section>
-    </div>
+      </template>
+    </LumaKanbanBoard>
 
     <LumaModal v-model:open="modalOpen" title="新建任务" description="填写任务信息并选择所在列，创建后可拖拽调整状态。" icon="kanban" size="sm">
       <div class="field"><label class="field__label" for="kanban-title"><span class="field__label-text">任务标题<span class="field__req">*</span></span></label><LumaInput id="kanban-title" v-model="newCard.title" placeholder="例如：夏日气泡水 · 详情页设计" clearable /></div>

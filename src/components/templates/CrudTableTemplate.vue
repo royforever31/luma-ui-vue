@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, reactive, ref } from "vue";
 import LumaIcon from "@/components/ui/LumaIcon.vue";
+import LumaTableFilterBar from "@/components/ui/LumaTableFilterBar.vue";
 import LumaButton from "@/components/ui/LumaButton.vue";
 import LumaBadge from "@/components/ui/LumaBadge.vue";
 import LumaAvatar from "@/components/ui/LumaAvatar.vue";
@@ -12,6 +13,8 @@ import LumaDateRange from "@/components/form/LumaDateRange.vue";
 import LumaDataTable, { type DataColumn, type DataRow } from "@/components/data/LumaDataTable.vue";
 import { showToast } from "@/composables/toast";
 import { clickOutside } from "@/directives/clickOutside";
+import LumaCard from "@/components/ui/LumaCard.vue";
+import LumaTag from "@/components/ui/LumaTag.vue";
 
 const search = ref("");
 const status = ref("all");
@@ -106,39 +109,21 @@ function toggleColumn(key: string) {
       </div>
     </header>
 
-    <section class="card tpl-crud-card">
-      <div class="tpl-crud-filter">
-        <div class="tpl-filter-grid">
-          <div class="field">
-            <LumaSearchInput v-model="search" placeholder="搜索计划…" />
-          </div>
-          <div class="field">
-            <LumaSelect v-model="status" :options="statusOptions" aria-label="投放状态" />
-          </div>
-          <div class="field">
-            <LumaSelect v-model="region" :options="regionOptions" aria-label="投放地区" />
-          </div>
-          <div class="field">
-            <LumaDateRange v-model="dateRange" aria-label="投放周期" />
-          </div>
-          <div class="tpl-filter-actions">
-            <LumaButton icon="filter" @click="applyFilters">查询</LumaButton>
-            <LumaButton variant="ghost" @click="resetFilters">重置</LumaButton>
-            <span class="tpl-filter-actions__divider" aria-hidden="true"></span>
-            <div ref="colMenu" v-click-outside="() => (colMenuOpen = false)" class="dropdown dropdown--end luma-table-cols" :class="{ 'is-open': colMenuOpen }">
-              <LumaIconButton icon="sliders" label="列设置" tooltip="列设置" surface :aria-expanded="colMenuOpen ? 'true' : 'false'" @click="colMenuOpen = !colMenuOpen" />
-              <div v-show="colMenuOpen" class="menu menu--sm luma-table-cols__menu" role="menu">
-                <div class="menu__label">显示列</div>
-                <label v-for="column in columns" :key="column.key" class="luma-table-cols__item">
-                  <input type="checkbox" :checked="!hiddenColumns.includes(column.key)" @change="toggleColumn(column.key)">
-                  <span>{{ column.label }}</span>
-                </label>
-              </div>
-            </div>
-            <LumaIconButton icon="refresh" label="刷新数据" tooltip="刷新数据" surface :disabled="loading" @click="refresh" />
-          </div>
+    <LumaCard variant="default" padding="none" class="tpl-crud-card">
+      <LumaTableFilterBar :columns="columns" :hidden-keys="hiddenColumns" :loading="loading" @query="applyFilters" @reset="resetFilters" @refresh="refresh" @toggle-column="toggleColumn">
+        <div class="field">
+          <LumaSearchInput v-model="search" placeholder="搜索计划…" />
         </div>
-      </div>
+        <div class="field">
+          <LumaSelect v-model="status" :options="statusOptions" aria-label="投放状态" />
+        </div>
+        <div class="field">
+          <LumaSelect v-model="region" :options="regionOptions" aria-label="投放地区" />
+        </div>
+        <div class="field">
+          <LumaDateRange v-model="dateRange" aria-label="投放周期" />
+        </div>
+      </LumaTableFilterBar>
       <LumaDataTable
         v-model:page-size="pageSize"
         :columns="columns"
@@ -163,7 +148,7 @@ function toggleColumn(key: string) {
             <div><span class="cell-title">{{ row.name }}</span><span class="cell-sub">{{ row.code }} · {{ row.channel }}</span></div>
           </div>
         </template>
-        <template #cell-channel="{ row }"><span class="tag">{{ row.channel }}</span></template>
+        <template #cell-channel="{ row }"><LumaTag >{{ row.channel }}</LumaTag></template>
         <template #cell-region="{ row }">{{ row.regionLabel }}</template>
         <template #cell-status="{ row }"><LumaBadge :tone="String(row.statusTone)" dot>{{ row.statusLabel }}</LumaBadge></template>
         <template #cell-budget="{ row }"><span class="cell-num">{{ row.budget }}</span></template>
@@ -190,6 +175,6 @@ function toggleColumn(key: string) {
           <LumaButton variant="outline" icon="download" data-toast-title="已导出选中项" data-toast-message="已将选中的计划导出为表格。" data-toast-tone="green">导出选中</LumaButton>
         </template>
       </LumaDataTable>
-    </section>
+    </LumaCard>
   </div>
 </template>

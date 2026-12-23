@@ -11,6 +11,8 @@ import LumaKpiExt from "@/components/data/LumaKpiExt.vue";
 import LumaProgress from "@/components/feedback/LumaProgress.vue";
 import LumaDataTable, { type DataColumn, type DataRow } from "@/components/data/LumaDataTable.vue";
 import { showToast } from "@/composables/toast";
+import LumaCard from "@/components/ui/LumaCard.vue";
+import LumaTag from "@/components/ui/LumaTag.vue";
 
 const dateRange = ref({ start: "2025-05-18", end: "2025-05-24" });
 const granularity = ref("day");
@@ -63,7 +65,7 @@ function exportReport() { showToast({ title: "报表导出中", message: "正在
       </div>
     </header>
 
-    <section class="card tpl-analytics-filter">
+    <LumaCard variant="default" padding="none" class="tpl-analytics-filter">
       <div class="tpl-analytics-filter__group">
         <div class="field"><span class="field__label">统计周期</span><LumaDateRange v-model="dateRange" aria-label="统计周期" /></div>
         <div class="field"><span class="field__label">统计粒度</span><LumaSegmented v-model="granularity" :options="granularityOptions" aria-label="统计粒度" /></div>
@@ -72,14 +74,14 @@ function exportReport() { showToast({ title: "报表导出中", message: "正在
         <LumaBadge tone="green" dot>数据更新于 2 分钟前</LumaBadge>
         <span class="demo__note">对比周期：上一周期（近 7 天）</span>
       </div>
-    </section>
+    </LumaCard>
 
     <div class="tpl-kpi-grid">
       <LumaKpiCard v-for="item in kpis" :key="item.label" v-bind="item" />
     </div>
 
     <div class="tpl-analytics-grid">
-      <section class="card dash-panel">
+      <LumaCard variant="default" padding="none" class="dash-panel">
         <div class="card__head">
           <div>
             <div class="card__title"><LumaIcon name="chart" />成交与消耗趋势</div>
@@ -103,9 +105,9 @@ function exportReport() { showToast({ title: "报表导出中", message: "正在
           <div class="dash-chart__y" aria-hidden="true"><span>8k</span><span>6k</span><span>4k</span><span>2k</span><span>0</span></div>
         </div>
         <div class="dash-chart__x" aria-hidden="true"><span>05-18</span><span>05-19</span><span>05-20</span><span>05-21</span><span>05-22</span><span>05-23</span><span>05-24</span></div>
-      </section>
+      </LumaCard>
 
-      <section class="card dash-panel">
+      <LumaCard variant="default" padding="none" class="dash-panel">
         <div class="card__head">
           <div><div class="card__title"><LumaIcon name="pie" />渠道构成</div><p class="card__desc">按成交金额占比</p></div>
           <LumaBadge tone="blue" dot>实时</LumaBadge>
@@ -129,9 +131,9 @@ function exportReport() { showToast({ title: "报表导出中", message: "正在
             <div v-for="channel in channels" :key="channel.name" class="donut-legend__item"><i :style="{ background: channel.color }"></i>{{ channel.name }}<span>{{ channel.value }}%</span><b>{{ channel.amount }}</b></div>
           </div>
         </div>
-      </section>
+      </LumaCard>
 
-      <section class="card dash-panel tpl-analytics-wide">
+      <LumaCard variant="default" padding="none" class="dash-panel tpl-analytics-wide">
         <div class="card__head">
           <div><div class="card__title"><LumaIcon name="target" />目标与预算进度</div><p class="card__desc">本周目标达成与预算消耗</p></div>
           <LumaButton variant="link" icon-right="arrow-right" data-toast-title="查看目标详情" data-toast-message="演示环境：打开本周目标拆解。" data-toast-tone="brand">查看目标</LumaButton>
@@ -141,15 +143,15 @@ function exportReport() { showToast({ title: "报表导出中", message: "正在
           <LumaKpiExt kind="spark" tone="blue" label="近 7 天净成交" value="¥36,820" sub="+12.4%" icon="trending-up" bottom-left="较上周 +¥4,062" delta="12.4%" />
           <LumaKpiExt kind="bars" tone="gold" label="预算使用" value="72%" sub="剩余 ¥8.4k" icon="wallet" bottom-left="按日匀速消耗" bottom-right="日均 ¥2.8k" />
         </div>
-      </section>
+      </LumaCard>
     </div>
 
-    <section class="card tpl-campaign-table">
+    <LumaCard variant="default" padding="none" class="tpl-campaign-table">
       <LumaDataTable :columns="campaignColumns" :rows="campaigns" title="素材表现排行" subtitle="按 ROI 排序 · 展示消耗进度" :searchable="false" sortable expandable>
         <template #cell-name="{ row }">
           <div class="cell-main"><span class="thumb" :data-tone="String(row.tone)"><LumaIcon name="image" /></span><div><span class="cell-title">{{ row.name }}</span><span class="cell-sub">进行中 · 目标 ROI 4.0</span></div></div>
         </template>
-        <template #cell-channel="{ row }"><span class="tag">{{ row.channel }}</span></template>
+        <template #cell-channel="{ row }"><LumaTag >{{ row.channel }}</LumaTag></template>
         <template #cell-cost="{ row }"><span class="cell-num">{{ row.cost }}</span></template>
         <template #cell-roi="{ row }"><span class="cell-num" style="color:var(--brand-deep);font-weight:650">{{ row.roi }}</span></template>
         <template #cell-progress="{ row }"><LumaProgress :value="Number(row.progress)" :tone="String(row.tone)" small /></template>
@@ -164,6 +166,6 @@ function exportReport() { showToast({ title: "报表导出中", message: "正在
           </div>
         </template>
       </LumaDataTable>
-    </section>
+    </LumaCard>
   </div>
 </template>

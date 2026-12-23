@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, reactive, ref } from "vue";
 import LumaIcon from "@/components/ui/LumaIcon.vue";
+import LumaOtpInput from "@/components/form/LumaOtpInput.vue";
 import LumaButton from "@/components/ui/LumaButton.vue";
 import LumaSegmented from "@/components/ui/LumaSegmented.vue";
 import LumaInput from "@/components/form/LumaInput.vue";
@@ -9,6 +10,7 @@ import LumaForm from "@/components/form/LumaForm.vue";
 import LumaFormItem from "@/components/form/LumaFormItem.vue";
 import type { FormRule } from "@/components/form/formContext";
 import { showToast } from "@/composables/toast";
+import LumaCard from "@/components/ui/LumaCard.vue";
 
 const mode = ref("login");
 const modes = [
@@ -44,6 +46,7 @@ const loginRef = ref<InstanceType<typeof LumaForm> | null>(null);
 const registerRef = ref<InstanceType<typeof LumaForm> | null>(null);
 const forgotRef = ref<InstanceType<typeof LumaForm> | null>(null);
 const otpValue = computed(() => otp.value.join(""));
+function setOtp(value: string) { otp.value = Array.from({ length: 6 }, (_, index) => value[index] || ""); }
 
 function submitLogin() {
   if (!loginRef.value?.validate()) return;
@@ -102,7 +105,7 @@ function sso(provider: string) { showToast({ title: `${provider} 登录`, messag
     </div>
 
     <div class="tpl-auth-advanced__panel">
-      <div class="card tpl-auth-card">
+      <LumaCard variant="default" padding="none" class="tpl-auth-card">
         <div class="tpl-auth-card__head"><span class="brand-mark brand-mark--sm" aria-hidden="true"><LumaIcon name="sparkles" /></span><div><b>欢迎来到 Luma</b><span>选择一种方式继续使用工作台</span></div></div>
         <LumaSegmented v-model="mode" :options="modes" fill aria-label="账号操作" class="tpl-auth-mode" />
 
@@ -149,14 +152,12 @@ function sso(provider: string) { showToast({ title: `${provider} 登录`, messag
 
         <template v-else>
           <div class="tpl-otp-head"><b>输入 6 位验证码</b><span>验证码已发送至 {{ register.email || "你的工作邮箱" }}</span></div>
-          <div class="tpl-otp-row">
-            <input v-for="(digit, index) in otp" :key="index" :ref="(el) => { if (el) otpRefs[index] = el as HTMLInputElement; }" class="input tpl-otp-input" type="text" inputmode="numeric" maxlength="1" :value="digit" :aria-label="`验证码第 ${index + 1} 位`" @input="onOtpInput(index, $event)" @keydown="onOtpKeydown(index, $event)">
-          </div>
+          <LumaOtpInput :model-value="otpValue" :length="6" label="验证码" @update:model-value="setOtp" />
           <div class="tpl-otp-actions"><span>没有收到？</span><LumaButton variant="link" :disabled="countdown > 0" @click="resend">{{ countdown > 0 ? `${countdown}s 后重新发送` : "重新发送验证码" }}</LumaButton></div>
           <LumaButton block icon="check" @click="submitOtp">验证并继续</LumaButton>
           <p class="auth-foot"><LumaButton variant="link" @click="mode = 'login'">返回登录</LumaButton></p>
         </template>
-      </div>
+      </LumaCard>
     </div>
 
   </div>

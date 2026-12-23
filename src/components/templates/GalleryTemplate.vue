@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import LumaCheckbox from "@/components/form/LumaCheckbox.vue";
 import { computed, ref } from "vue";
 import LumaIcon from "@/components/ui/LumaIcon.vue";
 import LumaButton from "@/components/ui/LumaButton.vue";
@@ -12,6 +13,7 @@ import LumaModal from "@/components/overlay/LumaModal.vue";
 import LumaImagePreview, { type PreviewImage } from "@/components/overlay/LumaImagePreview.vue";
 import LumaUploadGallery, { type GalleryUploadItem } from "@/components/form/LumaUploadGallery.vue";
 import { showToast } from "@/composables/toast";
+import LumaCard from "@/components/ui/LumaCard.vue";
 
 interface MediaItem { id: number; title: string; code: string; tag: string; channel: string; ratio: string; background: string; src?: string; selected: boolean; liked: boolean; }
 const view = ref("grid");
@@ -79,7 +81,7 @@ function removeSelected() {
       </div>
     </header>
 
-    <section class="card tpl-gallery-toolbar">
+    <LumaCard variant="default" padding="none" class="tpl-gallery-toolbar">
       <div class="tpl-gallery-toolbar__left">
         <LumaSearchInput v-model="query" placeholder="搜索素材名称、编号或渠道…" />
         <LumaSegmented v-model="filter" :options="filterOptions" aria-label="素材筛选" />
@@ -88,7 +90,7 @@ function removeSelected() {
         <LumaSegmented v-model="view" :options="viewOptions" aria-label="视图切换" />
         <LumaIconButton icon="check-circle" label="全选当前" surface @click="toggleSelectAll" />
       </div>
-    </section>
+    </LumaCard>
 
     <div v-if="selectedItems.length" class="luma-table__batch tpl-gallery-batch">
       <span>已选 <b>{{ selectedItems.length }}</b> 个素材</span>
@@ -103,8 +105,8 @@ function removeSelected() {
       <article v-for="item in filtered" :key="item.id" class="tpl-media-card" :class="{ 'is-selected': item.selected }">
         <div class="tpl-media-card__thumb" :style="item.src ? { backgroundImage: `url(${item.src})`, backgroundSize: 'cover', backgroundPosition: 'center' } : { background: item.background }">
           <span class="tpl-media-card__ratio">{{ item.ratio }}</span>
-          <label class="tpl-media-card__check"><input type="checkbox" :checked="item.selected" :aria-label="`选择 ${item.title}`" @change="item.selected = ($event.target as HTMLInputElement).checked"><span><LumaIcon name="check" /></span></label>
-          <button class="tpl-media-card__like" type="button" :aria-label="item.liked ? '取消收藏' : '收藏'" :aria-pressed="item.liked ? 'true' : 'false'" @click="item.liked = !item.liked"><LumaIcon :name="item.liked ? 'heart' : 'star'" /></button>
+          <LumaCheckbox class="tpl-media-card__check" :model-value="item.selected" :label="`选择 ${item.title}`" @update:model-value="item.selected = $event" />
+          <LumaIconButton class="tpl-media-card__like" :icon="item.liked ? 'heart' : 'star'" :label="item.liked ? '取消收藏' : '收藏'" :aria-pressed="item.liked ? 'true' : 'false'" @click="item.liked = !item.liked" />
           <div class="tpl-media-card__overlay">
             <LumaIconButton icon="eye" label="预览素材" @click="preview(item)" />
             <LumaIconButton icon="download" label="下载素材" @click="showToast({ title: '开始下载', message: item.title, tone: 'brand' })" />
@@ -116,12 +118,12 @@ function removeSelected() {
         </div>
       </article>
     </section>
-    <div v-else class="card tpl-gallery-empty">
+    <LumaCard variant="default" padding="none" class="tpl-gallery-empty" v-else>
       <LumaEmpty icon="image" title="没有找到素材" description="调整筛选条件或尝试上传新的图片素材。">
         <LumaButton variant="outline" @click="query = ''; filter = 'all'">重置筛选</LumaButton>
         <LumaButton icon="upload" @click="uploadOpen = true">上传图片</LumaButton>
       </LumaEmpty>
-    </div>
+    </LumaCard>
 
     <LumaModal v-model:open="uploadOpen" title="上传图片素材" description="支持多图上传、进度展示、失败重试与预览。" icon="image">
       <LumaUploadGallery v-model="uploads" :max="8" @preview="preview({ id: 0, title: $event.name, code: '', tag: '图片', channel: '', ratio: '', background: $event.background || 'var(--grad-brand)', selected: false, liked: false })" />

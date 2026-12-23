@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, reactive, ref } from "vue";
 import LumaIcon from "@/components/ui/LumaIcon.vue";
+import LumaCalendar from "@/components/ui/LumaCalendar.vue";
 import LumaButton from "@/components/ui/LumaButton.vue";
 import LumaIconButton from "@/components/ui/LumaIconButton.vue";
 import LumaBadge from "@/components/ui/LumaBadge.vue";
@@ -9,6 +10,7 @@ import LumaInput from "@/components/form/LumaInput.vue";
 import LumaTimePicker from "@/components/form/LumaTimePicker.vue";
 import LumaSelect from "@/components/form/LumaSelect.vue";
 import { showToast } from "@/composables/toast";
+import LumaCard from "@/components/ui/LumaCard.vue";
 
 interface CalendarEvent { id: number; date: string; title: string; time: string; channel: string; tone: string; }
 const today = "2025-05-24";
@@ -35,6 +37,7 @@ const toneOptions = [
 function pad2(n: number) { return n < 10 ? `0${n}` : String(n); }
 function iso(y: number, m: number, d: number) { return `${y}-${pad2(m + 1)}-${pad2(d)}`; }
 const title = computed(() => `${cursor.value.getFullYear()} 年 ${cursor.value.getMonth() + 1} 月`);
+const monthKey = computed(() => `${cursor.value.getFullYear()}-${pad2(cursor.value.getMonth() + 1)}`);
 const cells = computed(() => {
   const y = cursor.value.getFullYear(), m = cursor.value.getMonth();
   const firstDow = (new Date(y, m, 1).getDay() + 6) % 7;
@@ -79,7 +82,7 @@ function createEvent() {
     </header>
 
     <section class="tpl-calendar-layout">
-      <div class="card tpl-calendar-card">
+      <LumaCard variant="default" padding="none" class="tpl-calendar-card">
         <div class="tpl-calendar-head">
           <div><b>{{ title }}</b><span>共 {{ events.length }} 条排期</span></div>
           <div class="tpl-calendar-nav">
@@ -87,29 +90,10 @@ function createEvent() {
             <LumaIconButton icon="chevron-right" label="下个月" surface @click="move(1)" />
           </div>
         </div>
-        <div class="tpl-calendar-grid">
-          <span v-for="dow in ['周一', '周二', '周三', '周四', '周五', '周六', '周日']" :key="dow" class="tpl-calendar-dow">{{ dow }}</span>
-          <button
-            v-for="cell in cells"
-            :key="cell.key"
-            class="tpl-calendar-cell"
-            :class="{ 'is-muted': cell.muted, 'is-today': cell.iso === today, 'is-selected': cell.iso === selectedDate }"
-            type="button"
-            :disabled="cell.muted"
-            :aria-pressed="cell.iso === selectedDate ? 'true' : 'false'"
-            @click="pick(cell)"
-          >
-            <span class="tpl-calendar-day">{{ cell.day }}</span>
-            <span v-if="cell.iso && eventsFor(cell.iso).length" class="tpl-calendar-events">
-              <i v-for="event in eventsFor(cell.iso).slice(0, 2)" :key="event.id" :data-tone="event.tone"></i>
-              <em v-if="eventsFor(cell.iso).length > 2">+{{ eventsFor(cell.iso).length - 2 }}</em>
-            </span>
-            <span v-if="cell.iso && eventsFor(cell.iso).length" class="tpl-calendar-mobile-dot" :data-tone="eventsFor(cell.iso)[0].tone"></span>
-          </button>
-        </div>
-      </div>
+        <LumaCalendar v-model="selectedDate" :month="monthKey" :events="events" today="2025-05-24" />
+      </LumaCard>
 
-      <aside class="card tpl-agenda">
+      <LumaCard variant="default" padding="none" class="tpl-agenda">
         <div class="tpl-agenda__head">
           <div><b>{{ selectedDate }}</b><span>当日 {{ selectedEvents.length }} 条排期</span></div>
           <LumaButton variant="outline" icon="plus" @click="openModal">添加</LumaButton>
@@ -130,7 +114,7 @@ function createEvent() {
         <div class="tpl-agenda__legend">
           <span><i data-tone="brand"></i>品牌</span><span><i data-tone="blue"></i>信息</span><span><i data-tone="gold"></i>高亮</span><span><i data-tone="pink"></i>创意</span>
         </div>
-      </aside>
+      </LumaCard>
     </section>
 
     <LumaModal v-model:open="modalOpen" title="新建发布日程" description="为选中的日期安排一条内容发布计划。" icon="calendar" size="sm">

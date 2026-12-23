@@ -125,11 +125,11 @@ const summaryItems = [
     </LumaResult>
 
     <template v-else>
-      <section class="card tpl-wizard-steps">
+      <LumaCard variant="default" padding="none" class="tpl-wizard-steps">
         <LumaSteps :steps="steps" clickable aria-label="创建活动步骤" @step-click="onStepClick" />
-      </section>
+      </LumaCard>
 
-      <section class="card tpl-wizard-card">
+      <LumaCard variant="default" padding="none" class="tpl-wizard-card">
         <LumaForm v-if="step === 0" ref="formRef" :model="model" :rules="rules" layout="vertical" aria-label="基础信息">
           <div class="tpl-form-grid">
             <LumaFormItem prop="name" label="活动名称" required hint="建议包含产品名与活动目标">
@@ -162,11 +162,11 @@ const summaryItems = [
           <div class="field">
             <span class="field__label">投放渠道</span>
             <div class="tpl-channel-grid">
-              <label v-for="channel in channelOptions" :key="channel.key" class="tpl-channel-card" :class="{ 'is-active': model.channels.includes(channel.key) }">
-                <input type="checkbox" :checked="model.channels.includes(channel.key)" @change="toggleChannel(channel.key)">
+              <div v-for="channel in channelOptions" :key="channel.key" class="tpl-channel-card" :class="{ 'is-active': model.channels.includes(channel.key) }" role="checkbox" :aria-checked="model.channels.includes(channel.key) ? 'true' : 'false'" tabindex="0" @click="toggleChannel(channel.key)" @keydown.space.prevent="toggleChannel(channel.key)">
+                <LumaCheckbox :model-value="model.channels.includes(channel.key)" :label="channel.label" @update:model-value="toggleChannel(channel.key)" @click.stop />
                 <LumaIcon :name="channel.icon" />
                 <span>{{ channel.label }}</span>
-              </label>
+              </div>
             </div>
           </div>
           <div class="tpl-switch-row">
@@ -193,7 +193,7 @@ const summaryItems = [
           <LumaButton v-if="step < 2" icon-right="arrow-right" @click="next">下一步</LumaButton>
           <LumaButton v-else icon="send" @click="next">确认创建</LumaButton>
         </div>
-      </section>
+      </LumaCard>
     </template>
   </div>
 </template>

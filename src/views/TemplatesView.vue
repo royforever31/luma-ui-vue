@@ -3,6 +3,7 @@ import { computed, ref, watch } from "vue";
 import { useRoute } from "vue-router";
 import LumaIcon from "@/components/ui/LumaIcon.vue";
 import LumaButton from "@/components/ui/LumaButton.vue";
+import LumaCard from "@/components/ui/LumaCard.vue";
 import LumaSegmented from "@/components/ui/LumaSegmented.vue";
 import LumaSearchInput from "@/components/form/LumaSearchInput.vue";
 import BrowserFrame from "@/components/layout/BrowserFrame.vue";
@@ -85,27 +86,27 @@ function selectTemplate(key: string) {
         </section>
 
         <div class="tpl-browser-layout">
-          <aside class="card tpl-browser-side">
+          <LumaCard variant="default" padding="none" class="tpl-browser-side">
             <LumaSearchInput v-model="keyword" placeholder="搜索模板…" />
             <div v-for="group in filteredGroups" :key="group.group" class="tpl-browser-group">
               <div class="tpl-browser-group__label">{{ group.group }}</div>
-              <button
+              <LumaButton
                 v-for="item in group.items"
                 :key="item.key"
+                variant="ghost"
                 class="tpl-browser-item"
                 :class="{ 'is-active': item.key === activeKey }"
-                type="button"
                 @click="selectTemplate(item.key)"
               >
                 <span class="icon-tile icon-tile--sm" :data-tone="item.key === activeKey ? 'brand' : 'neutral'"><LumaIcon :name="item.icon" /></span>
                 <span><b>{{ item.title }}</b><small>{{ item.desc }}</small></span>
-              </button>
+              </LumaButton>
             </div>
             <p v-if="!filteredGroups.length" class="demo__note" style="padding:12px 4px">没有匹配的模板，试试其他关键词。</p>
-          </aside>
+          </LumaCard>
 
           <div class="tpl-browser-main">
-            <div class="card tpl-browser-toolbar">
+            <LumaCard variant="default" padding="none" class="tpl-browser-toolbar">
               <div class="tpl-browser-toolbar__title">
                 <span class="icon-tile" data-tone="brand"><LumaIcon :name="active.icon" /></span>
                 <div><b>{{ active.title }}</b><span>{{ active.desc }}</span></div>
@@ -115,7 +116,7 @@ function selectTemplate(key: string) {
                 <LumaSegmented v-model="density" :options="densityOptions" aria-label="预览密度" />
                 <AppearanceMenu />
               </div>
-            </div>
+            </LumaCard>
 
             <BrowserFrame :url="frameUrl" :size-label="sizeLabel" :aria-label="`${active.title} 预览`">
               <div class="tpl-viewport" :class="[`is-${viewport}`, { 'is-compact': density === 'compact' }, `template-${active.key}`]">

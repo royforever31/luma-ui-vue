@@ -9,6 +9,7 @@ import LumaEmpty from "@/components/ui/LumaEmpty.vue";
 import LumaTag from "@/components/ui/LumaTag.vue";
 import LumaStatusDot from "@/components/ui/LumaStatusDot.vue";
 import { showToast } from "@/composables/toast";
+import LumaCard from "@/components/ui/LumaCard.vue";
 
 interface NoticeItem { id: number; title: string; desc: string; time: string; type: "system" | "task" | "mention"; tone: string; icon: string; read: boolean; }
 const filter = ref("all");
@@ -74,13 +75,13 @@ function typeLabel(type: string) { return typeLabels[type] || "通知"; }
     </div>
 
     <section class="tpl-notice-layout">
-      <div class="card tpl-notice-list-card">
+      <LumaCard variant="default" padding="none" class="tpl-notice-list-card">
         <div class="tpl-notice-toolbar">
           <LumaSearchInput v-model="query" placeholder="搜索通知标题或内容…" />
           <LumaSegmented v-model="filter" :options="filterOptions" aria-label="通知筛选" />
         </div>
         <div class="tpl-notice-list">
-          <button v-for="item in filtered" :key="item.id" class="tpl-notice-item" :class="{ 'is-unread': !item.read, 'is-selected': selectedId === item.id }" type="button" @click="openItem(item)">
+          <LumaButton v-for="item in filtered" :key="item.id" variant="ghost" class="tpl-notice-item" :class="{ 'is-unread': !item.read, 'is-selected': selectedId === item.id }" @click="openItem(item)">
             <span class="tpl-notice-item__icon" :data-tone="item.tone"><LumaIcon :name="item.icon" /></span>
             <span class="tpl-notice-item__body">
               <span class="tpl-notice-item__top"><b>{{ item.title }}</b><time>{{ item.time }}</time></span>
@@ -88,14 +89,14 @@ function typeLabel(type: string) { return typeLabels[type] || "通知"; }
               <span class="tpl-notice-item__meta"><LumaTag :tone="item.tone" class="luma-tag">{{ typeLabel(item.type) }}</LumaTag><LumaStatusDot :tone="item.read ? 'neutral' : 'brand'" :label="item.read ? '已读' : '未读'" /></span>
             </span>
             <span class="tpl-notice-item__close" role="button" tabindex="0" aria-label="删除通知" @click.stop="removeItem(item.id)"><LumaIcon name="x" /></span>
-          </button>
+          </LumaButton>
           <LumaEmpty v-if="!filtered.length" icon="bell" title="没有匹配的通知" description="试试切换筛选条件或清空搜索关键词。" compact>
             <LumaButton variant="outline" @click="query = ''; filter = 'all'">重置筛选</LumaButton>
           </LumaEmpty>
         </div>
-      </div>
+      </LumaCard>
 
-      <aside class="card tpl-notice-detail">
+      <LumaCard variant="default" padding="none" class="tpl-notice-detail">
         <template v-if="selected">
           <div class="tpl-notice-detail__head">
             <span class="icon-tile" :data-tone="selected.tone"><LumaIcon :name="selected.icon" /></span>
@@ -116,7 +117,7 @@ function typeLabel(type: string) { return typeLabels[type] || "通知"; }
           </div>
         </template>
         <LumaEmpty v-else icon="mail" title="选择一条通知查看详情" description="左侧列表会展示通知摘要，点击任意一条查看完整内容。" />
-      </aside>
+      </LumaCard>
     </section>
   </div>
 </template>

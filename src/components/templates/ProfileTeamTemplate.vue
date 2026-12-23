@@ -17,6 +17,7 @@ import LumaDataTable, { type DataColumn, type DataRow } from "@/components/data/
 import LumaProgress from "@/components/feedback/LumaProgress.vue";
 import type { FormRule } from "@/components/form/formContext";
 import { showToast } from "@/composables/toast";
+import LumaCard from "@/components/ui/LumaCard.vue";
 
 const tab = ref("profile");
 const tabs = [
@@ -156,7 +157,7 @@ const permissionRows: DataRow[] = [
       </div>
     </header>
 
-    <section class="card tpl-settings-shell tpl-acct-shell">
+    <LumaCard variant="default" padding="none" class="tpl-settings-shell tpl-acct-shell">
       <LumaTabs v-model="tab" :options="tabs" aria-label="设置分区" />
       <div class="tpl-settings-body tpl-acct-body">
         <!-- 个人资料 -->
@@ -166,7 +167,7 @@ const permissionRows: DataRow[] = [
             <LumaButton icon="check" @click="saveProfile">保存更改</LumaButton>
           </div>
           <div class="tpl-profile-grid tpl-acct-profile-grid">
-            <section class="card tpl-profile-card tpl-acct-identity">
+            <LumaCard variant="default" padding="none" class="tpl-profile-card tpl-acct-identity">
               <LumaAvatarUpload v-model="avatarUrl" label="个人头像" hint="支持 JPG / PNG，建议 1:1，≤ 2 MB" />
               <div class="tpl-acct-divider"></div>
               <span class="tpl-acct-member-chip"><LumaIcon name="sparkles" />团队版成员 · 10 人席位</span>
@@ -174,8 +175,8 @@ const permissionRows: DataRow[] = [
               <div v-for="item in summaryItems" :key="item.label" class="tpl-acct-info-row">
                 <span>{{ item.label }}</span><b>{{ item.value }}</b>
               </div>
-            </section>
-            <section class="card tpl-acct-form-card">
+            </LumaCard>
+            <LumaCard variant="default" padding="none" class="tpl-acct-form-card">
               <div class="tpl-acct-card-head">
                 <div><div class="card__title"><LumaIcon name="edit" />基本资料</div><p class="card__desc">修改后会实时同步到团队成员与评论区。</p></div>
               </div>
@@ -189,7 +190,7 @@ const permissionRows: DataRow[] = [
                 <div class="tpl-acct-note"><LumaIcon name="info" />个人资料仅对工作区成员可见；如需隐藏在线状态，请前往偏好设置。</div>
                 <div class="tpl-form-actions"><LumaButton variant="ghost">取消</LumaButton><LumaButton icon="check" @click="saveProfile">保存更改</LumaButton></div>
               </LumaForm>
-            </section>
+            </LumaCard>
           </div>
         </template>
 
@@ -210,13 +211,13 @@ const permissionRows: DataRow[] = [
               <span class="tpl-row-actions"><LumaIconButton icon="edit" label="编辑成员" /><LumaIconButton v-if="row.id !== 'm1'" icon="trash" label="移除成员" @click="removeMember" /></span>
             </template>
           </LumaDataTable>
-          <section class="card tpl-permission-card">
+          <LumaCard variant="default" padding="none" class="tpl-permission-card">
             <LumaDataTable :columns="permissionColumns" :rows="permissionRows" title="角色权限矩阵" subtitle="管理员 / 编辑者 / 只读成员权限对比" :searchable="false" :selectable="false">
               <template #cell-admin="{ row }"><LumaIcon :name="row.admin ? 'check-circle' : 'x'" :class="row.admin ? 'perm-yes' : 'perm-no'" /></template>
               <template #cell-editor="{ row }"><LumaIcon :name="row.editor ? 'check-circle' : 'x'" :class="row.editor ? 'perm-yes' : 'perm-no'" /></template>
               <template #cell-viewer="{ row }"><LumaIcon :name="row.viewer ? 'check-circle' : 'x'" :class="row.viewer ? 'perm-yes' : 'perm-no'" /></template>
             </LumaDataTable>
-          </section>
+          </LumaCard>
         </template>
 
         <!-- 账号安全 -->
@@ -244,7 +245,7 @@ const permissionRows: DataRow[] = [
           </section>
 
           <div class="tpl-acct-grid tpl-acct-grid--security">
-            <section class="card tpl-acct-card">
+            <LumaCard variant="default" padding="none" class="tpl-acct-card">
               <div class="tpl-acct-card-head">
                 <div><div class="card__title"><LumaIcon name="mail" />登录方式</div><p class="card__desc">管理用于登录工作区的凭证与身份提供方。</p></div>
                 <LumaBadge tone="brand" dot>3 项可用</LumaBadge>
@@ -259,9 +260,9 @@ const permissionRows: DataRow[] = [
                   </div>
                 </div>
               </div>
-            </section>
+            </LumaCard>
 
-            <section class="card tpl-acct-card">
+            <LumaCard variant="default" padding="none" class="tpl-acct-card">
               <div class="tpl-acct-card-head">
                 <div><div class="card__title"><LumaIcon name="shield" />两步验证</div><p class="card__desc">登录时增加一次性验证码，保护账号免受密码泄露影响。</p></div>
                 <LumaBadge tone="green" dot>已开启</LumaBadge>
@@ -279,11 +280,11 @@ const permissionRows: DataRow[] = [
                 <LumaButton variant="outline" icon="download" class="tpl-acct-btn-sm" @click="securityAction('恢复码已下载', '恢复码已保存到本地（演示环境）。', 'green')">下载恢复码</LumaButton>
                 <LumaButton variant="ghost" class="tpl-acct-btn-sm" @click="securityAction('重新配置两步验证', '请使用身份验证器扫描新的二维码。', 'brand')">重新配置</LumaButton>
               </div>
-            </section>
+            </LumaCard>
           </div>
 
           <div class="tpl-acct-grid tpl-acct-grid--even">
-            <section class="card tpl-acct-card">
+            <LumaCard variant="default" padding="none" class="tpl-acct-card">
               <div class="tpl-acct-card-head">
                 <div><div class="card__title"><LumaIcon name="lock" />修改登录密码</div><p class="card__desc">建议使用至少 12 位、包含大小写字母与数字的组合，并定期更换。</p></div>
               </div>
@@ -307,9 +308,9 @@ const permissionRows: DataRow[] = [
                 <span>更新后需在全部设备重新登录</span>
                 <LumaButton icon="check" @click="updatePassword">更新密码</LumaButton>
               </div>
-            </section>
+            </LumaCard>
 
-            <section class="card tpl-acct-card">
+            <LumaCard variant="default" padding="none" class="tpl-acct-card">
               <div class="tpl-acct-card-head">
                 <div><div class="card__title"><LumaIcon name="monitor" />登录设备</div><p class="card__desc">以下设备最近 30 天内登录过你的工作区。</p></div>
                 <LumaButton variant="ghost" class="tpl-acct-btn-sm" @click="signOutAll">全部下线</LumaButton>
@@ -328,7 +329,7 @@ const permissionRows: DataRow[] = [
                   <LumaIcon name="monitor" /><b>仅保留当前设备</b><span>其他设备均已下线。</span>
                 </div>
               </div>
-            </section>
+            </LumaCard>
           </div>
         </template>
 
@@ -338,7 +339,7 @@ const permissionRows: DataRow[] = [
             <div><h2>账单与套餐</h2><p>查看当前套餐、使用量与历史发票；团队版支持随时升级或调整席位。</p></div>
           </div>
           <div class="tpl-billing-grid">
-            <div class="card card--hl" data-tone="gold">
+            <LumaCard variant="highlight" tone="gold" padding="none">
               <div class="card__head"><div><span class="card__eyebrow">Current plan</span><div class="card__title" style="font-size:17px">团队版 · 年付</div><p class="card__desc">下次续费：2026-01-01 · 自动续费已开启</p></div><LumaBadge tone="gold" icon="sparkles">立省 20%</LumaBadge></div>
               <div class="kpi__value" style="margin-top:8px">¥159<small style="font-size:12px;color:var(--text-tertiary);font-weight:600"> / 月</small></div>
               <div class="tpl-billing-usage">
@@ -347,17 +348,17 @@ const permissionRows: DataRow[] = [
                 <div><span>素材存储</span><b>4.8 GB / 20 GB</b></div><LumaProgress :value="24" tone="gold" />
               </div>
               <div class="tpl-head__actions" style="margin-top:14px"><LumaButton variant="outline" icon="card">管理套餐</LumaButton><LumaButton variant="ghost">查看用量明细</LumaButton></div>
-            </div>
-            <section class="card tpl-invoices-card">
+            </LumaCard>
+            <LumaCard variant="default" padding="none" class="tpl-invoices-card">
               <LumaDataTable :columns="invoiceColumns" :rows="invoices" title="发票与账单" subtitle="历史账单与发票记录" :searchable="false" :selectable="false">
                 <template #cell-amount="{ row }"><span class="cell-num">{{ row.amount }}</span></template>
                 <template #cell-status="{ row }"><LumaBadge :tone="String(row.tone)" dot>{{ row.status }}</LumaBadge></template>
               </LumaDataTable>
-            </section>
+            </LumaCard>
           </div>
         </template>
       </div>
-    </section>
+    </LumaCard>
 
     <LumaModal v-model:open="inviteOpen" title="邀请成员加入团队" description="输入邮箱并选择角色，对方将收到加入「灵犀工作室」的邀请邮件。" icon="users" size="sm">
       <div class="field"><label class="field__label" for="team-invite-email">成员邮箱</label><LumaInput id="team-invite-email" v-model="inviteEmail" type="email" placeholder="name@company.com" leading-icon="mail" /></div>
