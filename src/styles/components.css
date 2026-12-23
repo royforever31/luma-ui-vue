@@ -4399,6 +4399,22 @@ dialog.drawer[open] {
   animation: drawer-in .36s var(--ease-out) both;
 }
 
+dialog.drawer.drawer--right[open] {
+  animation-name: drawer-in-right;
+}
+
+dialog.drawer.drawer--left[open] {
+  animation-name: drawer-in-left;
+}
+
+dialog.drawer.drawer--top[open] {
+  animation-name: drawer-in-top;
+}
+
+dialog.drawer.drawer--bottom[open] {
+  animation-name: drawer-in-bottom;
+}
+
 .modal {
   position: fixed;
   inset: 0;
