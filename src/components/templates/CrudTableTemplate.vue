@@ -11,6 +11,7 @@ import LumaSelect from "@/components/form/LumaSelect.vue";
 import LumaDateRange from "@/components/form/LumaDateRange.vue";
 import LumaDataTable, { type DataColumn, type DataRow } from "@/components/data/LumaDataTable.vue";
 import { showToast } from "@/composables/toast";
+import { clickOutside } from "@/directives/clickOutside";
 
 const search = ref("");
 const status = ref("all");
@@ -20,6 +21,8 @@ const applied = reactive({ status: "all", region: "all" });
 const pageSize = ref(5);
 const selected = ref<Array<string | number>>([]);
 const loading = ref(false);
+const colMenuOpen = ref(false);
+const hiddenColumns = ref<string[]>([]);
 
 const statusOptions = [
   { value: "all", label: "全部状态", icon: "layers" },
@@ -79,6 +82,14 @@ function batchDelete() {
   showToast({ title: "批量操作已执行", message: `已处理 ${selected.value.length} 条记录（演示环境）。`, tone: "red" });
   selected.value = [];
 }
+function toggleColumn(key: string) {
+  if (hiddenColumns.value.includes(key)) {
+    hiddenColumns.value = hiddenColumns.value.filter((item) => item !== key);
+  } else {
+    if (columns.length - hiddenColumns.value.length <= 1) return;
+    hiddenColumns.value = [...hiddenColumns.value, key];
+  }
+}
 </script>
 
 <template>
@@ -95,48 +106,59 @@ function batchDelete() {
       </div>
     </header>
 
-    <section class="card tpl-filter-card">
-      <div class="tpl-filter-grid">
-        <div class="field">
-          <span class="field__label">关键词</span>
-          <LumaSearchInput v-model="search" placeholder="搜索计划名称、编号或渠道…" />
-        </div>
-        <div class="field">
-          <span class="field__label">投放状态</span>
-          <LumaSelect v-model="status" :options="statusOptions" aria-label="投放状态" />
-        </div>
-        <div class="field">
-          <span class="field__label">投放地区</span>
-          <LumaSelect v-model="region" :options="regionOptions" aria-label="投放地区" />
-        </div>
-        <div class="field">
-          <span class="field__label">投放周期</span>
-          <LumaDateRange v-model="dateRange" aria-label="投放周期" />
-        </div>
-        <div class="tpl-filter-actions">
-          <LumaButton icon="filter" @click="applyFilters">查询</LumaButton>
-          <LumaButton variant="ghost" @click="resetFilters">重置</LumaButton>
+    <section class="card tpl-crud-card">
+      <div class="tpl-crud-filter">
+        <div class="tpl-filter-grid">
+          <div class="field">
+            <span class="field__label">关键词</span>
+            <LumaSearchInput v-model="search" placeholder="搜索计划…" />
+          </div>
+          <div class="field">
+            <span class="field__label">投放状态</span>
+            <LumaSelect v-model="status" :options="statusOptions" aria-label="投放状态" />
+          </div>
+          <div class="field">
+            <span class="field__label">投放地区</span>
+            <LumaSelect v-model="region" :options="regionOptions" aria-label="投放地区" />
+          </div>
+          <div class="field">
+            <span class="field__label">投放周期</span>
+            <LumaDateRange v-model="dateRange" aria-label="投放周期" />
+          </div>
+          <div class="tpl-filter-actions">
+            <LumaButton icon="filter" @click="applyFilters">查询</LumaButton>
+            <LumaButton variant="ghost" @click="resetFilters">重置</LumaButton>
+            <span class="tpl-filter-actions__divider" aria-hidden="true"></span>
+            <div ref="colMenu" v-click-outside="() => (colMenuOpen = false)" class="dropdown dropdown--end luma-table-cols" :class="{ 'is-open': colMenuOpen }">
+              <LumaIconButton icon="sliders" label="列设置" tooltip="列设置" surface :aria-expanded="colMenuOpen ? 'true' : 'false'" @click="colMenuOpen = !colMenuOpen" />
+              <div v-show="colMenuOpen" class="menu menu--sm luma-table-cols__menu" role="menu">
+                <div class="menu__label">显示列</div>
+                <label v-for="column in columns" :key="column.key" class="luma-table-cols__item">
+                  <input type="checkbox" :checked="!hiddenColumns.includes(column.key)" @change="toggleColumn(column.key)">
+                  <span>{{ column.label }}</span>
+                </label>
+              </div>
+            </div>
+            <LumaIconButton icon="refresh" label="刷新数据" tooltip="刷新数据" surface :disabled="loading" @click="refresh" />
+          </div>
         </div>
       </div>
-    </section>
-
-    <section class="card tpl-table-card">
       <LumaDataTable
         v-model:page-size="pageSize"
         :columns="columns"
         :rows="filteredRows"
+        :show-header="false"
+        :hidden-column-keys="hiddenColumns"
+        :searchable="false"
         :search-value="search"
         :search-keys="['name', 'code', 'channel', 'statusLabel', 'owner', 'hidden']"
         :page-sizes="[5, 10, 20]"
         sortable
         sticky-header
         expandable
-        column-settings
         batch-actions
         show-page-size
         :loading="loading"
-        title="投放计划列表"
-        subtitle="支持排序、列设置、批量操作与分页；点击行首箭头可展开摘要。"
         @selection-change="selected = $event"
       >
         <template #cell-name="{ row }">
@@ -172,10 +194,6 @@ function batchDelete() {
           <LumaButton variant="outline" icon="download" data-toast-title="已导出选中项" data-toast-message="已将选中的计划导出为表格。" data-toast-tone="green">导出选中</LumaButton>
         </template>
       </LumaDataTable>
-      <div class="tpl-table-foot">
-        <span>已选 {{ selected.length }} 项 · 支持按预算、ROI 排序与自定义显示列</span>
-        <LumaButton variant="ghost" icon="refresh" data-toast-title="刷新数据" data-toast-message="已重新载入最新列表数据。" data-toast-tone="blue" @click="refresh">刷新数据</LumaButton>
-      </div>
     </section>
   </div>
 </template>
