@@ -104,38 +104,13 @@ onBeforeUnmount(() => {
       </template>
       <button class="page-btn" type="button" aria-label="下一页" :disabled="modelValue >= total" @click="setPage(modelValue + 1)"><LumaIcon name="chevron-right" /></button>
     </nav>
-    <div v-if="showSizeChanger" class="luma-pagination__size">
-      <span>每页</span>
-      <LumaDropdown menu-class="luma-pagination__menu" aria-label="每页条数">
-        <template #trigger="{ open, toggle }">
-          <button class="select-trigger luma-pagination__select-trigger" type="button" aria-haspopup="listbox" :aria-expanded="open ? 'true' : 'false'" aria-label="每页条数" @click="toggle">
-            <span class="select-label">{{ pageSize }} 条</span>
-            <LumaIcon name="chevron-down" />
-          </button>
-        </template>
-        <template #default="{ close }">
-          <button
-            v-for="size in pageSizes"
-            :key="size"
-            class="menu__item"
-            :class="{ 'is-selected': size === pageSize }"
-            type="button"
-            role="option"
-            :aria-selected="size === pageSize ? 'true' : 'false'"
-            @click="choosePageSize(size); close()"
-          >
-            <span>{{ size }} 条</span>
-            <LumaIcon class="menu__check" name="check" />
-          </button>
-        </template>
-      </LumaDropdown>
-    </div>
     <div v-if="showJumper" class="luma-pagination__jumper">
       <LumaDropdown :end="true" menu-class="luma-pagination__jump-panel" aria-label="快速跳转页码">
         <template #trigger="{ open, toggle }">
           <button class="luma-pagination__jump-trigger" type="button" aria-haspopup="dialog" :aria-expanded="open ? 'true' : 'false'" aria-label="快速跳转页码" @click="toggle">
-            <span>跳至第 {{ modelValue }} 页</span>
-            <LumaIcon name="chevron-down" />
+            <span class="jump-trigger__label">跳至</span>
+            <span class="jump-trigger__value">{{ modelValue }}</span>
+            <span class="jump-trigger__unit">页</span>
           </button>
         </template>
         <template #default="{ close }">
@@ -171,6 +146,32 @@ onBeforeUnmount(() => {
             </div>
             <div class="pagination-jump-panel__hint">点击页码立即跳转，支持 Esc 关闭</div>
           </div>
+        </template>
+      </LumaDropdown>
+    </div>
+    <div v-if="showSizeChanger" class="luma-pagination__size">
+      <span>每页</span>
+      <LumaDropdown :end="true" menu-class="luma-pagination__menu" aria-label="每页条数">
+        <template #trigger="{ open, toggle }">
+          <button class="select-trigger luma-pagination__select-trigger" type="button" aria-haspopup="listbox" :aria-expanded="open ? 'true' : 'false'" aria-label="每页条数" @click="toggle">
+            <span class="select-label">{{ pageSize }} 条</span>
+            <LumaIcon name="chevron-down" />
+          </button>
+        </template>
+        <template #default="{ close }">
+          <button
+            v-for="size in pageSizes"
+            :key="size"
+            class="menu__item"
+            :class="{ 'is-selected': size === pageSize }"
+            type="button"
+            role="option"
+            :aria-selected="size === pageSize ? 'true' : 'false'"
+            @click="choosePageSize(size); close()"
+          >
+            <span>{{ size }} 条</span>
+            <LumaIcon class="menu__check" name="check" />
+          </button>
         </template>
       </LumaDropdown>
     </div>
