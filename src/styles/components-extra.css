@@ -1928,3 +1928,8 @@ body.viewer-open { overflow: hidden; }
 .luma-menu--collapsed .luma-menu__item { justify-content: center; width: 36px; height: 36px; padding: 0; }
 .luma-menu-demo__current { display: flex; align-items: center; justify-content: space-between; margin: 10px 0 0 !important; padding: 8px 8px 2px !important; border-top: 1px solid var(--line-soft); color: var(--text-tertiary); font-size: 10px; }
 .luma-menu-demo__current b { color: var(--text-tertiary); font-weight: 600; }
+
+/* Card surfaces: solid opaque semantic borders (no alpha/gradient blending) */
+.card--tone { border-color: color-mix(in srgb, var(--tone) 30%, var(--surface)); }
+.card--hl { border-color: color-mix(in srgb, var(--gold) 40%, var(--surface)); }
+.card--glass { border-color: color-mix(in srgb, var(--ink-500) 18%, var(--surface)); }
