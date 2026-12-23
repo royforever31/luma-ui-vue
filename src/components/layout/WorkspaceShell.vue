@@ -1,16 +1,14 @@
 <script setup lang="ts">
 import LumaIcon from "@/components/ui/LumaIcon.vue";
+import LumaMenu, { type MenuGroup, type MenuItem } from "@/components/ui/LumaMenu.vue";
+import LumaProgress from "@/components/feedback/LumaProgress.vue";
+import LumaButton from "@/components/ui/LumaButton.vue";
 import UserMenu from "./UserMenu.vue";
 import { showToast } from "@/composables/toast";
 
-interface ShellNavItem {
-  key: string;
-  label: string;
-  icon: string;
-  badge?: string;
-}
+type ShellNavItem = MenuItem;
 
-withDefaults(defineProps<{
+const props = withDefaults(defineProps<{
   active: string;
   kicker?: string;
   title?: string;
@@ -25,7 +23,7 @@ withDefaults(defineProps<{
   contentClass: ""
 });
 
-const navGroups: Array<{ label: string; items: ShellNavItem[] }> = [
+const navGroups: MenuGroup[] = [
   {
     label: "工作台",
     items: [
@@ -51,8 +49,8 @@ function openCommand() {
   window.dispatchEvent(new CustomEvent("luma:open-command"));
 }
 
-function onNav(item: ShellNavItem, active: string) {
-  if (item.key === active) return;
+function onNav(item: MenuItem) {
+  if (item.key === props.active) return;
   showToast({
     title: `演示环境：打开「${item.label}」`,
     message: "4 套布局共用同一工作区导航，可在下方切换不同页面示例。",
@@ -72,31 +70,15 @@ function onNav(item: ShellNavItem, active: string) {
       </div>
 
 
-      <nav class="side-nav" aria-label="工作区模块">
-        <template v-for="group in navGroups" :key="group.label">
-          <span class="side-nav__label">{{ group.label }}</span>
-          <button
-            v-for="item in group.items"
-            :key="item.key"
-            class="side-link"
-            :class="{ 'is-active': item.key === active }"
-            type="button"
-            :aria-current="item.key === active ? 'page' : undefined"
-            @click="onNav(item, active)"
-          >
-            <LumaIcon :name="item.icon" />{{ item.label }}
-            <span v-if="item.badge" class="side-badge">{{ item.badge }}</span>
-          </button>
-        </template>
+      <nav class="side-nav luma-menu-side" aria-label="工作区模块">
+        <LumaMenu :model-value="active" :groups="navGroups" aria-label="工作区模块" @select="onNav" />
       </nav>
 
       <div class="side-plan">
         <div class="side-plan__row"><LumaIcon name="sparkles" />本月额度<b>72%</b></div>
-        <div class="progress" data-tone="brand" role="progressbar" aria-valuenow="72" aria-valuemin="0" aria-valuemax="100" aria-label="本月额度使用">
-          <span class="progress__bar" style="width:72%"></span>
-        </div>
+        <LumaProgress :value="72" tone="brand" aria-label="本月额度使用" />
         <p>已用 18.2 万 / 25 万次曝光</p>
-        <button class="btn btn--outline btn--block" type="button" data-toast-title="升级套餐" data-toast-message="演示环境：这里会打开套餐对比。" data-toast-tone="brand">升级套餐</button>
+        <LumaButton variant="outline" block data-toast-title="升级套餐" data-toast-message="演示环境：这里会打开套餐对比。" data-toast-tone="brand">升级套餐</LumaButton>
       </div>
 
       <UserMenu />
