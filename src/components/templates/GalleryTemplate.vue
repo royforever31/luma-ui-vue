@@ -13,7 +13,7 @@ import LumaImagePreview, { type PreviewImage } from "@/components/overlay/LumaIm
 import LumaUploadGallery, { type GalleryUploadItem } from "@/components/form/LumaUploadGallery.vue";
 import { showToast } from "@/composables/toast";
 
-interface MediaItem { id: number; title: string; code: string; tag: string; channel: string; ratio: string; background: string; selected: boolean; liked: boolean; }
+interface MediaItem { id: number; title: string; code: string; tag: string; channel: string; ratio: string; background: string; src?: string; selected: boolean; liked: boolean; }
 const view = ref("grid");
 const filter = ref("all");
 const query = ref("");
@@ -26,9 +26,9 @@ const uploads = ref<GalleryUploadItem[]>([
   { id: "demo-3", name: "排期表_原始图.jpg", size: 6100400, status: "error", progress: 34, background: "linear-gradient(135deg, #B45332, #E7A48A)" }
 ]);
 const items = ref<MediaItem[]>([
-  { id: 1, title: "夏日气泡水 · 15s 种草", code: "S-0241", tag: "视频", channel: "抖音", ratio: "9:16", background: "linear-gradient(135deg, #0F7B84 0%, #3AB8C2 55%, #D3F3F5 100%)", selected: false, liked: true },
-  { id: 2, title: "通勤包里有什么 · 开箱", code: "S-0238", tag: "图文", channel: "小红书", ratio: "3:4", background: "linear-gradient(135deg, #2F5F8F 0%, #6795C1 55%, #DCE8F4 100%)", selected: false, liked: true },
-  { id: 3, title: "早八人的早餐 · 场景", code: "S-0235", tag: "视频", channel: "视频号", ratio: "16:9", background: "linear-gradient(135deg, #C47A27 0%, #E2A044 55%, #FAECD5 100%)", selected: false, liked: false },
+  { id: 1, title: "夏日气泡水 · 15s 种草", code: "S-0241", tag: "视频", channel: "抖音", ratio: "9:16", background: "linear-gradient(135deg, #0F7B84 0%, #3AB8C2 55%, #D3F3F5 100%)", src: "/media/gallery-1.svg", selected: false, liked: true },
+  { id: 2, title: "通勤包里有什么 · 开箱", code: "S-0238", tag: "图文", channel: "小红书", ratio: "3:4", background: "linear-gradient(135deg, #2F5F8F 0%, #6795C1 55%, #DCE8F4 100%)", src: "/media/gallery-2.svg", selected: false, liked: true },
+  { id: 3, title: "早八人的早餐 · 场景", code: "S-0235", tag: "视频", channel: "视频号", ratio: "16:9", background: "linear-gradient(135deg, #C47A27 0%, #E2A044 55%, #FAECD5 100%)", src: "/media/gallery-3.svg", selected: false, liked: false },
   { id: 4, title: "周末露营清单 · 合集", code: "S-0229", tag: "图文", channel: "小红书", ratio: "3:4", background: "linear-gradient(135deg, #C65F9A 0%, #E07DB4 55%, #F8E2F0 100%)", selected: false, liked: false },
   { id: 5, title: "办公室咖啡角 vlog", code: "S-0231", tag: "视频", channel: "抖音", ratio: "9:16", background: "linear-gradient(135deg, #1F8A68 0%, #4EB795 55%, #DAF0E8 100%)", selected: false, liked: true },
   { id: 6, title: "敏感肌防晒 · 测评", code: "S-0224", tag: "图文", channel: "视频号", ratio: "1:1", background: "linear-gradient(135deg, #B45332 0%, #D98161 55%, #F9E5DC 100%)", selected: false, liked: false },
@@ -49,7 +49,7 @@ const filtered = computed(() => items.value.filter((item) => {
   return !q || `${item.title} ${item.code} ${item.channel}`.toLowerCase().includes(q);
 }));
 const selectedItems = computed(() => items.value.filter((item) => item.selected));
-const previewImages = computed<PreviewImage[]>(() => filtered.value.map((item) => ({ background: item.background, title: item.title })));
+const previewImages = computed<PreviewImage[]>(() => filtered.value.map((item) => ({ src: item.src, background: item.background, title: item.title })));
 function preview(item: MediaItem) {
   previewIndex.value = Math.max(0, filtered.value.findIndex((entry) => entry.id === item.id));
   previewOpen.value = true;
@@ -101,7 +101,7 @@ function removeSelected() {
 
     <section v-if="filtered.length" class="tpl-gallery" :class="`is-${view}`">
       <article v-for="item in filtered" :key="item.id" class="tpl-media-card" :class="{ 'is-selected': item.selected }">
-        <div class="tpl-media-card__thumb" :style="{ background: item.background }">
+        <div class="tpl-media-card__thumb" :style="item.src ? { backgroundImage: `url(${item.src})`, backgroundSize: 'cover', backgroundPosition: 'center' } : { background: item.background }">
           <span class="tpl-media-card__ratio">{{ item.ratio }}</span>
           <label class="tpl-media-card__check"><input type="checkbox" :checked="item.selected" :aria-label="`选择 ${item.title}`" @change="item.selected = ($event.target as HTMLInputElement).checked"><span><LumaIcon name="check" /></span></label>
           <button class="tpl-media-card__like" type="button" :aria-label="item.liked ? '取消收藏' : '收藏'" :aria-pressed="item.liked ? 'true' : 'false'" @click="item.liked = !item.liked"><LumaIcon :name="item.liked ? 'heart' : 'star'" /></button>

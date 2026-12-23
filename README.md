@@ -22,7 +22,7 @@ npm run typecheck # vue-tsc 类型检查
 | 路由 | 说明 |
 | --- | --- |
 | `/` | 总览：品牌 Hero、设计原则、六色基因、柔光卡片解剖与板块入口 |
-| `/foundations` | 设计基础：主色 / 语义色阶、字体、间距与圆角、光影、动效、90 个图标与无障碍 |
+| `/foundations` | 设计基础：主色 / 语义色阶、字体、间距与圆角、光影、动效、91 个图标与无障碍 |
 | `/components` | 组件库：9 大分类、交互演示、日期时间与上传多形态、KPI 图表同步动效、表格、浮层 |
 | `/layouts` | 页面布局：运营控制台、数据列表、项目详情、设置与表单、登录与认证、定价与营销；支持搜索 / 分类筛选与全屏预览（已修复全屏定位与独立滚动） |
 | `/templates` | 更多页面模板：12 套新增业务模板，支持 3 档视口预览、2 档密度切换、全屏预览与模板搜索 |
@@ -46,7 +46,7 @@ npm run typecheck # vue-tsc 类型检查
 │  ├─ main.ts / App.vue         # 入口、全局 Toast / 复制 / 链接拦截
 │  ├─ router/                   # 路由配置
 │  ├─ styles/                   # tokens / base / components / docs / layouts / theme / app
-│  ├─ icons/icons.ts            # 90 个图标数据与 SVG Sprite 挂载
+│  ├─ icons/icons.ts            # 91 个图标数据与 SVG Sprite 挂载
 │  ├─ composables/
 │  │  ├─ theme.ts               # 6 主色 + 明暗 / 系统主题
 │  │  ├─ toast.ts               # Toast 队列
@@ -95,19 +95,20 @@ npm run typecheck # vue-tsc 类型检查
 ### 新增能力（本轮完善）
 
 - **高级表单**：`LumaForm` + `LumaFormItem` 校验体系（必填 / 长度 / 正则 / 自定义校验）、单日期、日期时间组合、数字输入、全局搜索、自动完成、多选、级联选择、双滑块、颜色选择、穿梭框、图片墙上传（上传中 / 失败重试 / 预览）。
-- **高级组件**：Tooltip、Popover、Popconfirm、Notification（持久通知栈）、CommandPalette（⌘K 命令面板）、ImagePreview（灯箱）、Carousel、Tour（新手引导高亮）、ProgressCircle、Statistic、Countdown、Timeline、Descriptions、Tree、Transfer、Result、Empty、Skeleton、Menu、Collapse、Tag、StatusDot、Kbd、Divider。
+- **高级组件**：Tooltip、Popover、Popconfirm、Notification（持久通知栈）、CommandPalette（⌘K 命令面板）、ImagePreview（全功能媒体预览器：图片 / 视频 / 音频 / 文本 / PDF，10%–500% 缩放、滚轮光标缩放、拖动平移、双指捏合、旋转、重置、缩略图、上一张 / 下一张、键盘快捷键、下载）、Carousel、Tour（新手引导高亮）、ProgressCircle、Statistic、Countdown、Timeline、Descriptions、Tree、Transfer、Result、Empty、Skeleton、Menu、Collapse、Tag、StatusDot、Kbd、Divider。示例媒体资源位于 `public/media/`（SVG 图片、MP4、MP3、TXT）。
 - **组件形态增强**：Tabs 支持下划线 / 胶囊 / 卡片 / 垂直 / 可关闭 / 可新增；Steps 支持垂直 / 错误 / 可点击；Pagination 支持简洁模式 / 每页条数 / 跳页 / 总数；DataTable 支持排序、列设置、批量操作栏、加载态、展开行、固定表头与分页；Modal 支持 sm / md / lg / fullscreen；Drawer 支持四方向与尺寸；Alert 支持 Banner；Toast 支持操作按钮；Progress 支持条纹动画；Button 支持 pressed 状态。
 - **全屏预览修复**：修复了页面入场动画残留 `transform` 导致 `position: fixed` 全屏层相对 `.site` 定位的问题；新增 `BrowserFrame` 组件通过 Teleport 挂载到 body，锁定滚动并恢复焦点与 Esc 退出。
+- **优化与统一**：模板库图标底座 / 徽章 / 头像对齐修复；DataTable 批量操作条改为视口底部浮层，不再引起表格下移；Steps 可点击区域仅包含圆点与文字，不包含连接线；向导自定义分段控件改为复用 `LumaSegmented`；数据分析、角色权限矩阵与发票表格统一使用 `LumaDataTable` / 标准 `.table` 样式；表单标签与控件间距统一为 8px；媒体预览升级为全功能查看器。
 
 ## 测试
 
 ```bash
 npm run typecheck   # vue-tsc --noEmit
-npm test            # 38 项组件 / 交互单元测试
+npm test            # 40 项组件 / 交互单元测试
 npm run build       # 生产构建
 ```
 
-浏览器端回归覆盖：5 个路由 × 6 主色 × 浅色/深色 × 320–1440 宽度无横向溢出、主题切换、日期时间、上传多形态、KPI 图表同步、表格筛选 / 排序 / 批量 / 列设置、弹窗抽屉尺寸方向、命令面板、图片预览、通知中心、向导校验、画廊预览、看板推进、布局搜索筛选、6 套布局与模板库全屏预览（视口固定 + 独立滚动 + 焦点恢复）及无控制台报错。
+浏览器端回归覆盖：5 个路由 × 6 主色 × 浅色/深色 × 320–1440 宽度无横向溢出、主题切换、日期时间、上传多形态、KPI 图表同步、表格筛选 / 排序 / 批量 / 列设置、弹窗抽屉尺寸方向、命令面板、全功能媒体预览（图片 / 视频 / 音频 / 文本、10%–500% 缩放、滚轮、拖动、旋转、键盘、缩略图）、通知中心、向导校验、画廊预览、看板推进、布局搜索筛选、6 套布局与模板库全屏预览（视口固定 + 独立滚动 + 焦点恢复）及无控制台报错。
 
 ## 二次开发
 

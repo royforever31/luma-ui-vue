@@ -8,6 +8,7 @@ import LumaDateRange from "@/components/form/LumaDateRange.vue";
 import LumaKpiCard from "@/components/data/LumaKpiCard.vue";
 import LumaKpiExt from "@/components/data/LumaKpiExt.vue";
 import LumaProgress from "@/components/feedback/LumaProgress.vue";
+import LumaDataTable, { type DataColumn, type DataRow } from "@/components/data/LumaDataTable.vue";
 import { showToast } from "@/composables/toast";
 
 const dateRange = ref({ start: "2025-05-18", end: "2025-05-24" });
@@ -24,12 +25,19 @@ const kpis = [
   { tone: "gold", label: "投产 ROI", value: "4.10", note: "整体成交 ÷ 整体消耗 · 不扣退款", icon: "target", delta: "高于均值 12%", deltaIcon: "sparkles", deltaTone: "gold", highlight: true },
   { tone: "green", label: "净成交金额", value: "¥74,211.30", note: "退款 ¥2,217.20（2.90%）", icon: "wallet", delta: "9.8% 较上期", deltaIcon: "arrow-up-right", deltaTone: "green" }
 ];
-const campaigns = [
-  { name: "夏日气泡水 · 15s 种草", channel: "抖音", cost: "¥6,420", roi: "4.82", progress: 92, tone: "brand" },
-  { name: "通勤包里有什么 · 开箱", channel: "小红书", cost: "¥4,180", roi: "4.15", progress: 78, tone: "blue" },
-  { name: "早八人的早餐 · 场景", channel: "视频号", cost: "¥3,260", roi: "3.76", progress: 64, tone: "gold" },
-  { name: "周末露营清单 · 合集", channel: "小红书", cost: "¥2,910", roi: "3.42", progress: 52, tone: "pink" },
-  { name: "办公室咖啡角 vlog", channel: "抖音", cost: "¥2,440", roi: "4.46", progress: 44, tone: "green" }
+const campaigns: DataRow[] = [
+  { id: "c1", name: "夏日气泡水 · 15s 种草", channel: "抖音", cost: "¥6,420", roi: "4.82", progress: 92, tone: "brand" },
+  { id: "c2", name: "通勤包里有什么 · 开箱", channel: "小红书", cost: "¥4,180", roi: "4.15", progress: 78, tone: "blue" },
+  { id: "c3", name: "早八人的早餐 · 场景", channel: "视频号", cost: "¥3,260", roi: "3.76", progress: 64, tone: "gold" },
+  { id: "c4", name: "周末露营清单 · 合集", channel: "小红书", cost: "¥2,910", roi: "3.42", progress: 52, tone: "pink" },
+  { id: "c5", name: "办公室咖啡角 vlog", channel: "抖音", cost: "¥2,440", roi: "4.46", progress: 44, tone: "green" }
+];
+const campaignColumns: DataColumn[] = [
+  { key: "name", label: "素材 / 计划", sortable: true },
+  { key: "channel", label: "渠道" },
+  { key: "cost", label: "消耗", align: "right", sortable: true },
+  { key: "roi", label: "ROI", align: "right", sortable: true },
+  { key: "progress", label: "预算使用", width: "34%" }
 ];
 const channels = [
   { name: "抖音", value: 46, amount: "¥35,156.45", color: "var(--brand)" },
@@ -135,21 +143,15 @@ function exportReport() { showToast({ title: "报表导出中", message: "正在
     </div>
 
     <section class="card tpl-campaign-table">
-      <div class="card__head"><div><div class="card__title"><LumaIcon name="layers" />素材表现排行</div><p class="card__desc">按 ROI 排序 · 展示消耗进度</p></div><LumaButton variant="link" icon-right="arrow-right" data-toast-title="查看全部素材" data-toast-message="演示环境：打开完整素材报表。" data-toast-tone="brand">查看全部</LumaButton></div>
-      <div class="table-wrap">
-        <table class="table">
-          <thead><tr><th>素材 / 计划</th><th>渠道</th><th class="num">消耗</th><th class="num">ROI</th><th style="width:34%">预算使用</th></tr></thead>
-          <tbody>
-            <tr v-for="item in campaigns" :key="item.name">
-              <td><div class="cell-main"><span class="thumb" :data-tone="item.tone"><LumaIcon name="image" /></span><div><span class="cell-title">{{ item.name }}</span><span class="cell-sub">进行中 · 目标 ROI 4.0</span></div></div></td>
-              <td><span class="tag">{{ item.channel }}</span></td>
-              <td class="num">{{ item.cost }}</td>
-              <td class="num"><b style="color:var(--brand-deep)">{{ item.roi }}</b></td>
-              <td><LumaProgress :value="item.progress" :tone="item.tone" small /></td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
+      <LumaDataTable :columns="campaignColumns" :rows="campaigns" title="素材表现排行" subtitle="按 ROI 排序 · 展示消耗进度" :searchable="false" :selectable="false" sortable>
+        <template #cell-name="{ row }">
+          <div class="cell-main"><span class="thumb" :data-tone="String(row.tone)"><LumaIcon name="image" /></span><div><span class="cell-title">{{ row.name }}</span><span class="cell-sub">进行中 · 目标 ROI 4.0</span></div></div>
+        </template>
+        <template #cell-channel="{ row }"><span class="tag">{{ row.channel }}</span></template>
+        <template #cell-cost="{ row }"><span class="cell-num">{{ row.cost }}</span></template>
+        <template #cell-roi="{ row }"><span class="cell-num" style="color:var(--brand-deep);font-weight:650">{{ row.roi }}</span></template>
+        <template #cell-progress="{ row }"><LumaProgress :value="Number(row.progress)" :tone="String(row.tone)" small /></template>
+      </LumaDataTable>
     </section>
   </div>
 </template>

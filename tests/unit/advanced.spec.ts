@@ -14,6 +14,8 @@ import LumaCarousel from "@/components/data/LumaCarousel.vue";
 import LumaPagination from "@/components/data/LumaPagination.vue";
 import LumaCollapse from "@/components/ui/LumaCollapse.vue";
 import LumaTabs from "@/components/ui/LumaTabs.vue";
+import LumaSteps from "@/components/ui/LumaSteps.vue";
+import LumaImagePreview from "@/components/overlay/LumaImagePreview.vue";
 import LumaPopconfirm from "@/components/overlay/LumaPopconfirm.vue";
 import LumaDrawer from "@/components/overlay/LumaDrawer.vue";
 import LumaModal from "@/components/overlay/LumaModal.vue";
@@ -127,6 +129,57 @@ describe("advanced data & overlay components", () => {
     expect(wrapper.emitted("close")?.[0]).toEqual(["a"]);
     await wrapper.find(".tab__add").trigger("click");
     expect(wrapper.emitted("add")).toHaveLength(1);
+  });
+
+  it("Steps clickable area excludes connector line", async () => {
+    const wrapper = mount(LumaSteps, { props: { clickable: true, steps: [{ title: "第一步", state: "active" }, { title: "第二步" }, { title: "第三步" }] } });
+    await wrapper.findAll(".step__line")[0].trigger("click");
+    expect(wrapper.emitted("step-click")).toBeUndefined();
+    await wrapper.findAll(".step__main")[1].trigger("click");
+    expect(wrapper.emitted("step-click")?.[0]?.[0]).toBe(1);
+    await wrapper.findAll(".step__main")[2].trigger("click");
+    expect(wrapper.emitted("step-click")?.[1]?.[0]).toBe(2);
+  });
+
+  it("Media viewer supports image/video/audio/text and 10%-500% zoom", async () => {
+    const items = [
+      { src: "/media/gallery-1.svg", title: "图片一" },
+      { src: "/media/sample-video.mp4", title: "视频", type: "video" as const },
+      { src: "/media/sample-audio.mp3", title: "音频", type: "audio" as const },
+      { content: "示例文本内容", title: "文本", type: "text" as const }
+    ];
+    const wrapper = mount(LumaImagePreview, { attachTo: document.body, props: { open: true, images: items } });
+    await nextTick();
+    const root = document.querySelector(".luma-image-preview")!;
+    expect(root).toBeTruthy();
+    const range = root.querySelector<HTMLInputElement>(".luma-viewer__zoom-range")!;
+    expect(range.min).toBe("0.1");
+    expect(range.max).toBe("5");
+    expect(root.querySelectorAll(".luma-viewer__thumb")).toHaveLength(4);
+    expect(root.querySelector(".luma-viewer__title b")?.textContent).toBe("图片一");
+    // zoom to 500%
+    range.value = "5";
+    range.dispatchEvent(new Event("input", { bubbles: true }));
+    await nextTick();
+    expect(root.querySelector(".luma-viewer__zoom-value")?.textContent).toBe("500%");
+    // next to video
+    root.querySelector<HTMLButtonElement>(".luma-image-preview__nav.is-next")!.click();
+    await nextTick();
+    expect(root.querySelector(".luma-viewer__video")).toBeTruthy();
+    expect(root.querySelector(".luma-viewer__zoom-range")).toBeNull();
+    // next to audio, then text
+    root.querySelector<HTMLButtonElement>(".luma-image-preview__nav.is-next")!.click();
+    await nextTick();
+    expect(root.querySelector(".luma-viewer__audio")).toBeTruthy();
+    root.querySelector<HTMLButtonElement>(".luma-image-preview__nav.is-next")!.click();
+    await nextTick();
+    expect(root.querySelector(".luma-viewer__text")?.textContent).toContain("示例文本内容");
+    expect(root.querySelector(".luma-viewer__zoom-range")).toBeTruthy();
+    // Escape closes
+    document.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true }));
+    await nextTick();
+    expect(wrapper.emitted("update:open")?.[0]).toEqual([false]);
+    wrapper.unmount();
   });
 
   it("Popconfirm emits confirm and closes", async () => {

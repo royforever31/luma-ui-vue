@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800">
+  <defs>
+    <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0F7B84"/><stop offset=".55" stop-color="#3AB8C2"/><stop offset="1" stop-color="#D3F3F5"/></linearGradient>
+    <radialGradient id="g2" cx=".8" cy=".2" r=".8"><stop offset="0" stop-color="#fff" stop-opacity=".55"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+  </defs>
+  <rect width="1200" height="800" fill="url(#g1)"/>
+  <rect width="1200" height="800" fill="url(#g2)"/>
+  <circle cx="900" cy="220" r="150" fill="#fff" opacity=".16"/>
+  <circle cx="240" cy="620" r="190" fill="#0C4E55" opacity=".25"/>
+  <text x="72" y="610" font-family="system-ui, -apple-system, sans-serif" font-size="56" font-weight="700" fill="#fff">夏日气泡水 · 主视觉</text>
+  <text x="74" y="668" font-family="system-ui, -apple-system, sans-serif" font-size="26" fill="#fff" opacity=".82">LUMA DESIGN SYSTEM · 15s 种草视频封面</text>
+</svg>
