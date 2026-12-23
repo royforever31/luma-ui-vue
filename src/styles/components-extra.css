@@ -1744,3 +1744,13 @@ body.viewer-open { overflow: hidden; }
 
 /* Steps: connector lines flush with both edges of the clickable capsule */
 .steps--clickable:not(.steps--vertical) .step__line { margin: 0; }
+
+/* DateRange: match Select trigger typography and icon size (design A) */
+.date-range__inputs { gap: 8px; padding: 0 10px; }
+.date-range__icon { width: 15px; height: 15px; }
+.date-range__segment { font-size: var(--ctl-font-sm, 13px); font-weight: 500; }
+.date-range__sep { font-size: 12px; }
+.tpl-filter-grid .date-range__inputs { padding: 0 10px; gap: 8px; }
+.tpl-filter-grid .date-range__icon { width: 15px; height: 15px; }
+.tpl-filter-grid .date-range__segment { font-size: var(--ctl-font-sm, 13px); }
+.tpl-filter-grid .date-range__sep { font-size: 12px; }
