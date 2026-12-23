@@ -1675,3 +1675,6 @@ body.viewer-open { overflow: hidden; }
 .stepper__input,
 .stepper__input:focus,
 .stepper__input:focus-visible { outline: none; box-shadow: none; }
+
+/* Neutralize text-selection tint inside stepper so only the outer container carries focus color */
+.stepper__input::selection { background: var(--surface-hover); color: var(--ink-900); }
