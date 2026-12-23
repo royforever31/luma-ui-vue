@@ -23,12 +23,6 @@ import LumaSegmented from "@/components/ui/LumaSegmented.vue";
 import LumaCheckbox from "@/components/form/LumaCheckbox.vue";
 import LumaInput from "@/components/form/LumaInput.vue";
 import LumaPriceCard from "@/components/ui/LumaPriceCard.vue";
-import LumaTableFilterBar from "@/components/ui/LumaTableFilterBar.vue";
-import LumaList from "@/components/ui/LumaList.vue";
-import LumaListItem from "@/components/ui/LumaListItem.vue";
-import LumaCalendar from "@/components/ui/LumaCalendar.vue";
-import LumaOtpInput from "@/components/form/LumaOtpInput.vue";
-import LumaKanbanBoard from "@/components/ui/LumaKanbanBoard.vue";
 
 import { clickOutside } from "@/directives/clickOutside";
 import { showToast } from "@/composables/toast";
