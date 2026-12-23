@@ -55,7 +55,7 @@ function onNav(item: ShellNavItem, active: string) {
   if (item.key === active) return;
   showToast({
     title: `演示环境：打开「${item.label}」`,
-    message: "6 套布局共用同一工作区导航，可在下方切换不同页面示例。",
+    message: "4 套布局共用同一工作区导航，可在下方切换不同页面示例。",
     tone: "neutral"
   });
 }
@@ -71,11 +71,6 @@ function onNav(item: ShellNavItem, active: string) {
         <span class="brand-word">Luma<small>运营台</small></span>
       </div>
 
-      <button class="ws-switch" type="button" data-toast-title="切换工作区" data-toast-message="演示环境：这里可以在不同工作区之间切换。" data-toast-tone="brand">
-        <span class="ws-switch__logo" aria-hidden="true">春</span>
-        <span class="ws-switch__body"><b>春日气泡水</b><span>增长工作区 · 12 位成员</span></span>
-        <LumaIcon name="chevron-down" />
-      </button>
 
       <nav class="side-nav" aria-label="工作区模块">
         <template v-for="group in navGroups" :key="group.label">

@@ -347,68 +347,6 @@ body.preview-open {
   font-size: 8.5px;
 }
 
-.ws-switch {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  width: 100%;
-  margin-top: 14px;
-  padding: 7px 8px;
-  text-align: left;
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  background: rgba(255, 255, 255, .82);
-  box-shadow: var(--shadow-xs);
-  transition: border-color var(--dur), box-shadow var(--dur);
-}
-
-.ws-switch:hover {
-  border-color: var(--brand-line);
-  box-shadow: var(--shadow-sm);
-}
-
-.ws-switch__logo {
-  display: grid;
-  place-items: center;
-  width: 26px;
-  height: 26px;
-  flex: none;
-  border: 1px solid var(--green-line);
-  border-radius: 8px;
-  background: linear-gradient(155deg, var(--green-soft) 0%, #fff 100%);
-  color: var(--green-deep);
-  font-size: 11px;
-  font-weight: 750;
-}
-
-.ws-switch__body {
-  flex: 1;
-  min-width: 0;
-}
-
-.ws-switch__body b {
-  display: block;
-  color: var(--ink-900);
-  font-size: 11.5px;
-  font-weight: 680;
-  line-height: 1.4;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.ws-switch__body span {
-  display: block;
-  color: var(--text-tertiary);
-  font-size: 10px;
-  line-height: 1.4;
-}
-
-.ws-switch > .icon {
-  width: 14px;
-  height: 14px;
-  color: var(--ink-400);
-}
 
 .side-nav {
   display: flex;
