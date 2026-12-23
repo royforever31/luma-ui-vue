@@ -1118,3 +1118,20 @@ body.viewer-open { overflow: hidden; }
 
 /* Workspace table desktop: subtle breathing room below header line */
 .table-card .table tbody tr:first-child td { padding-top: 9px; }
+
+/* Mobile workspace tables: ensure first row gap overrides desktop rule */
+@media (max-width: 720px) {
+  .table-card .table th { padding-top: 8px; padding-bottom: 8px; }
+  .table-card .table td { padding-top: 11px; padding-bottom: 11px; }
+  .table-card .table tbody tr:first-child td { padding-top: 14px; }
+}
+
+/* Mobile LumaDataTable preview: gap between header line and first row */
+.tpl-viewport.is-mobile .luma-data-table .table thead th { padding-top: 8px; padding-bottom: 8px; }
+.tpl-viewport.is-mobile .luma-data-table .table tbody td { padding-top: 10px; padding-bottom: 10px; }
+.tpl-viewport.is-mobile .luma-data-table .table tbody tr:first-child td { padding-top: 14px; }
+@media (max-width: 720px) {
+  .luma-data-table .table thead th { padding-top: 8px; padding-bottom: 8px; }
+  .luma-data-table .table tbody td { padding-top: 10px; padding-bottom: 10px; }
+  .luma-data-table .table tbody tr:first-child td { padding-top: 14px; }
+}
