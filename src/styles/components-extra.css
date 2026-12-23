@@ -1754,3 +1754,6 @@ body.viewer-open { overflow: hidden; }
 .tpl-filter-grid .date-range__icon { width: 15px; height: 15px; }
 .tpl-filter-grid .date-range__segment { font-size: var(--ctl-font-sm, 13px); }
 .tpl-filter-grid .date-range__sep { font-size: 12px; }
+
+/* Rebalance filter grid so 13px date range shows full start/end dates */
+.tpl-filter-grid { grid-template-columns: minmax(0, .9fr) minmax(0, .74fr) minmax(0, .74fr) minmax(0, 1.82fr) auto; }
