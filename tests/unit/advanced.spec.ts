@@ -111,9 +111,29 @@ describe("advanced data & overlay components", () => {
     expect(simple.text()).toContain("第 1 / 5 页");
     await simple.find('[aria-label="下一页"]').trigger("click");
     expect(simple.emitted("update:modelValue")?.[0]).toEqual([2]);
-    const full = mount(LumaPagination, { props: { modelValue: 1, total: 5, pageSize: 10, showSizeChanger: true, showJumper: true } });
-    await full.find(".luma-pagination__select").setValue("20");
+    const full = mount(LumaPagination, { attachTo: document.body, props: { modelValue: 1, total: 5, pageSize: 10, showSizeChanger: true, showJumper: true } });
+    await full.find(".luma-pagination__select-trigger").trigger("click");
+    const items = document.querySelectorAll<HTMLButtonElement>(".luma-pagination__menu .menu__item");
+    expect(items.length).toBe(3);
+    items[1].click();
     expect(full.emitted("update:pageSize")?.[0]).toEqual([20]);
+    full.unmount();
+  });
+
+  it("Pagination floating quick jump grid and custom input", async () => {
+    const wrapper = mount(LumaPagination, { attachTo: document.body, props: { modelValue: 1, total: 12, showJumper: true } });
+    await wrapper.find(".luma-pagination__jump-trigger").trigger("click");
+    const pages = document.querySelectorAll<HTMLButtonElement>(".pagination-jump-panel__page");
+    expect(pages.length).toBe(12);
+    pages[4].click();
+    expect(wrapper.emitted("update:modelValue")?.[0]).toEqual([5]);
+    await wrapper.find(".luma-pagination__jump-trigger").trigger("click");
+    const input = wrapper.find<HTMLInputElement>(".pagination-jump-panel__input");
+    await input.setValue("3abc");
+    expect(input.element.value).toBe("3");
+    await input.trigger("keydown.enter");
+    expect(wrapper.emitted("update:modelValue")?.[1]).toEqual([3]);
+    wrapper.unmount();
   });
 
   it("Collapse toggles and respects accordion", async () => {

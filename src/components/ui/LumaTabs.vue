@@ -30,7 +30,7 @@ const root = ref<HTMLElement | null>(null);
 const indicator = ref<HTMLElement | null>(null);
 const ready = ref(false);
 let observer: ResizeObserver | null = null;
-const hasIndicator = () => props.variant === "underline" || props.variant === "pill";
+const hasIndicator = () => true;
 
 function measure() {
   const wrap = root.value;
@@ -38,15 +38,15 @@ function measure() {
   if (!wrap || !el || !wrap.offsetWidth || !hasIndicator()) return;
   const active = wrap.querySelector<HTMLElement>(".tab.is-active");
   if (!active) return;
-  if (props.variant === "pill") {
-    el.style.width = `${active.offsetWidth}px`;
-    el.style.height = `${active.offsetHeight}px`;
-    el.style.transform = `translate3d(${active.offsetLeft}px, ${active.offsetTop}px, 0)`;
-    wrap.classList.add("is-ready");
-  } else {
+  if (props.variant === "underline") {
     el.style.width = `${active.offsetWidth}px`;
     el.style.transform = `translate3d(${active.offsetLeft}px, 0, 0)`;
     wrap.classList.add("is-line-ready");
+  } else {
+    el.style.width = `${active.offsetWidth}px`;
+    el.style.height = `${active.offsetHeight + (props.variant === "card" ? 1 : 0)}px`;
+    el.style.transform = `translate3d(${active.offsetLeft}px, ${active.offsetTop}px, 0)`;
+    wrap.classList.add("is-ready");
   }
   ready.value = true;
 }
@@ -131,7 +131,7 @@ onBeforeUnmount(() => {
       ><LumaIcon name="x" /></span>
     </button>
     <button v-if="addable" class="tab__add" type="button" aria-label="新增标签" @click="emit('add')"><LumaIcon name="plus" /></button>
-    <span v-if="variant === 'pill'" ref="indicator" class="tabs__thumb" aria-hidden="true"></span>
-    <span v-else-if="variant === 'underline'" ref="indicator" class="tabs__line" aria-hidden="true"></span>
+    <span v-if="variant !== 'underline'" ref="indicator" class="tabs__thumb" aria-hidden="true"></span>
+    <span v-else ref="indicator" class="tabs__line" aria-hidden="true"></span>
   </div>
 </template>

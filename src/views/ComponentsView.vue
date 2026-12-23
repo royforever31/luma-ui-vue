@@ -346,6 +346,7 @@ function removeEditableTab(value: string) {
 }
 const viewPeriod = ref("day");
 const simplePage = ref(2);
+const enhancedPage = ref(1);
 const pageSizeValue = ref(10);
 const verticalSteps = [
   { title: "提交申请", desc: "填写基础信息", state: "done" as const },
@@ -1697,22 +1698,21 @@ onBeforeUnmount(() => window.removeEventListener("scroll", onScrollSpy));
                       </div>
                     </div>
                     <div class="demo__divider"></div>
-                    <div class="demo__grid-2">
-                      <div class="demo-group">
-                        <span class="demo-group__label">简洁分页与每页条数</span>
-                        <div class="demo__col">
-                          <LumaPagination v-model="simplePage" :total="12" simple aria-label="简洁分页" />
-                          <LumaPagination v-model="pageSizeValue" :total="12" :page-size="10" :page-sizes="[10, 20, 50]" show-size-changer show-jumper show-total :total-items="121" aria-label="完整分页增强" />
-                        </div>
+                    <div class="demo-group">
+                      <span class="demo-group__label">简洁分页与每页条数（浮层快速跳转 · 右侧）</span>
+                      <div class="demo__col">
+                        <LumaPagination v-model="simplePage" :total="12" simple aria-label="简洁分页" />
+                        <LumaPagination v-model="enhancedPage" v-model:page-size="pageSizeValue" :total="12" :page-sizes="[10, 20, 50]" show-size-changer show-jumper show-total :total-items="121" aria-label="完整分页增强" />
                       </div>
-                      <div class="demo-group">
-                        <span class="demo-group__label">Modal 尺寸与 Drawer 方向</span>
-                        <div class="demo__row demo__row--gap-sm">
-                          <LumaButton v-for="item in modalSizes" :key="item.key" variant="outline" @click="sizeModal = item.key; sizeModalOpen = true">{{ item.label }}</LumaButton>
-                        </div>
-                        <div class="demo__row demo__row--gap-sm" style="margin-top:8px">
-                          <LumaButton v-for="placement in (['right', 'left', 'top', 'bottom'] as const)" :key="placement" variant="outline" @click="drawerPlacement = placement; placementDrawerOpen = true">Drawer {{ placement }}</LumaButton>
-                        </div>
+                    </div>
+                    <div class="demo__divider"></div>
+                    <div class="demo-group">
+                      <span class="demo-group__label">Modal 尺寸与 Drawer 方向</span>
+                      <div class="demo__row demo__row--gap-sm">
+                        <LumaButton v-for="item in modalSizes" :key="item.key" variant="outline" @click="sizeModal = item.key; sizeModalOpen = true">{{ item.label }}</LumaButton>
+                      </div>
+                      <div class="demo__row demo__row--gap-sm" style="margin-top:8px">
+                        <LumaButton v-for="placement in (['right', 'left', 'top', 'bottom'] as const)" :key="placement" variant="outline" @click="drawerPlacement = placement; placementDrawerOpen = true">Drawer {{ placement }}</LumaButton>
                       </div>
                     </div>
                     <div class="demo__divider"></div>
