@@ -1152,7 +1152,7 @@ onBeforeUnmount(() => window.removeEventListener("scroll", onScrollSpy));
                     </div>
                     <span class="demo__meta">filter / select / sort / pagination</span>
                   </header>
-                  <div class="demo__stage demo__stage--flush">
+                  <div class="demo__stage demo__stage--flush dt-demo-stage">
                     <section class="card tpl-crud-card dt-demo-card">
                       <div class="tpl-crud-filter">
                         <div class="tpl-filter-grid">

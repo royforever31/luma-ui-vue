@@ -1513,3 +1513,7 @@ body.viewer-open { overflow: hidden; }
   .dt-demo-card .tpl-crud-filter,
   .dt-assets-card .tpl-crud-filter { padding: 12px; }
 }
+
+/* Avoid double border/shadow around reference-style demo table inside flush stage */
+.demo__stage--flush.dt-demo-stage { border: 0; border-radius: 0; background: transparent; overflow: visible; }
+.dt-demo-card { border-radius: 16px; }
