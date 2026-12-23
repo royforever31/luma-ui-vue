@@ -1936,3 +1936,10 @@ body.viewer-open { overflow: hidden; }
 
 /* Card tone surfaces must not pick up backdrop through transparent gradient stops */
 .card--tone, .card--hl { background-color: var(--surface); }
+
+/* Fullscreen layout preview: let the right-side main area use the full width */
+.browser.is-fullscreen .workspace-assets,
+.browser.is-fullscreen .workspace-detail .detail-wrap,
+.browser.is-fullscreen .workspace-settings .settings-wrap,
+.browser.is-fullscreen .workspace-billing .billing-page,
+.browser.is-fullscreen .table-main { max-width: none; }
