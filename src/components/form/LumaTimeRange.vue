@@ -34,11 +34,12 @@ const duration = computed(() => {
 
 <template>
   <div class="field time-range">
-    <span class="field__label">{{ label }}</span>
+    <span v-if="label" class="field__label">{{ label }}</span>
     <div class="time-range__inputs">
-      <LumaTimePicker :model-value="modelValue.start" aria-label="选择开始时间" @update:model-value="emit('update:modelValue', { ...modelValue, start: $event })" />
+      <LumaIcon class="time-range__icon" name="clock" />
+      <LumaTimePicker bare class="time-range__picker" :model-value="modelValue.start" aria-label="选择开始时间" @update:model-value="emit('update:modelValue', { ...modelValue, start: $event })" />
       <span class="time-range__sep">至</span>
-      <LumaTimePicker :model-value="modelValue.end" aria-label="选择结束时间" @update:model-value="emit('update:modelValue', { ...modelValue, end: $event })" />
+      <LumaTimePicker bare class="time-range__picker time-range__picker--end" :model-value="modelValue.end" aria-label="选择结束时间" @update:model-value="emit('update:modelValue', { ...modelValue, end: $event })" />
     </div>
     <span class="time-range__hint">自动计算：<b :class="{ 'is-error': duration.error, 'is-done': !duration.error }">{{ duration.text }}</b></span>
   </div>

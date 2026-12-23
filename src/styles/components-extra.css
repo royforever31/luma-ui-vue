@@ -1609,3 +1609,47 @@ body.viewer-open { overflow: hidden; }
 .alert__actions .btn--link { color: var(--tone-deep); font-size: 11.5px; font-weight: 650; text-decoration: underline; text-underline-offset: 2px; }
 .alert__actions .btn--link:hover { color: var(--tone); text-decoration-color: currentColor; }
 .alert__close:hover { background: color-mix(in srgb, var(--surface) 78%, transparent); color: var(--ink-800); }
+
+/* TimeRange · combined input style aligned with DateRange */
+.time-range__inputs {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  height: var(--ctl-h-sm);
+  padding: 0 10px;
+  border: 1px solid var(--line-strong);
+  border-radius: var(--ctl-radius-sm);
+  background: var(--surface-input);
+  box-shadow: var(--shadow-xs);
+  min-width: 0;
+  transition: border-color var(--dur), box-shadow var(--dur), background var(--dur);
+}
+.time-range__inputs:hover { border-color: var(--line-strong); background: var(--surface); }
+.time-range__inputs:focus-within,
+.time-range__inputs:has(.time-picker.is-open) { border-color: var(--brand); box-shadow: var(--focus-ring); }
+.time-range__icon { width: 14px; height: 14px; flex: none; color: var(--text-tertiary); pointer-events: none; }
+.time-range__inputs .dropdown.time-picker { flex: 0 1 auto; min-width: 0; height: 100%; align-items: center; }
+.time-picker--bare .select-trigger {
+  width: auto;
+  min-width: 38px;
+  height: 100%;
+  justify-content: flex-start;
+  gap: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  color: var(--ink-900);
+  font: inherit;
+  font-size: 12.5px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+.time-picker--bare .select-trigger:hover { border: 0; background: transparent; box-shadow: none; color: var(--brand-deep); }
+.time-picker--bare .select-trigger:focus-visible { outline: none; box-shadow: none; }
+.time-picker--bare .select-trigger__lead { gap: 0; overflow: visible; }
+.time-picker--bare .select-trigger .icon { display: none; }
+.time-range__inputs .time-picker--bare > .time-menu { left: 0; min-width: 138px; }
+.time-range__inputs .time-picker--bare.time-range__picker--end > .time-menu { left: auto; right: 0; }
+.time-range__inputs .time-picker.is-open > .select-trigger { color: var(--brand-deep); }
