@@ -452,7 +452,9 @@
 .tpl-viewport.is-mobile { max-width: 390px; padding: 10px; }
 .tpl-viewport.is-compact .tpl-page { padding: 10px; gap: 8px; }
 .tpl-viewport.is-compact .tpl-page .card { padding: 11px; }
-.tpl-viewport.is-compact .tpl-page .tpl-filter-card, .tpl-viewport.is-compact .tpl-page .tpl-table-card, .tpl-viewport.is-compact .tpl-page .tpl-wizard-steps, .tpl-viewport.is-compact .tpl-page .tpl-wizard-card { padding: 10px; }
+.tpl-viewport.is-compact .tpl-page .tpl-wizard-steps, .tpl-viewport.is-compact .tpl-page .tpl-wizard-card { padding: 10px; }
+.tpl-viewport.is-compact .tpl-page .tpl-crud-card { padding: 0 !important; }
+.tpl-viewport.is-compact .tpl-crud-filter { padding: 10px 12px; }
 .tpl-viewport.is-compact .tpl-head h1 { font-size: 19px; }
 .tpl-viewport.is-compact .tpl-head p { display: none; }
 .tpl-browser-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; padding: 0 4px; color: var(--text-tertiary); font-size: 11.5px; }
@@ -466,7 +468,6 @@
 .tpl-head p { max-width: 640px; margin-top: 5px; color: var(--text-tertiary); font-size: 12.5px; line-height: 1.65; }
 .tpl-head__actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 .tpl-page .table-demo-head { padding: 14px 16px 10px; }
-.tpl-table-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; padding: 10px 16px 12px; color: var(--text-tertiary); font-size: 11.5px; }
 .tpl-expand-row { display: flex; align-items: flex-end; gap: 14px 22px; flex-wrap: wrap; padding: 4px 0; }
 .tpl-expand-item { display: flex; flex-direction: column; gap: 2px; font-size: 12px; }
 .tpl-expand-item > span { color: var(--text-tertiary); font-size: 10.5px; }
@@ -476,12 +477,14 @@
 .tpl-form-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 14px; }
 
 /* CRUD */
-.tpl-filter-card { padding: 14px 16px !important; }
-.tpl-filter-grid { display: grid; grid-template-columns: 1.15fr 1fr 1fr 1.75fr auto; gap: 10px; align-items: end; }
-.tpl-filter-actions { display: flex; align-items: center; gap: 6px; padding-bottom: 1px; }
-.tpl-table-card { padding: 0 !important; overflow: visible; }
-.tpl-table-card .table-foot { padding: 12px 16px; }
-.tpl-table-card .luma-data-table__tools { padding-right: 16px; }
+.tpl-crud-card { padding: 0 !important; overflow: visible; border-radius: inherit; }
+.tpl-crud-filter { padding: 14px 16px; border-bottom: 1px solid var(--line-soft); border-radius: 16px 16px 0 0; background: var(--surface-2); }
+.tpl-crud-card .table-foot { padding: 12px 16px; border-radius: 0 0 16px 16px; }
+.tpl-filter-grid { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, .82fr) minmax(0, .82fr) minmax(0, 1.65fr) auto; gap: 10px; align-items: end; }
+.tpl-filter-actions { display: flex; align-items: center; gap: 5px; padding-bottom: 1px; }
+.tpl-filter-actions__divider { width: 1px; height: 20px; margin: 0 2px; background: var(--line); }
+.tpl-filter-actions .icon-btn--surface { border-color: var(--line-strong); border-radius: 11px; color: var(--ink-800); box-shadow: 0 2px 6px rgba(40, 35, 80, .08), 0 1px 1px rgba(40, 35, 80, .04); }
+.tpl-filter-actions .icon-btn--surface .icon { width: 14px; height: 14px; }
 
 /* Wizard */
 .tpl-wizard-steps { padding: 16px 20px !important; }
@@ -852,6 +855,8 @@
 .tpl-viewport.is-mobile .tpl-otp-input { width: 38px !important; height: 44px !important; }
 .tpl-viewport.is-mobile .tpl-head p { display: none; }
 .tpl-viewport.is-mobile .tpl-page .card { padding: 12px; }
+.tpl-viewport.is-mobile .tpl-crud-card { padding: 0 !important; }
+.tpl-viewport.is-mobile .tpl-crud-filter { padding: 12px; }
 .tpl-viewport.is-mobile .tpl-settings-shell { padding: 0 !important; }
 .tpl-viewport.is-mobile .tpl-settings-body { padding: 12px; }
 .tpl-viewport.is-mobile .tpl-settings-shell > .tabs { padding: 0 10px; }
@@ -872,6 +877,7 @@
   .tpl-phone { width: 100%; }
   .tpl-viewport { padding: 8px; }
   .tpl-page { padding: 10px; }
+  .tpl-crud-filter { padding: 12px; }
   .tpl-browser-toolbar__controls { width: 100%; }
 }
 

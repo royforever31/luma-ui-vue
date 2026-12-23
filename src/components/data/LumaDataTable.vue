@@ -38,6 +38,8 @@ const props = withDefaults(defineProps<{
   batchActions?: boolean;
   searchValue?: string;
   showPageSize?: boolean;
+  showHeader?: boolean;
+  hiddenColumnKeys?: string[];
 }>(), {
   title: "素材表现明细",
   subtitle: "",
@@ -55,7 +57,9 @@ const props = withDefaults(defineProps<{
   columnSettings: false,
   batchActions: false,
   searchValue: "",
-  showPageSize: false
+  showPageSize: false,
+  showHeader: true,
+  hiddenColumnKeys: () => []
 });
 
 const emit = defineEmits<{
@@ -83,7 +87,7 @@ watch(() => props.columns, (cols) => {
   if (!visibleKeys.value.length) visibleKeys.value = keys;
 }, { deep: true });
 
-const visibleColumns = computed(() => props.columns.filter((column) => visibleKeys.value.includes(column.key)));
+const visibleColumns = computed(() => props.columns.filter((column) => visibleKeys.value.includes(column.key) && !props.hiddenColumnKeys.includes(column.key)));
 const filtered = computed(() => {
   const q = query.value.trim().toLowerCase();
   if (!q) return props.rows;
@@ -164,7 +168,7 @@ function formatCell(value: unknown) { return value === null || value === undefin
 
 <template>
   <div class="data-table luma-data-table">
-    <div class="table-demo-head luma-data-table__head">
+    <div v-if="showHeader" class="table-demo-head luma-data-table__head">
       <div class="table-demo-head__title">
         <b>{{ title }}</b>
         <span>{{ subtitle || `共 ${filtered.length} 条示例数据 · 点击表头可全选` }}</span>
