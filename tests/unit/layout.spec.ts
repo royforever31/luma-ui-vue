@@ -1,9 +1,10 @@
-import { beforeEach, describe, expect, it } from "vitest";
+import { beforeEach, describe, expect, it, vi } from "vitest";
 import { mount } from "@vue/test-utils";
 import { nextTick } from "vue";
 import WorkspaceShell from "@/components/layout/WorkspaceShell.vue";
 import UserMenu from "@/components/layout/UserMenu.vue";
 import { clearNotifications, showNotification, useNotifications } from "@/composables/notification";
+import router from "@/router";
 
 describe("unified workspace shell", () => {
   it("renders the shared sidebar shell with bottom-left user menu and no top-right notification/avatar", () => {
@@ -35,7 +36,7 @@ describe("user menu notification center", () => {
     clearNotifications();
   });
 
-  it("shows unread badge and notification list in the bottom-left popup", async () => {
+  it("shows only a notification count entry in the bottom-left popup", async () => {
     showNotification({ title: "测试通知一", message: "第一条通知内容", tone: "green", time: "刚刚" });
     showNotification({ title: "测试通知二", message: "第二条通知内容", tone: "gold", time: "1 分钟前" });
     const wrapper = mount(UserMenu, { attachTo: document.body });
@@ -44,31 +45,22 @@ describe("user menu notification center", () => {
     await wrapper.find(".user-trigger").trigger("click");
     await nextTick();
     expect(wrapper.find(".user-menu").exists()).toBe(true);
-    expect(wrapper.findAll(".user-notice__item")).toHaveLength(2);
-    expect(wrapper.find(".user-notice__count").text()).toBe("2");
-
-    await wrapper.find(".user-notice__body").trigger("click");
-    await nextTick();
-    expect(wrapper.find(".user-notice__item").classes()).toContain("is-read");
-    expect(wrapper.find(".side-user__dot").text()).toBe("1");
-
-    await wrapper.find(".user-notice__action").trigger("click");
-    await nextTick();
-    expect(wrapper.findAll(".user-notice__item.is-read")).toHaveLength(2);
-    expect(wrapper.find(".side-user__dot").exists()).toBe(false);
-    expect(wrapper.find(".user-notice__action").exists()).toBe(false);
-
-    await wrapper.find(".user-notice__close").trigger("click");
-    await nextTick();
-    expect(wrapper.findAll(".user-notice__item")).toHaveLength(1);
+    expect(wrapper.find(".user-menu__notice").text()).toContain("通知");
+    expect(wrapper.find(".user-menu__notice-count").text()).toBe("2");
+    expect(wrapper.find(".user-notice__item").exists()).toBe(false);
+    expect(wrapper.text()).not.toContain("测试通知一");
     wrapper.unmount();
   });
 
-  it("renders an empty state when there are no notifications", async () => {
+  it("routes the notification entry to the notification center page", async () => {
+    const push = vi.spyOn(router, "push").mockResolvedValue(undefined as never);
     const wrapper = mount(UserMenu, { attachTo: document.body });
     await wrapper.find(".user-trigger").trigger("click");
     await nextTick();
-    expect(wrapper.find(".user-notice__empty").text()).toContain("暂无通知");
+    expect(wrapper.find(".user-menu__notice-count").text()).toBe("0");
+    await wrapper.find(".user-menu__notice").trigger("click");
+    expect(push).toHaveBeenCalledWith({ path: "/templates", query: { template: "notifications" } });
+    push.mockRestore();
     wrapper.unmount();
   });
 

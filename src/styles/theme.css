@@ -1496,8 +1496,8 @@ body.docs::before {
 }
 
 .app-side .user-menu-wrap--up > .user-menu {
-  width: 304px;
-  max-width: min(304px, calc(100vw - 24px));
+  width: 280px;
+  max-width: min(280px, calc(100vw - 24px));
 }
 
 .user-notice {
@@ -1690,3 +1690,14 @@ body.docs::before {
   height: 18px;
   opacity: .6;
 }
+
+/* Notification is a page entry inside the user menu: show count only */
+.user-menu__notice { margin-bottom: 2px; }
+.user-menu__notice-count {
+  margin-left: auto; display: inline-grid; place-items: center; min-width: 20px; height: 20px; padding: 0 6px;
+  border-radius: 999px; background: var(--brand-soft); color: var(--brand-deep);
+  font-size: 10px; font-weight: 700; font-variant-numeric: tabular-nums;
+}
+.user-menu__notice-count.is-zero { background: var(--surface-4); color: var(--text-tertiary); }
+.user-menu__notice-arrow { width: 13px !important; height: 13px !important; margin-left: 2px; color: var(--text-tertiary); transition: color var(--dur-fast), transform var(--dur-fast); }
+.user-menu__notice:hover .user-menu__notice-arrow { color: var(--brand); transform: translateX(2px); }

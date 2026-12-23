@@ -2,11 +2,11 @@
 import { computed, onBeforeUnmount, onMounted, ref } from "vue";
 import LumaIcon from "../ui/LumaIcon.vue";
 import LumaSegmented from "../ui/LumaSegmented.vue";
-import NotificationPanel from "./NotificationPanel.vue";
 import { clickOutside } from "@/directives/clickOutside";
 import { useTheme } from "@/composables/theme";
 import { useNotifications } from "@/composables/notification";
 import { showToast } from "@/composables/toast";
+import router from "@/router";
 
 const { state, schemes, applyPrimary, applyTheme } = useTheme();
 const { unreadCount } = useNotifications();
@@ -37,6 +37,10 @@ function runAction(action: typeof actions[number] | { label: "退出登录"; ico
   showToast({ title: action.title, message: action.message, tone: action.tone as "brand" | "blue" | "neutral" | "red" });
   close();
   root.value?.querySelector<HTMLElement>(".user-trigger")?.focus();
+}
+function openNotifications() {
+  close();
+  router.push({ path: "/templates", query: { template: "notifications" } });
 }
 function onKeydown(event: KeyboardEvent) {
   if (event.key === "Escape" && open.value) {
@@ -82,7 +86,11 @@ onBeforeUnmount(() => document.removeEventListener("keydown", onKeydown));
         </div>
       </div>
 
-      <NotificationPanel />
+      <button class="menu__item user-menu__notice" type="button" @click="openNotifications">
+        <LumaIcon name="bell" />通知
+        <span class="user-menu__notice-count" :class="{ 'is-zero': !unreadCount }" :aria-label="`${unreadCount} 条未读通知`">{{ unreadLabel }}</span>
+        <LumaIcon class="user-menu__notice-arrow" name="arrow-right" />
+      </button>
 
       <div class="user-menu__section">
         <div class="user-menu__label">显示模式</div>
