@@ -3,6 +3,7 @@ import { computed, reactive, ref } from "vue";
 import LumaButton from "@/components/ui/LumaButton.vue";
 import LumaIcon from "@/components/ui/LumaIcon.vue";
 import LumaSteps, { type StepItem } from "@/components/ui/LumaSteps.vue";
+import LumaSegmented from "@/components/ui/LumaSegmented.vue";
 import LumaForm from "@/components/form/LumaForm.vue";
 import LumaFormItem from "@/components/form/LumaFormItem.vue";
 import LumaInput from "@/components/form/LumaInput.vue";
@@ -139,11 +140,7 @@ const summaryItems = [
             </LumaFormItem>
           </div>
           <LumaFormItem prop="type" label="活动类型" required>
-            <div class="segmented segmented--fill tpl-type-switch" role="group" aria-label="活动类型">
-              <button v-for="item in typeOptions" :key="item.value" class="segmented__btn" :class="{ 'is-active': model.type === item.value }" type="button" :aria-pressed="model.type === item.value ? 'true' : 'false'" @click="model.type = item.value">
-                <LumaIcon :name="item.icon" />{{ item.label }}
-              </button>
-            </div>
+            <LumaSegmented v-model="model.type" :options="typeOptions" fill class="tpl-type-switch" aria-label="活动类型" />
           </LumaFormItem>
           <LumaFormItem prop="description" label="活动备注" optional hint="最多 120 个字符">
             <LumaTextarea v-model="model.description" :maxlength="120" placeholder="补充目标人群、核心卖点或投放注意事项…" />

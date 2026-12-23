@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="800" viewBox="0 0 1200 800">
+  <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#B45332"/><stop offset=".55" stop-color="#E2A044"/><stop offset="1" stop-color="#FAECD5"/></linearGradient></defs>
+  <rect width="1200" height="800" fill="url(#g)"/>
+  <circle cx="920" cy="190" r="130" fill="#fff" opacity=".22"/>
+  <path d="M0 640 C240 560 420 660 620 600 C860 530 1010 570 1200 500 L1200 800 L0 800 Z" fill="#fff" opacity=".16"/>
+  <text x="72" y="610" font-family="system-ui, -apple-system, sans-serif" font-size="56" font-weight="700" fill="#fff">早八人的早餐 · 场景</text>
+  <text x="74" y="668" font-family="system-ui, -apple-system, sans-serif" font-size="26" fill="#fff" opacity=".84">LUMA · 视频号场景短片</text>
+</svg>
