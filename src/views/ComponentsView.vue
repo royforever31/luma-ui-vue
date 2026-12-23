@@ -2,6 +2,12 @@
 import { computed, onBeforeUnmount, onMounted, reactive, ref } from "vue";
 import LumaIcon from "@/components/ui/LumaIcon.vue";
 import LumaCard from "@/components/ui/LumaCard.vue";
+import LumaPageHeader from "@/components/ui/LumaPageHeader.vue";
+import LumaHeroPanel from "@/components/ui/LumaHeroPanel.vue";
+import LumaList from "@/components/ui/LumaList.vue";
+import LumaListItem from "@/components/ui/LumaListItem.vue";
+import LumaPriceCard from "@/components/ui/LumaPriceCard.vue";
+
 import LumaTooltip from "@/components/ui/LumaTooltip.vue";
 import LumaEmpty from "@/components/ui/LumaEmpty.vue";
 import LumaSkeleton from "@/components/ui/LumaSkeleton.vue";
@@ -1825,7 +1831,7 @@ onBeforeUnmount(() => window.removeEventListener("scroll", onScrollSpy));
                     <p class="comp-sub">基础卡、色调卡、高亮卡与玻璃卡，以及摘要、提示与快捷操作容器。</p>
                   </div>
                 </div>
-                <span class="comp-count">2 组示例</span>
+                <span class="comp-count">3 组示例</span>
               </header>
               <div class="demo-grid">
                 <article class="demo demo--full">
@@ -1904,6 +1910,43 @@ onBeforeUnmount(() => window.removeEventListener("scroll", onScrollSpy));
                           <div class="list-item"><span class="status-dot" style="background:var(--blue)"></span><span class="list-item__body">小红书 · 31% <small>¥2,464.13</small></span></div>
                           <div class="list-item"><span class="status-dot" style="background:var(--pink)"></span><span class="list-item__body">视频号 · 23% <small>¥1,828.22</small></span></div>
                         </div>
+                      </div>
+                    </div>
+                  </div>
+                </article>
+
+                <article class="demo demo--full">
+                  <header class="demo__head">
+                    <div>
+                      <h3 class="demo__title">页面通用组件</h3>
+                      <p class="demo__desc">页头、柔光概览、通用列表与定价卡均由组件库统一提供，布局与模板直接组合复用。</p>
+                    </div>
+                    <span class="demo__meta">header / hero / list / price</span>
+                  </header>
+                  <div class="demo__stage">
+                    <div style="display:flex;flex-direction:column;gap:14px;width:100%">
+                      <LumaPageHeader eyebrow="Page header" title="页面标题区域" description="统一页头结构，右侧可放操作按钮。">
+                        <template #actions><LumaButton variant="outline" icon="sliders">设置</LumaButton><LumaButton icon="plus">新建</LumaButton></template>
+                      </LumaPageHeader>
+                      <LumaHeroPanel tone="brand" eyebrow="Hero panel" title="柔光概览面板" description="用于控制台摘要、安全中心和账单摘要等页头概览区域。">
+                        <template #aside><LumaBadge tone="brand" dot>实时同步</LumaBadge></template>
+                      </LumaHeroPanel>
+                      <div class="demo__grid-2">
+                        <LumaList label="最近动态">
+                          <LumaListItem :clickable="true" tone="brand">
+                            <template #icon><span class="icon-tile icon-tile--sm" data-tone="brand"><LumaIcon name="bell" /></span></template>
+                            <template #title>投放计划已通过审核</template>
+                            <template #meta>2 分钟前</template>
+                            <template #description>「夏日气泡水 · 15s 种草」已进入投放队列。</template>
+                          </LumaListItem>
+                          <LumaListItem :clickable="true" tone="green">
+                            <template #icon><span class="icon-tile icon-tile--sm" data-tone="green"><LumaIcon name="check-circle" /></span></template>
+                            <template #title>数据同步完成</template>
+                            <template #meta>18 分钟前</template>
+                            <template #description>成交数据已同步至最新，共 121 条记录。</template>
+                          </LumaListItem>
+                        </LumaList>
+                        <LumaPriceCard name="团队版" description="适合需要协同与完整数据看板的增长团队。" price="¥199" period="/ 月 · 每位成员" :features="['无限投放计划与素材', '完整柔光 KPI 与趋势看板', '团队协作与权限管理']" action-label="开始 14 天试用" action-variant="primary" highlight badge="最受欢迎" />
                       </div>
                     </div>
                   </div>
