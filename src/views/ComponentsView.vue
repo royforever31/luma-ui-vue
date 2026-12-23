@@ -1296,13 +1296,13 @@ onBeforeUnmount(() => window.removeEventListener("scroll", onScrollSpy));
                     <div class="alert-stack">
                       <LumaAlert v-if="visibleAlerts.includes('blue')" tone="blue" icon="info" title="数据将于今晚 23:00 例行同步" description="期间看板数据可能延迟约 5 分钟，不影响已发布内容。" @close="closeAlert('blue')">
                         <template #actions>
-                          <button class="btn btn--link btn--sm" type="button" data-toast-title="维护公告" data-toast-message="本次同步预计持续 10 分钟，完成后会自动刷新看板。" data-toast-tone="blue">查看维护公告</button>
+                          <button class="btn btn--link btn--sm" type="button" data-toast-title="维护公告" data-toast-message="本次同步预计持续 10 分钟，完成后会自动刷新看板。" data-toast-tone="blue">查看维护公告 <LumaIcon name="arrow-right" /></button>
                         </template>
                       </LumaAlert>
                       <LumaAlert v-if="visibleAlerts.includes('green')" tone="green" icon="check-circle" title="素材已通过审核" description="「夏日气泡水 · 15s 种草」已加入今日发布队列。" @close="closeAlert('green')" />
                       <LumaAlert v-if="visibleAlerts.includes('gold')" tone="gold" icon="alert-triangle" title="预算消耗已达到 80%" description="按当前速度，预计 4 小时后耗尽本周预算。" @close="closeAlert('gold')">
                         <template #actions>
-                          <LumaButton variant="gold" data-toast-title="预算面板已打开" data-toast-message="演示环境：这里会打开预算调整面板。" data-toast-tone="gold">调整预算</LumaButton>
+                          <button class="btn btn--link btn--sm" type="button" data-toast-title="预算面板已打开" data-toast-message="演示环境：这里会打开预算调整面板。" data-toast-tone="gold">调整预算 <LumaIcon name="arrow-right" /></button>
                         </template>
                       </LumaAlert>
                       <LumaAlert v-if="visibleAlerts.includes('red')" tone="red" icon="alert-circle" title="支付渠道授权已失效" description="请重新连接支付渠道，避免影响正在投放的计划。" @close="closeAlert('red')" />
