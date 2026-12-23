@@ -123,7 +123,6 @@ const queueInitial: QueueRow[] = [
 ];
 const activeNavTab = ref("overview");
 const activePillTab = ref("all");
-const page = ref(1);
 const visibleAlerts = ref<string[]>(["blue", "green", "gold"]);
 function closeAlert(id: string) {
   visibleAlerts.value = visibleAlerts.value.filter((item) => item !== id);
@@ -965,23 +964,16 @@ onBeforeUnmount(() => window.removeEventListener("scroll", onScrollSpy));
                 <article class="demo demo--full">
                   <header class="demo__head">
                     <div>
-                      <h3 class="demo__title">面包屑、分页与步骤条</h3>
-                      <p class="demo__desc">当前页用加粗墨色标识，不使用链接样式；分页与步骤条共享一致的层次语言。</p>
+                      <h3 class="demo__title">面包屑与步骤条</h3>
+                      <p class="demo__desc">当前页用加粗墨色标识，不使用链接样式；面包屑与步骤条共享一致的层次语言。</p>
                     </div>
-                    <span class="demo__meta">breadcrumbs / pagination / steps</span>
+                    <span class="demo__meta">breadcrumbs / steps</span>
                   </header>
                   <div class="demo__stage">
-                    <div class="demo__grid-2">
-                      <div class="demo-group">
-                        <span class="demo-group__label">面包屑 Breadcrumbs</span>
-                        <LumaBreadcrumbs :items="breadcrumbItems" />
-                        <p class="demo__note" style="margin-top:10px">当前页用加粗墨色标识，不使用链接样式；上级页面保持可点击。</p>
-                      </div>
-                      <div class="demo-group">
-                        <span class="demo-group__label">分页 Pagination</span>
-                        <LumaPagination v-model="page" :total="8" aria-label="完整分页" />
-                        <p class="demo__note" style="margin-top:10px">当前第 {{ page }} / 8 页，支持上一页 / 下一页与页码跳转。</p>
-                      </div>
+                    <div class="demo-group">
+                      <span class="demo-group__label">面包屑 Breadcrumbs</span>
+                      <LumaBreadcrumbs :items="breadcrumbItems" />
+                      <p class="demo__note" style="margin-top:10px">当前页用加粗墨色标识，不使用链接样式；上级页面保持可点击。</p>
                     </div>
                     <div class="demo__divider"></div>
                     <LumaSteps :steps="stepItems" clickable aria-label="投放计划进度（可点击）" @step-click="selectStep" />
