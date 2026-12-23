@@ -261,7 +261,7 @@ function formatCell(value: unknown) { return value === null || value === undefin
       </table>
     </div>
     <div class="table-foot">
-      <span>已选 <b style="color:var(--ink-900)">{{ selected.length }}</b> 项 · 显示 <b style="color:var(--ink-900)">{{ filtered.length }}</b> 条</span>
+      <span>已选 <b style="color:var(--ink-900)">{{ selected.length }}</b> 项</span>
       <LumaPagination
         v-if="totalPages > 1 || showPageSize"
         v-model="page"
