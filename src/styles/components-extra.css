@@ -2031,3 +2031,12 @@ body.viewer-open { overflow: hidden; }
 .app .card__desc { font-size: 11px; line-height: 1.55; }
 .tpl-settings-shell > .tabs { padding: 14px 16px 0; }
 .tpl-viewport.is-mobile .tpl-settings-shell > .tabs { padding: 12px 10px 0; }
+
+/* Compact steps variant (library spec, used by layout progress cards) */
+.steps--compact { margin: 0 0 14px; }
+.steps--compact .step__dot { width: 24px; height: 24px; font-size: 10.5px; }
+.steps--compact .step__dot .icon { width: 12px; height: 12px; }
+.steps--compact .step__body { padding: 1px 8px 0 8px; }
+.steps--compact .step__title { font-size: 11.5px; }
+.steps--compact .step__desc { font-size: 10.5px; }
+.steps--compact .step__line { margin-top: 11px; min-width: 12px; }

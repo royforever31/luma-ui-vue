@@ -559,7 +559,7 @@ onBeforeUnmount(() => {
                                     </div>
                                     <LumaBadge tone="brand">68%</LumaBadge>
                                   </div>
-                                  <LumaSteps class="steps--mini" :steps="detailSteps" aria-label="执行步骤" />
+                                  <LumaSteps compact :steps="detailSteps" aria-label="执行步骤" />
                                   <div class="steps-progress-row">
                                     <LumaIcon name="activity" style="width:15px;height:15px;color:var(--brand)" />
                                     <LumaProgress :value="68" tone="brand" aria-label="项目整体进度" />

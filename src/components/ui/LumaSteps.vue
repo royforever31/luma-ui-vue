@@ -8,7 +8,7 @@ export interface StepItem {
   disabled?: boolean;
 }
 
-withDefaults(defineProps<{ steps: StepItem[]; ariaLabel?: string; orientation?: "horizontal" | "vertical"; clickable?: boolean }>(), { ariaLabel: "步骤条", orientation: "horizontal", clickable: false });
+withDefaults(defineProps<{ steps: StepItem[]; ariaLabel?: string; orientation?: "horizontal" | "vertical"; clickable?: boolean; compact?: boolean }>(), { ariaLabel: "步骤条", orientation: "horizontal", clickable: false, compact: false });
 const emit = defineEmits<{ "step-click": [index: number, step: StepItem] }>();
 
 function select(index: number, step: StepItem) {
@@ -17,7 +17,7 @@ function select(index: number, step: StepItem) {
 </script>
 
 <template>
-  <div class="steps" :class="{ 'steps--vertical': orientation === 'vertical', 'steps--clickable': clickable }" role="list" :aria-label="ariaLabel">
+  <div class="steps" :class="{ 'steps--vertical': orientation === 'vertical', 'steps--clickable': clickable, 'steps--compact': compact }" role="list" :aria-label="ariaLabel">
     <div
       v-for="(step, index) in steps"
       :key="step.title"
