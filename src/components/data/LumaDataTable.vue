@@ -169,7 +169,7 @@ function formatCell(value: unknown) { return value === null || value === undefin
 </script>
 
 <template>
-  <div class="data-table luma-data-table">
+  <div class="data-table luma-data-table" :class="{ 'luma-data-table--with-head': showHeader }">
     <div v-if="showHeader" class="table-demo-head luma-data-table__head">
       <div class="table-demo-head__title">
         <b>{{ title }}</b>

@@ -2456,3 +2456,10 @@ body.viewer-open { overflow: hidden; }
 
 .luma-filter-bar__fields > .luma-filter-bar__field--search { min-width: 110px; }
 .luma-filter-bar__fields > .luma-filter-bar__field--select { min-width: 96px; }
+
+/* LumaDataTable inside cards: single header divider and rounded footer corners */
+.luma-data-table--with-head .table thead th { border-top: 0; }
+.luma-data-table .table-foot {
+  border-radius: 0 0 calc(var(--r-lg, 17px) - 1px) calc(var(--r-lg, 17px) - 1px);
+}
+.tpl-campaign-table:not(.luma-card--pad-md) .table-foot { border-radius: 0 0 16px 16px; }
