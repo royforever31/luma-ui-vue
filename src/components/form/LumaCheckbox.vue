@@ -6,7 +6,8 @@ const props = withDefaults(defineProps<{
   indeterminate?: boolean;
   disabled?: boolean;
   label?: string;
-}>(), { indeterminate: false, disabled: false });
+  hideText?: boolean;
+}>(), { indeterminate: false, disabled: false, hideText: false });
 
 const emit = defineEmits<{ "update:modelValue": [value: boolean] }>();
 const input = ref<HTMLInputElement | null>(null);
@@ -34,6 +35,6 @@ watch(() => props.indeterminate, syncIndeterminate);
         <path class="check__dash" d="M4.2 8h7.6"></path>
       </svg>
     </span>
-    <span class="check__text"><slot>{{ label }}</slot></span>
+    <span v-if="!hideText" class="check__text"><slot>{{ label }}</slot></span>
   </label>
 </template>

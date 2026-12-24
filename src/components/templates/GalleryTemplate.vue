@@ -14,6 +14,7 @@ import LumaImagePreview, { type PreviewImage } from "@/components/overlay/LumaIm
 import LumaUploadGallery, { type GalleryUploadItem } from "@/components/form/LumaUploadGallery.vue";
 import { showToast } from "@/composables/toast";
 import LumaCard from "@/components/ui/LumaCard.vue";
+import LumaMediaCard from "@/components/ui/LumaMediaCard.vue";
 
 interface MediaItem { id: number; title: string; code: string; tag: string; channel: string; ratio: string; background: string; src?: string; selected: boolean; liked: boolean; }
 const view = ref("grid");
@@ -102,21 +103,25 @@ function removeSelected() {
     </div>
 
     <section v-if="filtered.length" class="tpl-gallery" :class="`is-${view}`">
-      <article v-for="item in filtered" :key="item.id" class="tpl-media-card" :class="{ 'is-selected': item.selected }">
-        <div class="tpl-media-card__thumb" :style="item.src ? { backgroundImage: `url(${item.src})`, backgroundSize: 'cover', backgroundPosition: 'center' } : { background: item.background }">
-          <span class="tpl-media-card__ratio">{{ item.ratio }}</span>
-          <LumaCheckbox class="tpl-media-card__check" :model-value="item.selected" :label="`选择 ${item.title}`" @update:model-value="item.selected = $event" />
-          <LumaIconButton class="tpl-media-card__like" :icon="item.liked ? 'heart' : 'star'" :label="item.liked ? '取消收藏' : '收藏'" :aria-pressed="item.liked ? 'true' : 'false'" @click="item.liked = !item.liked" />
-          <div class="tpl-media-card__overlay">
-            <LumaIconButton icon="eye" label="预览素材" @click="preview(item)" />
-            <LumaIconButton icon="download" label="下载素材" @click="showToast({ title: '开始下载', message: item.title, tone: 'brand' })" />
-          </div>
-        </div>
-        <div class="tpl-media-card__body">
-          <div class="tpl-media-card__title"><b>{{ item.title }}</b><LumaTag :tone="item.tag === '视频' ? 'brand' : 'blue'">{{ item.tag }}</LumaTag></div>
-          <span>{{ item.code }} · {{ item.channel }} · {{ item.ratio }}</span>
-        </div>
-      </article>
+      <LumaMediaCard
+        v-for="item in filtered"
+        :key="item.id"
+        :title="item.title"
+        :subtitle="`${item.code} · ${item.channel} · ${item.ratio}`"
+        :ratio="item.ratio"
+        :tag="item.tag"
+        :tone="item.tag === '视频' ? 'brand' : 'blue'"
+        :background="item.background"
+        :src="item.src"
+        selectable
+        likeable
+        :selected="item.selected"
+        :liked="item.liked"
+        @update:selected="item.selected = $event"
+        @update:liked="item.liked = $event"
+        @preview="preview(item)"
+        @download="showToast({ title: '开始下载', message: item.title, tone: 'brand' })"
+      />
     </section>
     <LumaCard variant="default" padding="none" class="tpl-gallery-empty" v-else>
       <LumaEmpty icon="image" title="没有找到素材" description="调整筛选条件或尝试上传新的图片素材。">

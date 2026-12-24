@@ -9,6 +9,7 @@ import LumaListItem from "@/components/ui/LumaListItem.vue";
 import LumaOtpInput from "@/components/form/LumaOtpInput.vue";
 import LumaKanbanBoard from "@/components/ui/LumaKanbanBoard.vue";
 import LumaPriceCard from "@/components/ui/LumaPriceCard.vue";
+import LumaMediaCard from "@/components/ui/LumaMediaCard.vue";
 
 describe("shared layout & template components", () => {
   it("renders page header and hero panel slots", () => {
@@ -67,5 +68,20 @@ describe("shared layout & template components", () => {
     expect(wrapper.text()).toContain("无限计划");
     await wrapper.find(".luma-price-card__action .btn").trigger("click");
     expect(wrapper.emitted("action")).toHaveLength(1);
+  });
+
+  it("emits media card selection, like, preview and download", async () => {
+    const wrapper = mount(LumaMediaCard, {
+      props: { title: "主视觉", subtitle: "S-01 · 抖音", ratio: "9:16", tag: "视频", selected: false, liked: false }
+    });
+    expect(wrapper.findAll(".luma-media-card__check .check__box")).toHaveLength(1);
+    await wrapper.find(".luma-media-card__check .check__input").setValue(true);
+    expect(wrapper.emitted("update:selected")?.[0]).toEqual([true]);
+    await wrapper.find(".luma-media-card__like").trigger("click");
+    expect(wrapper.emitted("update:liked")?.[0]).toEqual([true]);
+    await wrapper.find(".luma-media-card__overlay button").trigger("click");
+    expect(wrapper.emitted("preview")).toHaveLength(1);
+    await wrapper.findAll(".luma-media-card__overlay button")[1].trigger("click");
+    expect(wrapper.emitted("download")).toHaveLength(1);
   });
 });
