@@ -2475,3 +2475,149 @@ body.viewer-open { overflow: hidden; }
 .tpl-member-card .table-wrap { border-radius: 0; }
 
 .tpl-page .card .table-foot { border-radius: 0 0 16px 16px; }
+
+/* ==========================================================================
+   Compact dropdown strategy: smaller heights, tighter gaps across all menus
+   ========================================================================== */
+.menu,
+.dropdown.is-open > .luma-pagination__menu.menu {
+  padding: 6px;
+  border-radius: 14px;
+}
+.dropdown.is-open > .menu,
+.dropdown.is-open > .luma-select__menu,
+.dropdown.is-open > .luma-multi-select__menu,
+.dropdown.is-open > .luma-autocomplete__menu,
+.dropdown.is-open > .luma-pagination__menu.menu {
+  gap: 2px;
+}
+.luma-select__menu,
+.luma-multi-select__menu,
+.luma-autocomplete__menu,
+.time-menu,
+.time-range__menu.menu,
+.luma-table-cols__menu.menu,
+.luma-datetime-panel.menu {
+  padding: 6px;
+  border-radius: 14px;
+}
+.menu__item,
+.luma-select__menu .menu__item,
+.luma-multi-select__menu .menu__item,
+.luma-autocomplete__menu .menu__item,
+.time-menu .menu__item,
+.time-range__menu .menu__item,
+.luma-datetime-panel .menu__item,
+.luma-table-cols__menu .luma-filter-bar__col-item {
+  gap: 7px;
+  min-height: 28px;
+  padding: 2px 8px;
+  border-radius: 8px;
+  font-size: 12px;
+  line-height: 1.25;
+}
+.menu__item > .icon,
+.luma-select__menu .menu__item > .icon,
+.luma-autocomplete__menu .menu__item > .icon {
+  width: 13px;
+  height: 13px;
+}
+.menu__check {
+  width: 12px !important;
+  height: 12px !important;
+}
+.menu__label { padding: 3px 6px 2px; font-size: 9.5px; }
+
+/* Select / MultiSelect compact */
+.luma-select__menu .luma-select__search,
+.luma-multi-select__menu .luma-multi-select__search {
+  min-height: 28px;
+  padding: 3px 8px;
+  margin-bottom: 2px;
+  border-radius: 8px;
+}
+.luma-select__menu .luma-select__search .icon,
+.luma-multi-select__menu .luma-multi-select__search .icon { width: 12px; height: 12px; }
+.luma-select__menu .luma-select__search input,
+.luma-multi-select__menu .luma-multi-select__search input { font-size: 11.5px; }
+.luma-select__option-text b,
+.luma-multi-select__copy b { font-size: 12px; font-weight: 650; }
+.luma-select__option-text small,
+.luma-multi-select__copy small { font-size: 10px; line-height: 1.35; }
+.luma-multi-select__menu { max-height: 256px; }
+.luma-multi-select__menu .luma-multi-select__option {
+  gap: 7px;
+  min-height: 34px;
+  padding: 4px 8px;
+  border-radius: 8px;
+  font-size: 12px;
+}
+.luma-multi-select__option .check__box { width: 15px; height: 15px; border-radius: 5px; }
+.luma-multi-select__option .check__mark { width: 10px; height: 10px; }
+.luma-multi-select__empty, .luma-select__empty { padding: 10px 6px; font-size: 11px; }
+
+/* AutoComplete compact */
+.luma-autocomplete__menu { max-height: 192px; }
+.luma-autocomplete__clear { width: 22px; height: 22px; }
+
+/* TimePicker / TimeRange compact */
+.time-menu { max-height: 204px; }
+.time-menu .menu__item { justify-content: space-between; }
+.time-range__menu.menu { width: 304px; }
+.time-range__panel { gap: 4px; }
+.time-range__col { padding: 1px; border-radius: 9px; }
+.time-range__col-head { padding: 2px 6px 4px; font-size: 9.5px; }
+.time-range__col-head b { font-size: 10px; }
+.time-range__options { gap: 2px; }
+.time-range__option.menu__item { min-height: 28px; height: 28px; padding: 2px 8px; font-size: 12px; }
+
+/* Calendar / DatePicker / DateRange compact */
+.calendar-menu { width: 272px; padding: 6px; border-radius: 14px; }
+.calendar-menu .calendar { padding: 6px; }
+.calendar__head { margin-bottom: 6px; font-size: 12px; }
+.calendar__grid { gap: 2px; }
+.calendar__dow { padding: 2px 0 4px; font-size: 9.5px; }
+.calendar__day { height: 28px; border-radius: 8px; font-size: 11px; }
+.calendar__day.is-in-range { border-radius: 6px; }
+.calendar__nav .icon-btn { width: 24px; height: 24px; border-radius: 7px; }
+.calendar__nav .icon-btn .icon { width: 13px; height: 13px; }
+.date-picker__foot { padding-top: 4px; margin-top: 2px; font-size: 11px; }
+.date-range > .menu { width: 276px; padding: 6px; border-radius: 14px; }
+.date-range__presets { gap: 3px; padding: 1px 1px 5px; margin-bottom: 4px; }
+.date-range__presets .chip { height: 22px; padding: 0 7px; font-size: 10.5px; }
+.date-range .calendar { padding: 2px 0 0; }
+.date-range .calendar__head { margin-bottom: 2px; }
+.date-range .calendar__nav .icon-btn { width: 24px; height: 24px; }
+
+/* DateTimePicker compact */
+.luma-datetime-panel.menu { width: 340px; }
+.datetime-picker__panel { gap: 4px; }
+.luma-datetime-panel .calendar { padding: 2px; }
+.luma-datetime-panel .calendar__head { margin-bottom: 2px; }
+.luma-datetime-panel .calendar__nav .icon-btn { width: 24px; height: 24px; }
+.datetime-picker__times { padding: 2px 2px 2px 4px; }
+.datetime-picker__times-head { padding: 2px 6px 4px; font-size: 9.5px; }
+.datetime-picker__times-head b { font-size: 10px; }
+.datetime-picker__time-list { gap: 2px; max-height: 190px; padding: 2px 1px 1px; }
+.datetime-picker__time-list .menu__item { min-height: 28px; height: 28px; padding: 2px 8px; font-size: 12px; }
+
+/* Cascader compact */
+.dropdown.is-open > .luma-cascader__menu,
+.luma-cascader.is-open > .luma-cascader__menu { gap: 3px; padding: 6px; border-radius: 14px; }
+.luma-cascader__column { gap: 2px; min-width: 136px; padding-right: 5px; }
+.luma-cascader__column:last-child { padding-right: 0; }
+.luma-cascader__item { justify-content: space-between; min-height: 28px; height: 28px; padding: 2px 7px; gap: 4px; font-size: 12px; }
+.luma-cascader__item > .icon { width: 11px; height: 11px; }
+
+/* Table column menus compact */
+.luma-table-cols__menu.menu { width: 184px; }
+.luma-table-cols__menu .luma-filter-bar__col-item { height: 28px; padding: 2px 8px; font-size: 12px; }
+.luma-table-cols__menu .luma-filter-bar__col-item .icon { width: 13px; height: 13px; }
+.luma-table-cols__item { gap: 7px; min-height: 28px; padding: 2px 8px; border-radius: 8px; font-size: 12px; }
+.luma-table-cols__item .check__box { width: 15px; height: 15px; }
+.luma-table-cols__item .check__mark { width: 10px; height: 10px; }
+
+/* Pagination page-size menu compact */
+.luma-pagination__menu.menu { width: 142px; min-width: 142px; }
+.luma-pagination__menu .menu__item { gap: 8px; min-height: 28px; height: 28px; padding: 0 8px; border-radius: 8px; font-size: 12px; }
+.luma-pagination__menu .menu__check { width: 12px; height: 12px; }
