@@ -2132,3 +2132,179 @@ body.viewer-open { overflow: hidden; }
   height: 14px;
   margin-left: 0;
 }
+
+/* ==========================================================================
+   Unified dropdown menu spec: solid panel, pill rows with spacing, no gradients
+   ========================================================================== */
+.menu {
+  padding: 8px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--surface);
+  box-shadow: 0 16px 36px rgba(29, 29, 51, .14), 0 2px 6px rgba(29, 29, 51, .05);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+.dropdown.is-open > .menu,
+.dropdown.is-open > .luma-select__menu,
+.dropdown.is-open > .luma-multi-select__menu,
+.dropdown.is-open > .luma-autocomplete__menu {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.luma-select__menu,
+.luma-multi-select__menu,
+.luma-autocomplete__menu {
+  padding: 8px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--surface);
+  box-shadow: 0 16px 36px rgba(29, 29, 51, .14), 0 2px 6px rgba(29, 29, 51, .05);
+}
+.luma-select__menu .luma-select__search,
+.luma-multi-select__menu .luma-multi-select__search {
+  margin-bottom: 2px;
+  border-radius: 10px;
+  background: var(--surface-3);
+}
+.time-menu { width: 100%; min-width: 138px; max-height: 240px; padding: 8px; border-radius: 16px; background: var(--surface); }
+.time-range__menu.menu { padding: 8px; border-radius: 16px; background: var(--surface); }
+.luma-table-cols__menu.menu { width: 196px; padding: 8px; border-radius: 16px; background: var(--surface); }
+
+.menu__item,
+.luma-select__menu .menu__item,
+.luma-multi-select__menu .menu__item,
+.luma-autocomplete__menu .menu__item,
+.time-menu .menu__item,
+.time-range__menu .menu__item,
+.luma-datetime-panel .menu__item,
+.luma-table-cols__menu .luma-filter-bar__col-item {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: 100%;
+  min-height: 36px;
+  height: auto;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: transparent;
+  color: var(--ink-2);
+  font-size: 13px;
+  font-weight: 650;
+  line-height: 1.4;
+  text-align: left;
+  white-space: nowrap;
+  transition: background-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);
+}
+.menu__item > .icon,
+.luma-select__menu .menu__item > .icon,
+.luma-autocomplete__menu .menu__item > .icon {
+  width: 15px;
+  height: 15px;
+  flex: none;
+  color: var(--text-tertiary);
+}
+.menu__item:hover:not(.is-selected):not(.is-disabled),
+.menu__item:focus-visible:not(.is-selected):not(.is-disabled),
+.luma-select__menu .menu__item:hover:not(.is-selected):not(.is-disabled),
+.luma-select__menu .menu__item:focus-visible:not(.is-selected):not(.is-disabled),
+.luma-autocomplete__menu .menu__item:hover,
+.luma-autocomplete__menu .menu__item:focus-visible,
+.luma-cascader__item:hover:not(.is-selected),
+.luma-cascader__item.is-active,
+.time-menu .menu__item:hover:not(.is-selected),
+.time-range__option.menu__item:hover:not(.is-selected),
+.luma-table-cols__menu .luma-filter-bar__col-item:hover {
+  outline: none;
+  background: var(--surface-3);
+  color: var(--ink);
+  box-shadow: none;
+}
+.menu__item:hover:not(.is-selected) > .icon,
+.menu__item:focus-visible:not(.is-selected) > .icon { color: var(--ink-2); }
+.menu__item.is-selected,
+.menu__item.is-selected:hover,
+.luma-select__menu .menu__item.is-selected,
+.luma-multi-select__menu .luma-multi-select__option.is-selected,
+.luma-autocomplete__menu .menu__item.is-selected,
+.time-menu .menu__item.is-selected,
+.time-range__option.menu__item.is-selected,
+.luma-datetime-panel .menu__item.is-selected,
+.luma-cascader__menu .menu__item.is-selected,
+.luma-pagination__menu .menu__item.is-selected {
+  background: var(--brand-soft);
+  color: var(--brand-deep);
+  font-weight: 700;
+  box-shadow: none;
+}
+.menu__item.is-selected > .icon,
+.menu__item.is-selected:hover > .icon,
+.luma-select__menu .menu__item.is-selected > .icon,
+.luma-multi-select__menu .luma-multi-select__option.is-selected > .icon,
+.luma-autocomplete__menu .menu__item.is-selected > .icon,
+.time-menu .menu__item.is-selected > .icon,
+.luma-cascader__menu .menu__item.is-selected > .icon { color: var(--brand); }
+.menu__item:focus-visible,
+.luma-select__menu .menu__item:focus-visible,
+.luma-multi-select__menu .menu__item:focus-visible,
+.time-menu .menu__item:focus-visible,
+.time-range__option.menu__item:focus-visible,
+.luma-cascader__item:focus-visible,
+.luma-pagination__menu .menu__item:focus-visible { outline: none; box-shadow: var(--focus-ring); }
+.menu__item.is-disabled,
+.luma-select__menu .menu__item.is-disabled,
+.luma-multi-select__menu .luma-multi-select__option.is-disabled { opacity: .45; cursor: not-allowed; }
+.menu__check { margin-left: auto; width: 14px !important; height: 14px !important; color: var(--brand) !important; visibility: hidden; flex: none; }
+.menu__item.is-selected .menu__check { visibility: visible; }
+
+/* Select / MultiSelect text hierarchy */
+.luma-select__option-text b,
+.luma-multi-select__copy b { font-size: 13px; font-weight: 650; }
+.luma-select__option-text small,
+.luma-multi-select__copy small { color: var(--text-tertiary); font-size: 11px; line-height: 1.45; }
+.luma-multi-select__menu .luma-multi-select__option {
+  align-items: center;
+  min-height: 36px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  color: var(--ink-2);
+  font-size: 13px;
+  font-weight: 650;
+  white-space: normal;
+}
+.luma-multi-select__menu .luma-multi-select__option:hover:not(.is-selected) { background: var(--surface-3); color: var(--ink); }
+
+/* TimeRange column layout keeps shared row style and spacing */
+.time-range__options { display: flex; flex-direction: column; gap: 3px; }
+.time-range__option.menu__item { min-height: 36px; height: 36px; padding: 0 10px; font-size: 13px; font-weight: 650; }
+.datetime-picker__time-list { gap: 3px; }
+.datetime-picker__time-list .menu__item { min-height: 36px; height: 36px; padding: 0 10px; font-size: 13px; font-weight: 650; }
+
+/* Cascader: one panel, columns separated by hairlines, shared pill rows */
+.dropdown.is-open > .luma-cascader__menu,
+.luma-cascader.is-open > .luma-cascader__menu {
+  display: flex;
+  flex-direction: row;
+  align-items: stretch;
+  gap: 4px;
+  padding: 8px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: var(--surface);
+  box-shadow: 0 16px 36px rgba(29, 29, 51, .14), 0 2px 6px rgba(29, 29, 51, .05);
+}
+.luma-cascader__column { gap: 3px; padding-right: 6px; border-right: 1px solid var(--line-soft); }
+.luma-cascader__column:last-child { padding-right: 0; border-right: 0; }
+.luma-cascader__item { justify-content: space-between; min-height: 36px; height: 36px; padding: 0 10px; font-size: 13px; font-weight: 650; }
+.luma-cascader__item > .icon { width: 13px; height: 13px; color: var(--text-tertiary); }
+.luma-cascader__item.is-active { background: var(--surface-3); color: var(--ink); }
+.luma-cascader__item.is-selected { background: var(--brand-soft); color: var(--brand-deep); font-weight: 700; }
+.luma-cascader__item.is-selected > .icon { color: var(--brand); }
+.luma-cascader__menu .menu__item.is-selected:hover { background: var(--brand-soft); }
+
+/* Table column menu rows */
+.luma-table-cols__menu .luma-filter-bar__col-item { justify-content: flex-start; height: 36px; padding: 0 10px; font-size: 13px; font-weight: 650; }
+.luma-table-cols__menu .luma-filter-bar__col-item .icon { width: 15px; height: 15px; color: var(--text-tertiary); }
+.luma-table-cols__item { display: flex; align-items: center; gap: 8px; min-height: 36px; padding: 6px 10px; border-radius: 10px; color: var(--ink-2); font-size: 13px; font-weight: 650; }
+.luma-table-cols__item:hover { background: var(--surface-3); color: var(--ink); }
