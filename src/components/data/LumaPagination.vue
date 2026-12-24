@@ -14,7 +14,7 @@ const props = withDefaults(defineProps<{
   showJumper?: boolean;
   showSizeChanger?: boolean;
   totalItems?: number;
-}>(), { ariaLabel: "分页", simple: false, showTotal: false, showJumper: false, showSizeChanger: false, pageSizes: () => [10, 20, 50], totalItems: 0 });
+}>(), { ariaLabel: "分页", simple: false, showTotal: false, showJumper: false, showSizeChanger: false, pageSizes: () => [10, 20, 50], totalItems: 0, pageSize: 10 });
 const emit = defineEmits<{ "update:modelValue": [page: number]; "update:pageSize": [size: number] }>();
 const root = ref<HTMLElement | null>(null);
 const thumb = ref<HTMLElement | null>(null);
@@ -100,16 +100,41 @@ onBeforeUnmount(() => {
       <span class="luma-pagination-simple__label">第 {{ modelValue }} / {{ total }} 页</span>
       <button class="page-btn" type="button" aria-label="下一页" :disabled="modelValue >= total" @click="setPage(modelValue + 1)"><LumaIcon name="chevron-right" /></button>
     </nav>
-    <nav v-else ref="root" class="pagination" :class="{ 'is-enhanced': ready }" :aria-label="ariaLabel">
-      <span ref="thumb" class="pagination__thumb" aria-hidden="true"></span>
-      <button class="page-btn" type="button" aria-label="上一页" :disabled="modelValue <= 1" @click="setPage(modelValue - 1)"><LumaIcon name="chevron-left" /></button>
-      <template v-for="(item, index) in pages" :key="`${item}-${index}`">
-        <span v-if="item === 'ellipsis'" class="page-ellipsis">…</span>
-        <button v-else class="page-btn" :class="{ 'is-active': item === modelValue }" type="button" :aria-current="item === modelValue ? 'page' : undefined" @click="setPage(item)">{{ item }}</button>
-      </template>
-      <button class="page-btn" type="button" aria-label="下一页" :disabled="modelValue >= total" @click="setPage(modelValue + 1)"><LumaIcon name="chevron-right" /></button>
-    </nav>
-    <div v-if="showJumper || showSizeChanger" class="luma-pagination__group">
+    <template v-else>
+      <div v-if="showSizeChanger" class="luma-pagination__size">
+        <LumaDropdown :end="true" menu-class="luma-pagination__menu" aria-label="每页条数">
+          <template #trigger="{ open, toggle }">
+            <button class="select-trigger luma-pagination__select-trigger" :class="{ 'is-open': open }" type="button" aria-haspopup="listbox" :aria-expanded="open ? 'true' : 'false'" aria-label="每页条数" @click="toggle">
+              <span class="select-label">每页 {{ pageSize }} 条</span>
+              <LumaIcon name="chevron-down" />
+            </button>
+          </template>
+          <template #default="{ close }">
+            <button
+              v-for="size in pageSizes"
+              :key="size"
+              class="menu__item"
+              :class="{ 'is-selected': size === pageSize }"
+              type="button"
+              role="option"
+              :aria-selected="size === pageSize ? 'true' : 'false'"
+              @click="choosePageSize(size); close()"
+            >
+              <span>每页 {{ size }} 条</span>
+              <LumaIcon class="menu__check" name="check" />
+            </button>
+          </template>
+        </LumaDropdown>
+      </div>
+      <nav ref="root" class="pagination" :class="{ 'is-enhanced': ready }" :aria-label="ariaLabel">
+        <span ref="thumb" class="pagination__thumb" aria-hidden="true"></span>
+        <button class="page-btn" type="button" aria-label="上一页" :disabled="modelValue <= 1" @click="setPage(modelValue - 1)"><LumaIcon name="chevron-left" /></button>
+        <template v-for="(item, index) in pages" :key="`${item}-${index}`">
+          <span v-if="item === 'ellipsis'" class="page-ellipsis">…</span>
+          <button v-else class="page-btn" :class="{ 'is-active': item === modelValue }" type="button" :aria-current="item === modelValue ? 'page' : undefined" @click="setPage(item)">{{ item }}</button>
+        </template>
+        <button class="page-btn" type="button" aria-label="下一页" :disabled="modelValue >= total" @click="setPage(modelValue + 1)"><LumaIcon name="chevron-right" /></button>
+      </nav>
       <div v-if="showJumper" class="luma-pagination__jumper">
         <span class="jump-trigger__label">跳至</span>
         <input
@@ -128,33 +153,6 @@ onBeforeUnmount(() => {
         >
         <span class="jump-trigger__unit">页</span>
       </div>
-      <div v-if="showSizeChanger" class="luma-pagination__size">
-        <span>每页</span>
-        <LumaDropdown :end="true" menu-class="luma-pagination__menu" aria-label="每页条数">
-          <template #trigger="{ open, toggle }">
-            <button class="select-trigger luma-pagination__select-trigger" type="button" aria-haspopup="listbox" :aria-expanded="open ? 'true' : 'false'" aria-label="每页条数" @click="toggle">
-              <span class="select-label">{{ pageSize }}</span>
-              <LumaIcon name="chevron-down" />
-            </button>
-          </template>
-          <template #default="{ close }">
-            <button
-              v-for="size in pageSizes"
-              :key="size"
-              class="menu__item"
-              :class="{ 'is-selected': size === pageSize }"
-              type="button"
-              role="option"
-              :aria-selected="size === pageSize ? 'true' : 'false'"
-              @click="choosePageSize(size); close()"
-            >
-              <span>{{ size }}</span>
-              <LumaIcon class="menu__check" name="check" />
-            </button>
-          </template>
-        </LumaDropdown>
-        <span class="luma-pagination__unit">条</span>
-      </div>
-    </div>
+    </template>
   </div>
 </template>
