@@ -7,6 +7,12 @@ import LumaHeroPanel from "@/components/ui/LumaHeroPanel.vue";
 import LumaList from "@/components/ui/LumaList.vue";
 import LumaListItem from "@/components/ui/LumaListItem.vue";
 import LumaPriceCard from "@/components/ui/LumaPriceCard.vue";
+import LumaCalendar from "@/components/ui/LumaCalendar.vue";
+import LumaOtpInput from "@/components/form/LumaOtpInput.vue";
+import LumaKanbanBoard from "@/components/ui/LumaKanbanBoard.vue";
+import LumaMediaCard from "@/components/ui/LumaMediaCard.vue";
+import LumaTableFilterBar from "@/components/ui/LumaTableFilterBar.vue";
+
 
 import LumaTooltip from "@/components/ui/LumaTooltip.vue";
 import LumaEmpty from "@/components/ui/LumaEmpty.vue";
@@ -489,6 +495,44 @@ onMounted(() => {
   onScrollSpy();
 });
 onBeforeUnmount(() => window.removeEventListener("scroll", onScrollSpy));
+
+const otpDemo = ref("");
+const calendarMonth = ref("2025-05");
+const calendarDate = ref("2025-05-24");
+const calendarEvents = [
+  { date: "2025-05-06", tone: "brand" }, { date: "2025-05-12", tone: "blue" }, { date: "2025-05-18", tone: "gold" }, { date: "2025-05-24", tone: "pink" }, { date: "2025-05-24", tone: "green" }
+];
+const filterDemoQuery = ref("");
+const filterDemoStatus = ref("all");
+const filterDemoStatusOptions = [{ value: "all", label: "全部状态" }, { value: "published", label: "已发布" }, { value: "draft", label: "草稿" }];
+const filterDemoColumns = [{ key: "name", label: "计划" }, { key: "status", label: "状态" }];
+const filterDemoHidden = ref<string[]>([]);
+const kanbanDemoColumns = [
+  { key: "todo", title: "待处理", tone: "neutral", icon: "inbox" },
+  { key: "doing", title: "进行中", tone: "blue", icon: "clock" },
+  { key: "review", title: "待审核", tone: "gold", icon: "eye" },
+  { key: "done", title: "已完成", tone: "green", icon: "check-circle" }
+];
+const kanbanDemoCards = ref([
+  { id: 1, column: "todo", title: "主视觉拍摄", desc: "完成 3 套主视觉与细节图。", tag: "素材", tone: "brand", owner: "苏禾", ownerTone: "pink", avatar: "苏", due: "05-26" },
+  { id: 2, column: "doing", title: "视频剪辑", desc: "完成 45s 主片与 15s 切片。", tag: "视频", tone: "gold", owner: "周予", ownerTone: "blue", avatar: "周", due: "05-25" },
+  { id: 3, column: "review", title: "投放素材审核", desc: "等待品牌方确认。", tag: "审核", tone: "green", owner: "林夏", ownerTone: "brand", avatar: "林", due: "05-24" }
+]);
+function moveKanban(payload: { card: { id: string | number }; column: string }) {
+  const target = kanbanDemoCards.value.find((item) => item.id === payload.card.id);
+  if (target) target.column = payload.column;
+}
+const mediaDemo = ref([
+  { id: 1, title: "夏日气泡水 · 主视觉", code: "S-0241", channel: "抖音", ratio: "9:16", tag: "视频", tone: "brand", background: "linear-gradient(135deg, #0F7B84, #3AB8C2)", selected: false, liked: true },
+  { id: 2, title: "通勤包里有什么 · 开箱", code: "S-0238", channel: "小红书", ratio: "3:4", tag: "图文", tone: "blue", background: "linear-gradient(135deg, #2F5F8F, #92B5D8)", selected: false, liked: false },
+  { id: 3, title: "早八人的早餐 · 场景", code: "S-0235", channel: "视频号", ratio: "16:9", tag: "视频", tone: "gold", background: "linear-gradient(135deg, #C47A27, #E2A044)", selected: false, liked: false }
+]);
+const compactStepItems = [
+  { title: "策略确认", desc: "05.06 完成", state: "done" as const },
+  { title: "素材制作", desc: "05.12 完成", state: "done" as const },
+  { title: "投放测试", desc: "进行中 · 2 天", state: "active" as const },
+  { title: "放量复盘", desc: "06.15 开始", state: "todo" as const }
+];
 </script>
 
 <template>
@@ -647,7 +691,7 @@ onBeforeUnmount(() => window.removeEventListener("scroll", onScrollSpy));
                     <p class="comp-sub">输入框、文本域、步进器、数字输入、日期时间与上传等录入组件集中管理，标签在上、提示在下。</p>
                   </div>
                 </div>
-                <span class="comp-count">6 组示例</span>
+                <span class="comp-count">7 组示例</span>
               </header>
               <div class="demo-grid">
                 <article class="demo demo--full">
@@ -849,6 +893,17 @@ onBeforeUnmount(() => window.removeEventListener("scroll", onScrollSpy));
                     <p class="demo__note" style="margin-top:10px">当前模型：{{ formModel.name || "—" }} · {{ formModel.email || "—" }} · {{ formModel.plan }}</p>
                   </div>
                 </article>
+
+                <article class="demo demo--full">
+                  <header class="demo__head">
+                    <div><h3 class="demo__title">验证码输入 OTP Input</h3><p class="demo__desc">6 位验证码分格输入，支持自动跳格、退格、方向键与粘贴，用于登录与安全验证场景。</p></div>
+                    <span class="demo__meta">otp / verification</span>
+                  </header>
+                  <div class="demo__stage">
+                    <LumaOtpInput v-model="otpDemo" :length="6" label="验证码" />
+                    <p class="demo__note" style="margin-top:10px">当前输入：{{ otpDemo || "—" }}</p>
+                  </div>
+                </article>
               </div>
             </section>
 
@@ -861,7 +916,7 @@ onBeforeUnmount(() => window.removeEventListener("scroll", onScrollSpy));
                     <p class="comp-sub">复选框、单选框、开关、下拉、自动完成、级联、多选、穿梭框、分段、滑块与颜色统一归入选择控件。</p>
                   </div>
                 </div>
-                <span class="comp-count">4 组示例</span>
+                <span class="comp-count">5 组示例</span>
               </header>
               <div class="demo-grid">
                 <article class="demo demo--full">
@@ -997,6 +1052,22 @@ onBeforeUnmount(() => window.removeEventListener("scroll", onScrollSpy));
                     </div>
                   </div>
                 </article>
+
+                <article class="demo demo--full">
+                  <header class="demo__head">
+                    <div><h3 class="demo__title">月历 Calendar</h3><p class="demo__desc">通用月历网格，支持月份、今日、选中日期与事件标记，供日期组件与排期页面复用。</p></div>
+                    <span class="demo__meta">calendar / month</span>
+                  </header>
+                  <div class="demo__stage">
+                    <div class="demo__grid-2" style="align-items:start">
+                      <div class="field"><LumaInput v-model="calendarMonth" placeholder="YYYY-MM" aria-label="月份" /></div>
+                      <div class="field"><LumaInput v-model="calendarDate" placeholder="YYYY-MM-DD" aria-label="选中日期" /></div>
+                    </div>
+                    <div style="margin-top:12px;max-width:420px">
+                      <LumaCalendar v-model="calendarDate" :month="calendarMonth" :events="calendarEvents" today="2025-05-24" />
+                    </div>
+                  </div>
+                </article>
               </div>
             </section>
 
@@ -1094,6 +1165,9 @@ onBeforeUnmount(() => window.removeEventListener("scroll", onScrollSpy));
                     </div>
                     <div class="demo__divider"></div>
                     <LumaSteps :steps="stepItems" clickable aria-label="投放计划进度（可点击）" @step-click="selectStep" />
+                    <div class="demo-divider"></div>
+                    <span class="demo-group__label">紧凑步骤条 Compact</span>
+                    <LumaSteps compact :steps="compactStepItems" aria-label="紧凑步骤条" />
                   </div>
                 </article>
 
@@ -1153,7 +1227,7 @@ onBeforeUnmount(() => window.removeEventListener("scroll", onScrollSpy));
                     <p class="comp-sub">指标卡、数据表格、列表、徽章标签、树形与描述列表、轮播、统计数值与倒计时。</p>
                   </div>
                 </div>
-                <span class="comp-count">8 组示例</span>
+                <span class="comp-count">9 组示例</span>
               </header>
               <div class="demo-grid">
                 <article class="demo demo--full">
@@ -1467,6 +1541,29 @@ onBeforeUnmount(() => window.removeEventListener("scroll", onScrollSpy));
                     </div>
                     <div class="demo__divider"></div>
                     <LumaCountdown :target="countdownTarget" title="距离新版本发布还有" />
+                  </div>
+                </article>
+
+                <article class="demo demo--full">
+                  <header class="demo__head">
+                    <div><h3 class="demo__title">筛选栏与看板 Table Filter & Kanban</h3><p class="demo__desc">CRUD 筛选栏与任务看板均以组件形式提供，支持查询、重置、列设置、刷新和拖拽。</p></div>
+                    <span class="demo__meta">filter bar / kanban</span>
+                  </header>
+                  <div class="demo__stage">
+                    <LumaTableFilterBar :columns="filterDemoColumns" :hidden-keys="filterDemoHidden" @query="showToast({ title: '已筛选', message: '筛选条件已应用。', tone: 'blue' })" @reset="filterDemoQuery = ''; filterDemoStatus = 'all'; showToast({ title: '已重置', message: '筛选条件已清空。', tone: 'neutral' })" @toggle-column="(key) => (filterDemoHidden = filterDemoHidden.includes(key) ? filterDemoHidden.filter((item) => item !== key) : [...filterDemoHidden, key])">
+                      <div class="field"><LumaSearchInput v-model="filterDemoQuery" placeholder="搜索计划…" /></div>
+                      <div class="field"><LumaSelect v-model="filterDemoStatus" :options="filterDemoStatusOptions" aria-label="投放状态" /></div>
+                    </LumaTableFilterBar>
+                    <div style="margin-top:16px">
+                      <LumaKanbanBoard :columns="kanbanDemoColumns" :cards="kanbanDemoCards" aria-label="组件库示例看板" @move="moveKanban">
+                        <template #card="{ card }">
+                          <div class="tpl-kanban-card__top"><LumaBadge :tone="card.tone" dot>{{ card.tag }}</LumaBadge></div>
+                          <b class="tpl-kanban-card__title">{{ card.title }}</b>
+                          <p>{{ card.desc }}</p>
+                          <div class="tpl-kanban-card__foot"><span class="owner-cell"><LumaAvatar :name="card.avatar" :tone="card.ownerTone" size="sm" />{{ card.owner }}</span><span class="tpl-kanban-card__due"><LumaIcon name="calendar" />{{ card.due }}</span></div>
+                        </template>
+                      </LumaKanbanBoard>
+                    </div>
                   </div>
                 </article>
               </div>
@@ -1831,7 +1928,7 @@ onBeforeUnmount(() => window.removeEventListener("scroll", onScrollSpy));
                     <p class="comp-sub">基础卡、色调卡、高亮卡与玻璃卡，以及摘要、提示与快捷操作容器。</p>
                   </div>
                 </div>
-                <span class="comp-count">3 组示例</span>
+                <span class="comp-count">4 组示例</span>
               </header>
               <div class="demo-grid">
                 <article class="demo demo--full">
@@ -1948,6 +2045,18 @@ onBeforeUnmount(() => window.removeEventListener("scroll", onScrollSpy));
                         </LumaList>
                         <LumaPriceCard name="团队版" description="适合需要协同与完整数据看板的增长团队。" price="¥199" period="/ 月 · 每位成员" :features="['无限投放计划与素材', '完整柔光 KPI 与趋势看板', '团队协作与权限管理']" action-label="开始 14 天试用" action-variant="primary" highlight badge="最受欢迎" />
                       </div>
+                    </div>
+                  </div>
+                </article>
+
+                <article class="demo demo--full">
+                  <header class="demo__head">
+                    <div><h3 class="demo__title">素材卡 MediaCard</h3><p class="demo__desc">画廊与素材库通用卡片组件，内置勾选、收藏、比例标签、预览与下载操作。</p></div>
+                    <span class="demo__meta">media card</span>
+                  </header>
+                  <div class="demo__stage">
+                    <div class="demo__grid-3">
+                      <LumaMediaCard v-for="item in mediaDemo" :key="item.id" :title="item.title" :subtitle="`${item.code} · ${item.channel} · ${item.ratio}`" :ratio="item.ratio" :tag="item.tag" :tone="item.tone" :background="item.background" :selected="item.selected" :liked="item.liked" @update:selected="item.selected = $event" @update:liked="item.liked = $event" @preview="showToast({ title: '预览素材', message: item.title, tone: 'brand' })" @download="showToast({ title: '开始下载', message: item.title, tone: 'brand' })" />
                     </div>
                   </div>
                 </article>
