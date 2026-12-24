@@ -1551,8 +1551,8 @@ const compactStepItems = [
                   </header>
                   <div class="demo__stage">
                     <LumaTableFilterBar :columns="filterDemoColumns" :hidden-keys="filterDemoHidden" @query="showToast({ title: '已筛选', message: '筛选条件已应用。', tone: 'blue' })" @reset="filterDemoQuery = ''; filterDemoStatus = 'all'; showToast({ title: '已重置', message: '筛选条件已清空。', tone: 'neutral' })" @toggle-column="(key) => (filterDemoHidden = filterDemoHidden.includes(key) ? filterDemoHidden.filter((item) => item !== key) : [...filterDemoHidden, key])">
-                      <div class="field"><LumaSearchInput v-model="filterDemoQuery" placeholder="搜索计划…" /></div>
-                      <div class="field"><LumaSelect v-model="filterDemoStatus" :options="filterDemoStatusOptions" aria-label="投放状态" /></div>
+                      <div class="field luma-filter-bar__field luma-filter-bar__field--search"><LumaSearchInput v-model="filterDemoQuery" placeholder="搜索计划…" /></div>
+                      <div class="field luma-filter-bar__field luma-filter-bar__field--select"><LumaSelect v-model="filterDemoStatus" :options="filterDemoStatusOptions" aria-label="投放状态" /></div>
                     </LumaTableFilterBar>
                     <div style="margin-top:16px">
                       <LumaKanbanBoard :columns="kanbanDemoColumns" :cards="kanbanDemoCards" aria-label="组件库示例看板" @move="moveKanban">

@@ -65,11 +65,12 @@ function exportReport() { showToast({ title: "报表导出中", message: "正在
       </div>
     </header>
 
-    <LumaCard variant="default" padding="none" class="tpl-analytics-filter">
-      <div class="tpl-analytics-filter__group">
-        <div class="field"><span class="field__label">统计周期</span><LumaDateRange v-model="dateRange" aria-label="统计周期" /></div>
-        <div class="field"><span class="field__label">统计粒度</span><LumaSegmented v-model="granularity" :options="granularityOptions" aria-label="统计粒度" /></div>
+    <LumaCard variant="default" padding="none" class="tpl-analytics-filter luma-filter-bar">
+      <div class="luma-filter-bar__fields tpl-analytics-filter__group">
+        <div class="field luma-filter-bar__field luma-filter-bar__field--date"><span class="field__label">统计周期</span><LumaDateRange v-model="dateRange" aria-label="统计周期" /></div>
+        <div class="field luma-filter-bar__field tpl-analytics-filter__field--segmented"><span class="field__label">统计粒度</span><LumaSegmented v-model="granularity" :options="granularityOptions" aria-label="统计粒度" /></div>
       </div>
+      <div class="luma-filter-bar__spacer"></div>
       <div class="tpl-analytics-filter__meta">
         <LumaBadge tone="green" dot>数据更新于 2 分钟前</LumaBadge>
         <span class="demo__note">对比周期：上一周期（近 7 天）</span>

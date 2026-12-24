@@ -111,16 +111,16 @@ function toggleColumn(key: string) {
 
     <LumaCard variant="default" padding="none" class="tpl-crud-card">
       <LumaTableFilterBar :columns="columns" :hidden-keys="hiddenColumns" :loading="loading" @query="applyFilters" @reset="resetFilters" @refresh="refresh" @toggle-column="toggleColumn">
-        <div class="field">
+        <div class="field luma-filter-bar__field luma-filter-bar__field--search">
           <LumaSearchInput v-model="search" placeholder="搜索计划…" />
         </div>
-        <div class="field">
+        <div class="field luma-filter-bar__field luma-filter-bar__field--select">
           <LumaSelect v-model="status" :options="statusOptions" aria-label="投放状态" />
         </div>
-        <div class="field">
+        <div class="field luma-filter-bar__field luma-filter-bar__field--select">
           <LumaSelect v-model="region" :options="regionOptions" aria-label="投放地区" />
         </div>
-        <div class="field">
+        <div class="field luma-filter-bar__field luma-filter-bar__field--date">
           <LumaDateRange v-model="dateRange" aria-label="投放周期" />
         </div>
       </LumaTableFilterBar>

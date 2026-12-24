@@ -32,9 +32,12 @@ function toggleColumn(key: string) { emit("toggle-column", key); }
 
 <template>
   <div class="tpl-crud-filter luma-filter-bar">
-    <div class="tpl-filter-grid">
-      <slot />
-      <div v-if="showActions" class="tpl-filter-actions">
+    <div class="luma-filter-bar__row">
+      <div class="luma-filter-bar__fields">
+        <slot />
+      </div>
+      <span class="luma-filter-bar__spacer" aria-hidden="true"></span>
+      <div v-if="showActions" class="tpl-filter-actions luma-filter-bar__actions">
         <slot name="actions">
           <LumaButton icon="filter" @click="emit('query')">{{ queryLabel }}</LumaButton>
           <LumaButton variant="ghost" @click="emit('reset')">{{ resetLabel }}</LumaButton>

@@ -22,6 +22,8 @@ describe("shared layout & template components", () => {
 
   it("emits filter bar actions", async () => {
     const wrapper = mount(LumaTableFilterBar, { props: { columns: [{ key: "name", label: "名称" }] } });
+    expect(wrapper.find(".luma-filter-bar__spacer").exists()).toBe(true);
+    expect(wrapper.find(".luma-filter-bar__fields").exists()).toBe(true);
     await wrapper.find(".tpl-filter-actions .btn").trigger("click");
     expect(wrapper.emitted("query")).toHaveLength(1);
   });
