@@ -203,14 +203,16 @@ const permissionRows: DataRow[] = [
           <div class="tpl-team-head">
             <div><b>团队成员 · 6 / 10</b><span>团队版支持最多 10 位成员协作，当前已加入 6 位成员。</span></div>
           </div>
-          <LumaDataTable :columns="memberColumns" :rows="memberRows" title="成员列表" subtitle="管理成员角色、团队归属与访问状态" :searchable="true" :selectable="false">
-            <template #cell-name="{ row }"><span class="owner-cell"><LumaAvatar :name="String(row.initial)" :tone="String(row.tone)" size="sm" /><span class="tpl-member-cell"><b>{{ row.name }}</b><small>{{ row.email }}</small></span></span></template>
-            <template #cell-role="{ row }"><LumaBadge :tone="String(row.roleTone)" dot>{{ row.role }}</LumaBadge></template>
-            <template #cell-status="{ row }"><LumaBadge :tone="String(row.statusTone)" dot>{{ row.status }}</LumaBadge></template>
-            <template #cell-action="{ row }">
-              <span class="tpl-row-actions"><LumaIconButton icon="edit" label="编辑成员" /><LumaIconButton v-if="row.id !== 'm1'" icon="trash" label="移除成员" @click="removeMember" /></span>
-            </template>
-          </LumaDataTable>
+          <LumaCard variant="default" padding="none" class="tpl-member-card">
+            <LumaDataTable :columns="memberColumns" :rows="memberRows" title="成员列表" subtitle="管理成员角色、团队归属与访问状态" :searchable="true" :selectable="false">
+              <template #cell-name="{ row }"><span class="owner-cell"><LumaAvatar :name="String(row.initial)" :tone="String(row.tone)" size="sm" /><span class="tpl-member-cell"><b>{{ row.name }}</b><small>{{ row.email }}</small></span></span></template>
+              <template #cell-role="{ row }"><LumaBadge :tone="String(row.roleTone)" dot>{{ row.role }}</LumaBadge></template>
+              <template #cell-status="{ row }"><LumaBadge :tone="String(row.statusTone)" dot>{{ row.status }}</LumaBadge></template>
+              <template #cell-action="{ row }">
+                <span class="tpl-row-actions"><LumaIconButton icon="edit" label="编辑成员" /><LumaIconButton v-if="row.id !== 'm1'" icon="trash" label="移除成员" @click="removeMember" /></span>
+              </template>
+            </LumaDataTable>
+          </LumaCard>
           <LumaCard variant="default" padding="none" class="tpl-permission-card">
             <LumaDataTable :columns="permissionColumns" :rows="permissionRows" title="角色权限矩阵" subtitle="管理员 / 编辑者 / 只读成员权限对比" :searchable="false" :selectable="false">
               <template #cell-admin="{ row }"><LumaIcon :name="row.admin ? 'check-circle' : 'x'" :class="row.admin ? 'perm-yes' : 'perm-no'" /></template>

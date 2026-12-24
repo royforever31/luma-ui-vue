@@ -2463,3 +2463,15 @@ body.viewer-open { overflow: hidden; }
   border-radius: 0 0 calc(var(--r-lg, 17px) - 1px) calc(var(--r-lg, 17px) - 1px);
 }
 .tpl-campaign-table:not(.luma-card--pad-md) .table-foot { border-radius: 0 0 16px 16px; }
+
+/* Team member list now shares the permission matrix card scheme */
+.tpl-member-card { padding: 0 !important; overflow: visible; border-radius: inherit; }
+.tpl-member-card .table-demo-head { padding: 14px 16px 10px; }
+.tpl-member-card .table-foot { padding: 10px 16px 12px; }
+.tpl-member-card .luma-table__th { gap: 0; }
+.tpl-acct-body .tpl-member-card,
+.tpl-acct-body .tpl-permission-card { margin-top: 0; }
+.tpl-acct-body .tpl-team-head { margin-bottom: 0; }
+.tpl-member-card .table-wrap { border-radius: 0; }
+
+.tpl-page .card .table-foot { border-radius: 0 0 16px 16px; }
