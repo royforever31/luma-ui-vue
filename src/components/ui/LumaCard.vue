@@ -19,7 +19,7 @@ const variantClass = {
 </script>
 
 <template>
-  <div class="card luma-card" :class="[variantClass[variant], `luma-card--pad-${padding}`, { 'card--pad': padding !== 'none' }]" :data-tone="tone">
+  <div class="card luma-card" :class="[variantClass[variant], padding !== 'none' ? `luma-card--pad-${padding}` : '', { 'card--pad': padding !== 'none' }]" :data-tone="tone">
     <div v-if="title || $slots.header || $slots.extra" class="card__head luma-card__head">
       <slot name="header">
         <div>

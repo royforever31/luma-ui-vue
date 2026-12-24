@@ -16,6 +16,7 @@ describe("layout and template architecture", () => {
       const template = source.slice(source.indexOf("<template>"));
       expect(template, `${file} should not contain raw <button>`).not.toMatch(/<button\b/);
       expect(template, `${file} should not contain raw <input>`).not.toMatch(/<input\b/);
+      expect(template, `${file} should not contain raw <svg class="icon">`).not.toMatch(/<svg class="icon"/);
       expect(template, `${file} should not contain raw <table>`).not.toMatch(/<table\b/);
       const classAttrs = [...template.matchAll(/class="([^"]*)"/g)].map((m) => m[1].split(/\s+/));
       expect(classAttrs.some((tokens) => tokens.includes("card")), `${file} should not declare raw card classes`).toBe(false);
