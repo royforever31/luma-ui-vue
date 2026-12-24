@@ -2417,3 +2417,42 @@ body.viewer-open { overflow: hidden; }
 
 .luma-filter-bar__fields > .luma-filter-bar__field--search { min-width: 118px; }
 .luma-filter-bar__fields > .luma-filter-bar__field--select { min-width: 90px; }
+
+/* CRUD filter bar is flush with the table: top corners only, single divider */
+.tpl-crud-card > .luma-filter-bar,
+.tpl-crud-filter.luma-filter-bar {
+  border-radius: 16px 16px 0 0;
+  border-bottom: 1px solid var(--line-soft);
+  background: var(--surface-2);
+  padding: 14px 16px;
+}
+.tpl-crud-card .luma-data-table .table thead th,
+.dt-demo-card .luma-data-table .table thead th { border-top: 0; }
+.tpl-crud-card .luma-data-table .table-wrap { border-radius: 0; }
+
+/* Dashboard publish table is full-bleed inside its card, with padded header */
+.dash-bottom { padding: 14px 0 0; overflow: hidden; }
+.dash-bottom > .card__head { padding: 0 17px; margin-bottom: 8px; }
+.dash-bottom .luma-data-table { width: 100%; }
+.dash-bottom .luma-data-table .table-wrap { border-radius: 0; }
+.dash-bottom .luma-data-table .table { min-width: 100%; }
+.dash-bottom .luma-data-table .table thead th {
+  border-top: 1px solid var(--line-soft);
+  background: var(--surface-table-head);
+}
+.dash-bottom .luma-data-table .table th:first-child,
+.dash-bottom .luma-data-table .table td:first-child { padding-left: 17px; }
+.dash-bottom .luma-data-table .table th:last-child,
+.dash-bottom .luma-data-table .table td:last-child { padding-right: 17px; }
+.dash-bottom .luma-data-table .table tbody tr:last-child td { border-bottom: 0; }
+@media (max-width: 1100px) {
+  .dash-bottom { padding: 13px 0 0; border-radius: 16px; }
+  .dash-bottom > .card__head { padding: 0 14px; }
+  .dash-bottom .luma-data-table .table th:first-child,
+  .dash-bottom .luma-data-table .table td:first-child { padding-left: 14px; }
+  .dash-bottom .luma-data-table .table th:last-child,
+  .dash-bottom .luma-data-table .table td:last-child { padding-right: 14px; }
+}
+
+.luma-filter-bar__fields > .luma-filter-bar__field--search { min-width: 110px; }
+.luma-filter-bar__fields > .luma-filter-bar__field--select { min-width: 96px; }

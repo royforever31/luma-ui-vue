@@ -1330,38 +1330,20 @@ const compactStepItems = [
                   </header>
                   <div class="demo__stage demo__stage--flush dt-demo-stage">
                     <section class="card tpl-crud-card dt-demo-card">
-                      <div class="tpl-crud-filter">
-                        <div class="tpl-filter-grid">
-                          <div class="field">
-                            <LumaSearchInput v-model="tableSearch" placeholder="搜索素材…" aria-label="搜索素材" />
-                          </div>
-                          <div class="field">
-                            <LumaSelect v-model="tableStatus" :options="tableStatusOptions" aria-label="投放状态" />
-                          </div>
-                          <div class="field">
-                            <LumaSelect v-model="tablePlatform" :options="tablePlatformOptions" aria-label="投放平台" />
-                          </div>
-                          <div class="field">
-                            <LumaDateRange v-model="tableDateRange" aria-label="投放周期" />
-                          </div>
-                          <div class="tpl-filter-actions">
-                            <LumaButton icon="filter" @click="applyTableFilters">查询</LumaButton>
-                            <LumaButton variant="ghost" @click="resetTableFilters">重置</LumaButton>
-                            <span class="tpl-filter-actions__divider" aria-hidden="true"></span>
-                            <div ref="tableColMenu" v-click-outside="() => (tableColMenuOpen = false)" class="dropdown dropdown--end luma-table-cols" :class="{ 'is-open': tableColMenuOpen }">
-                              <LumaIconButton icon="sliders" label="列设置" tooltip="列设置" surface :aria-expanded="tableColMenuOpen ? 'true' : 'false'" @click="tableColMenuOpen = !tableColMenuOpen" />
-                              <div v-show="tableColMenuOpen" class="menu menu--sm luma-table-cols__menu" role="menu">
-                                <div class="menu__label">显示列</div>
-                                <label v-for="column in tableColumns" :key="column.key" class="luma-table-cols__item">
-                                  <input type="checkbox" :checked="!tableHidden.includes(column.key)" @change="toggleTableColumn(column.key)">
-                                  <span>{{ column.label }}</span>
-                                </label>
-                              </div>
-                            </div>
-                            <LumaIconButton icon="refresh" label="刷新数据" tooltip="刷新数据" surface :disabled="tableLoading" @click="refreshTableData" />
-                          </div>
+                      <LumaTableFilterBar :columns="tableColumns" :hidden-keys="tableHidden" :loading="tableLoading" @query="applyTableFilters" @reset="resetTableFilters" @refresh="refreshTableData" @toggle-column="toggleTableColumn">
+                        <div class="field luma-filter-bar__field luma-filter-bar__field--search">
+                          <LumaSearchInput v-model="tableSearch" placeholder="搜索素材…" aria-label="搜索素材" />
                         </div>
-                      </div>
+                        <div class="field luma-filter-bar__field luma-filter-bar__field--select">
+                          <LumaSelect v-model="tableStatus" :options="tableStatusOptions" aria-label="投放状态" />
+                        </div>
+                        <div class="field luma-filter-bar__field luma-filter-bar__field--select">
+                          <LumaSelect v-model="tablePlatform" :options="tablePlatformOptions" aria-label="投放平台" />
+                        </div>
+                        <div class="field luma-filter-bar__field luma-filter-bar__field--date">
+                          <LumaDateRange v-model="tableDateRange" aria-label="投放周期" />
+                        </div>
+                      </LumaTableFilterBar>
                       <LumaDataTable v-model:page-size="tablePageSize" :columns="tableColumns" :rows="tableRowsFiltered" :show-header="false" :hidden-column-keys="tableHidden" :searchable="false" :search-value="tableSearch" :search-keys="['name', 'code', 'platform', 'owner', 'status', 'hidden']" :page-sizes="[5, 10, 20]" :loading="tableLoading" sortable expandable show-page-size @selection-change="tableSelected = $event">
                       <template #cell-name="{ row }">
                         <div class="cell-main">
