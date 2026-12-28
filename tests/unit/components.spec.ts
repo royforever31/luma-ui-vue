@@ -146,6 +146,37 @@ describe("date and time components", () => {
     wrapper.unmount();
   });
 
+  it("date range renders two consecutive months and selects across them", async () => {
+    const wrapper = mount(LumaDateRange, {
+      attachTo: document.body,
+      props: { modelValue: { start: "2025-05-06", end: "2025-06-15" }, referenceDate: "2025-05-24" }
+    });
+    await wrapper.find("[data-range-open]").trigger("click");
+    const months = wrapper.findAll(".date-range__month");
+    expect(months).toHaveLength(2);
+    const titles = wrapper.findAll(".date-range__title");
+    expect(titles[0].text()).toBe("2025 年 5 月");
+    expect(titles[1].text()).toBe("2025 年 6 月");
+    expect(wrapper.find(".date-range__summary").text()).toContain("共 41 天");
+    await wrapper.findAll(".date-range__head .icon-btn")[1].trigger("click");
+    expect(wrapper.findAll(".date-range__title")[0].text()).toBe("2025 年 6 月");
+    expect(wrapper.findAll(".date-range__title")[1].text()).toBe("2025 年 7 月");
+    wrapper.unmount();
+  });
+
+  it("date range supports cross-month start and end selection", async () => {
+    const wrapper = mount(LumaDateRange, { attachTo: document.body, props: { modelValue: { start: "", end: "" } } });
+    await wrapper.find("[data-range-open]").trigger("click");
+    const may = wrapper.findAll(".date-range__month")[0];
+    const june = wrapper.findAll(".date-range__month")[1];
+    await may.find('[aria-label="2025 年 5 月 20 日"]').trigger("click");
+    expect(wrapper.emitted("update:modelValue")?.[0]).toEqual([{ start: "2025-05-20", end: "" }]);
+    await wrapper.setProps({ modelValue: { start: "2025-05-20", end: "" } });
+    await june.find('[aria-label="2025 年 6 月 10 日"]').trigger("click");
+    expect(wrapper.emitted("update:modelValue")?.[1]).toEqual([{ start: "2025-05-20", end: "2025-06-10" }]);
+    wrapper.unmount();
+  });
+
   it("time range calculates duration and validates order", async () => {
     const wrapper = mount(LumaTimeRange, { props: { modelValue: { start: "09:30", end: "18:00" } } });
     expect(wrapper.find(".time-range__hint b").text()).toContain("8 小时 30 分钟");

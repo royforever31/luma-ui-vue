@@ -14,6 +14,8 @@ const props = withDefaults(defineProps<{
 const emit = defineEmits<{ "update:modelValue": [value: DateRangeValue] }>();
 const open = ref(false);
 const root = ref<HTMLElement | null>(null);
+const hoverDate = ref("");
+const alignEnd = ref(false);
 
 function pad2(n: number) { return n < 10 ? `0${n}` : String(n); }
 function isoDate(d: Date) { return `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`; }
@@ -22,41 +24,57 @@ function parseISO(value: string) {
   return new Date(y || 2025, (m || 1) - 1, d || 1);
 }
 function ym(d: Date) { return `${d.getFullYear()} 年 ${d.getMonth() + 1} 月`; }
+function monthStart(d: Date) { return new Date(d.getFullYear(), d.getMonth(), 1); }
 
-const view = ref(parseISO(props.modelValue.start || "2025-05-06"));
-view.value = new Date(view.value.getFullYear(), view.value.getMonth(), 1);
+const view = ref(moduleView());
+function moduleView() { const d = parseISO(props.modelValue.start || "2025-05-06"); return new Date(d.getFullYear(), d.getMonth(), 1); }
 
 const monthLabel = computed(() => ym(view.value));
+const nextMonth = computed(() => new Date(view.value.getFullYear(), view.value.getMonth() + 1, 1));
+const nextMonthLabel = computed(() => ym(nextMonth.value));
 const monthPrev = computed(() => ym(new Date(view.value.getFullYear(), view.value.getMonth() - 1, 1)));
-const monthNext = computed(() => ym(new Date(view.value.getFullYear(), view.value.getMonth() + 1, 1)));
-const cells = computed(() => {
-  const y = view.value.getFullYear();
-  const m = view.value.getMonth();
+const monthAfterNext = computed(() => ym(new Date(view.value.getFullYear(), view.value.getMonth() + 2, 1)));
+
+type CalendarCell = { key: string; day: number; iso?: string; muted?: boolean; classes?: string; pressed?: boolean; label?: string };
+
+function buildCells(month: Date): CalendarCell[] {
+  const y = month.getFullYear();
+  const m = month.getMonth();
   const firstDow = (new Date(y, m, 1).getDay() + 6) % 7;
   const daysInMonth = new Date(y, m + 1, 0).getDate();
   const prevDays = new Date(y, m, 0).getDate();
-  const list: Array<{ key: string; day: number; iso?: string; muted?: boolean; classes?: string; pressed?: boolean; label?: string }> = [];
-  for (let i = 0; i < firstDow; i++) list.push({ key: `p${i}`, day: prevDays - firstDow + i + 1, muted: true });
+  const start = props.modelValue.start;
+  const end = props.modelValue.end;
+  const previewEnd = start && !end && hoverDate.value && hoverDate.value > start ? hoverDate.value : "";
+  const list: CalendarCell[] = [];
+  for (let i = 0; i < firstDow; i++) list.push({ key: `${y}-${m}-p${i}`, day: prevDays - firstDow + i + 1, muted: true });
   for (let day = 1; day <= daysInMonth; day++) {
     const iso = isoDate(new Date(y, m, day));
     let classes = "calendar__day";
-    if (props.modelValue.start === iso) classes += " is-selected is-range-start";
-    if (props.modelValue.end === iso) classes += " is-selected is-range-end";
-    if (props.modelValue.start && props.modelValue.end && iso > props.modelValue.start && iso < props.modelValue.end) classes += " is-in-range";
+    if (start === iso) classes += " is-selected is-range-start";
+    if (end === iso) classes += " is-selected is-range-end";
+    if (start && end && iso > start && iso < end) classes += " is-in-range";
+    if (previewEnd && iso > start && iso <= previewEnd) classes += " is-in-range is-preview";
+    if (previewEnd && iso === previewEnd) classes += " is-preview-end";
     list.push({
       key: iso,
       day,
       iso,
       classes,
-      pressed: props.modelValue.start === iso || props.modelValue.end === iso,
-      label: `${m + 1} 月 ${day} 日`
+      pressed: start === iso || end === iso,
+      label: `${y} 年 ${m + 1} 月 ${day} 日`
     });
   }
   const total = firstDow + daysInMonth;
   const rest = (7 - (total % 7)) % 7;
-  for (let i = 1; i <= rest; i++) list.push({ key: `n${i}`, day: i, muted: true });
+  for (let i = 1; i <= rest; i++) list.push({ key: `${y}-${m}-n${i}`, day: i, muted: true });
   return list;
-});
+}
+
+const months = computed(() => [
+  { key: `m-${view.value.getFullYear()}-${view.value.getMonth()}`, label: monthLabel.value, cells: buildCells(view.value), next: false },
+  { key: `m-${nextMonth.value.getFullYear()}-${nextMonth.value.getMonth()}`, label: nextMonthLabel.value, cells: buildCells(nextMonth.value), next: true }
+]);
 
 const presets = computed(() => {
   const base = parseISO(props.referenceDate);
@@ -74,17 +92,52 @@ const presets = computed(() => {
 });
 const activePreset = computed(() => presets.value.find((p) => p.start === props.modelValue.start && p.end === props.modelValue.end)?.key || "");
 
+const rangeDays = computed(() => {
+  const { start, end } = props.modelValue;
+  if (!start || !end) return 0;
+  const diff = parseISO(end).getTime() - parseISO(start).getTime();
+  return diff >= 0 ? Math.round(diff / 86400000) + 1 : 0;
+});
+const rangeSummary = computed(() => {
+  const { start, end } = props.modelValue;
+  if (!start) return "请选择开始日期";
+  if (!end) return `起 ${start} · 请选择结束日期`;
+  return `已选 ${start} 至 ${end}${rangeDays.value ? ` · 共 ${rangeDays.value} 天` : ""}`;
+});
+
 function syncAria() {
   root.value?.querySelectorAll<HTMLElement>("[data-range-open]").forEach((btn) => btn.setAttribute("aria-expanded", open.value ? "true" : "false"));
 }
+function updatePosition() {
+  const rect = root.value?.getBoundingClientRect();
+  if (!rect) return;
+  alignEnd.value = rect.left + 580 > window.innerWidth - 12;
+}
+function visibleContains(iso: string) {
+  const d = parseISO(iso);
+  const start = view.value;
+  const end = nextMonth.value;
+  return d >= start && d < new Date(end.getFullYear(), end.getMonth() + 1, 1);
+}
+function ensureVisible(iso: string) {
+  if (!iso || visibleContains(iso)) return;
+  const d = parseISO(iso);
+  view.value = monthStart(d);
+}
 function toggleOpen() {
   open.value = !open.value;
+  if (open.value) {
+    hoverDate.value = "";
+    ensureVisible(props.modelValue.start);
+    updatePosition();
+  }
   syncAria();
 }
-function close() { open.value = false; syncAria(); }
+function close() { open.value = false; hoverDate.value = ""; syncAria(); }
 function update(value: DateRangeValue) { emit("update:modelValue", value); }
 function goMonth(delta: number) {
   view.value = new Date(view.value.getFullYear(), view.value.getMonth() + delta, 1);
+  hoverDate.value = "";
 }
 function pickPreset(preset: typeof presets.value[number]) {
   update({ start: preset.start, end: preset.end });
@@ -93,13 +146,15 @@ function pickPreset(preset: typeof presets.value[number]) {
 }
 function clearRange() {
   update({ start: "", end: "" });
+  hoverDate.value = "";
 }
-function pickDay(cell: { iso?: string; muted?: boolean }) {
+function pickDay(cell: CalendarCell) {
   if (!cell.iso || cell.muted) return;
   const iso = cell.iso;
   const current = props.modelValue;
   if (!current.start || (current.start && current.end)) {
     update({ start: iso, end: "" });
+    hoverDate.value = "";
   } else if (iso < current.start) {
     update({ start: iso, end: current.start });
     window.setTimeout(close, 160);
@@ -108,6 +163,14 @@ function pickDay(cell: { iso?: string; muted?: boolean }) {
     window.setTimeout(close, 160);
   }
 }
+function onDayEnter(cell: CalendarCell) {
+  if (!cell.iso || cell.muted) return;
+  const current = props.modelValue;
+  hoverDate.value = current.start && !current.end ? cell.iso : "";
+}
+function onDayLeave() {
+  if (props.modelValue.start && !props.modelValue.end) hoverDate.value = "";
+}
 function onKeydown(event: KeyboardEvent) {
   if (event.key === "Escape" && open.value) {
     event.stopPropagation();
@@ -115,17 +178,23 @@ function onKeydown(event: KeyboardEvent) {
     root.value?.querySelector<HTMLElement>("[data-range-open]")?.focus();
   }
 }
-onMounted(() => document.addEventListener("keydown", onKeydown));
-onBeforeUnmount(() => document.removeEventListener("keydown", onKeydown));
+onMounted(() => {
+  document.addEventListener("keydown", onKeydown);
+  window.addEventListener("resize", updatePosition);
+});
+onBeforeUnmount(() => {
+  document.removeEventListener("keydown", onKeydown);
+  window.removeEventListener("resize", updatePosition);
+});
 watch(() => props.modelValue.start, (value) => {
   if (!value) return;
-  const d = parseISO(value);
-  view.value = new Date(d.getFullYear(), d.getMonth(), 1);
+  if (open.value) ensureVisible(value);
+  else view.value = monthStart(parseISO(value));
 });
 </script>
 
 <template>
-  <div ref="root" v-click-outside="close" class="dropdown date-range" :class="{ 'is-open': open }">
+  <div ref="root" v-click-outside="close" class="dropdown date-range luma-date-range" :class="{ 'is-open': open, 'is-end': alignEnd }">
     <div class="date-range__inputs" data-date-range-input @click="toggleOpen">
       <LumaIcon class="date-range__icon" name="calendar" />
       <button class="date-range__segment" type="button" data-range-open aria-haspopup="dialog" :aria-expanded="open ? 'true' : 'false'" :aria-label="`${ariaLabel}：开始日期`">
@@ -136,7 +205,7 @@ watch(() => props.modelValue.start, (value) => {
         <span :class="{ 'is-placeholder': !modelValue.end }">{{ modelValue.end || "结束日期" }}</span>
       </button>
     </div>
-    <div v-show="open" class="menu date-range__menu" role="dialog" :aria-label="ariaLabel">
+    <div v-show="open" class="menu date-range__menu" role="dialog" :aria-label="ariaLabel" @mouseleave="onDayLeave">
       <div class="date-range__presets">
         <button
           v-for="preset in presets"
@@ -149,21 +218,42 @@ watch(() => props.modelValue.start, (value) => {
         >{{ preset.label }}</button>
         <button class="chip" type="button" @click="clearRange">清除</button>
       </div>
-      <div class="calendar">
-        <div class="calendar__head">
-          <span>{{ monthLabel }}</span>
-          <span class="calendar__nav">
-            <button class="icon-btn icon-btn--sm" type="button" :aria-label="`上个月 ${monthPrev}`" @click="goMonth(-1)"><LumaIcon name="chevron-left" /></button>
-            <button class="icon-btn icon-btn--sm" type="button" :aria-label="`下个月 ${monthNext}`" @click="goMonth(1)"><LumaIcon name="chevron-right" /></button>
-          </span>
+      <div class="date-range__head">
+        <button class="icon-btn icon-btn--sm" type="button" :aria-label="`上个月 ${monthPrev}`" @click="goMonth(-1)"><LumaIcon name="chevron-left" /></button>
+        <span class="date-range__title">{{ monthLabel }}</span>
+        <span class="date-range__title date-range__title--next">{{ nextMonthLabel }}</span>
+        <button class="icon-btn icon-btn--sm" type="button" :aria-label="`下个月 ${monthAfterNext}`" @click="goMonth(1)"><LumaIcon name="chevron-right" /></button>
+      </div>
+      <div class="date-range__months">
+        <div
+          v-for="month in months"
+          :key="month.key"
+          class="date-range__month"
+          :class="{ 'date-range__month--next': month.next }"
+        >
+          <div class="calendar__grid" role="grid" :aria-label="month.label">
+            <span v-for="dow in ['一', '二', '三', '四', '五', '六', '日']" :key="dow" class="calendar__dow">{{ dow }}</span>
+            <template v-for="cell in month.cells" :key="cell.key">
+              <button v-if="cell.muted" class="calendar__day is-muted" type="button" disabled>{{ cell.day }}</button>
+              <button
+                v-else
+                :class="cell.classes"
+                type="button"
+                :aria-pressed="cell.pressed"
+                :aria-label="cell.label"
+                @click="pickDay(cell)"
+                @mouseenter="onDayEnter(cell)"
+              >{{ cell.day }}</button>
+            </template>
+          </div>
         </div>
-        <div class="calendar__grid" role="grid">
-          <span v-for="dow in ['一', '二', '三', '四', '五', '六', '日']" :key="dow" class="calendar__dow">{{ dow }}</span>
-          <template v-for="cell in cells" :key="cell.key">
-            <button v-if="cell.muted" class="calendar__day is-muted" type="button" disabled>{{ cell.day }}</button>
-            <button v-else :class="cell.classes" type="button" :aria-pressed="cell.pressed" :aria-label="cell.label" @click="pickDay(cell)">{{ cell.day }}</button>
-          </template>
-        </div>
+      </div>
+      <div class="date-range__foot">
+        <span class="date-range__summary"><i aria-hidden="true"></i>{{ rangeSummary }}</span>
+        <span class="date-range__fa">
+          <button class="date-range__btn" type="button" @click="clearRange">清除</button>
+          <button class="date-range__btn date-range__btn--primary" type="button" @click="close">完成</button>
+        </span>
       </div>
     </div>
   </div>
