@@ -1,7 +1,9 @@
 <script setup lang="ts">
 import { computed, onBeforeUnmount, onMounted, ref, watch } from "vue";
 import LumaIcon from "../ui/LumaIcon.vue";
+import LumaCalendarGrid from "../ui/LumaCalendarGrid.vue";
 import { clickOutside } from "@/directives/clickOutside";
+import { addMonths, formatMonthLabel, parseISODate, startOfMonth, toISODate, type CalendarCell } from "@/utils/calendar";
 
 export interface DateRangeValue { start: string; end: string; }
 
@@ -18,75 +20,29 @@ const hoverDate = ref("");
 const alignEnd = ref(false);
 const compact = ref(false);
 
-function pad2(n: number) { return n < 10 ? `0${n}` : String(n); }
-function isoDate(d: Date) { return `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`; }
-function parseISO(value: string) {
-  const [y, m, d] = String(value || "").split("-").map(Number);
-  return new Date(y || 2025, (m || 1) - 1, d || 1);
-}
-function ym(d: Date) { return `${d.getFullYear()} 年 ${d.getMonth() + 1} 月`; }
-function monthStart(d: Date) { return new Date(d.getFullYear(), d.getMonth(), 1); }
+const view = ref(startOfMonth(parseISODate(props.modelValue.start || "2025-05-06")));
 
-const view = ref(moduleView());
-function moduleView() { const d = parseISO(props.modelValue.start || "2025-05-06"); return new Date(d.getFullYear(), d.getMonth(), 1); }
-
-const monthLabel = computed(() => ym(view.value));
-const nextMonth = computed(() => new Date(view.value.getFullYear(), view.value.getMonth() + 1, 1));
-const nextMonthLabel = computed(() => ym(nextMonth.value));
-const monthPrev = computed(() => ym(new Date(view.value.getFullYear(), view.value.getMonth() - 1, 1)));
-const monthAfterNext = computed(() => ym(new Date(view.value.getFullYear(), view.value.getMonth() + 2, 1)));
-
-type CalendarCell = { key: string; day: number; iso?: string; muted?: boolean; classes?: string; pressed?: boolean; label?: string };
-
-function buildCells(month: Date): CalendarCell[] {
-  const y = month.getFullYear();
-  const m = month.getMonth();
-  const firstDow = (new Date(y, m, 1).getDay() + 6) % 7;
-  const daysInMonth = new Date(y, m + 1, 0).getDate();
-  const prevDays = new Date(y, m, 0).getDate();
-  const start = props.modelValue.start;
-  const end = props.modelValue.end;
-  const previewEnd = start && !end && hoverDate.value && hoverDate.value > start ? hoverDate.value : "";
-  const list: CalendarCell[] = [];
-  for (let i = 0; i < firstDow; i++) list.push({ key: `${y}-${m}-p${i}`, day: prevDays - firstDow + i + 1, muted: true });
-  for (let day = 1; day <= daysInMonth; day++) {
-    const iso = isoDate(new Date(y, m, day));
-    let classes = "calendar__day";
-    if (start === iso) classes += " is-selected is-range-start";
-    if (end === iso) classes += " is-selected is-range-end";
-    if (start && end && iso > start && iso < end) classes += " is-in-range";
-    if (previewEnd && iso > start && iso <= previewEnd) classes += " is-in-range is-preview";
-    if (previewEnd && iso === previewEnd) classes += " is-preview-end";
-    list.push({
-      key: iso,
-      day,
-      iso,
-      classes,
-      pressed: start === iso || end === iso,
-      label: `${y} 年 ${m + 1} 月 ${day} 日`
-    });
-  }
-  const total = firstDow + daysInMonth;
-  const rest = (7 - (total % 7)) % 7;
-  for (let i = 1; i <= rest; i++) list.push({ key: `${y}-${m}-n${i}`, day: i, muted: true });
-  return list;
-}
+const monthLabel = computed(() => formatMonthLabel(view.value));
+const nextMonth = computed(() => addMonths(view.value, 1));
+const nextMonthLabel = computed(() => formatMonthLabel(nextMonth.value));
+const monthPrev = computed(() => formatMonthLabel(addMonths(view.value, -1)));
+const monthAfterNext = computed(() => formatMonthLabel(addMonths(view.value, 2)));
 
 const months = computed(() => [
-  { key: `m-${view.value.getFullYear()}-${view.value.getMonth()}`, label: monthLabel.value, cells: buildCells(view.value), next: false },
-  { key: `m-${nextMonth.value.getFullYear()}-${nextMonth.value.getMonth()}`, label: nextMonthLabel.value, cells: buildCells(nextMonth.value), next: true }
+  { key: `m-${view.value.getFullYear()}-${view.value.getMonth()}`, label: monthLabel.value, month: view.value, next: false },
+  { key: `m-${nextMonth.value.getFullYear()}-${nextMonth.value.getMonth()}`, label: nextMonthLabel.value, month: nextMonth.value, next: true }
 ]);
 
 const presets = computed(() => {
-  const base = parseISO(props.referenceDate);
-  const end = isoDate(base);
+  const base = parseISODate(props.referenceDate, "2025-05-24");
+  const end = toISODate(base);
   const start7 = new Date(base.getFullYear(), base.getMonth(), base.getDate() - 6);
-  const monthStart = isoDate(new Date(base.getFullYear(), base.getMonth(), 1));
-  const monthEnd = isoDate(new Date(base.getFullYear(), base.getMonth() + 1, 0));
-  const prevStart = isoDate(new Date(base.getFullYear(), base.getMonth() - 1, 1));
-  const prevEnd = isoDate(new Date(base.getFullYear(), base.getMonth(), 0));
+  const monthStart = toISODate(new Date(base.getFullYear(), base.getMonth(), 1));
+  const monthEnd = toISODate(new Date(base.getFullYear(), base.getMonth() + 1, 0));
+  const prevStart = toISODate(new Date(base.getFullYear(), base.getMonth() - 1, 1));
+  const prevEnd = toISODate(new Date(base.getFullYear(), base.getMonth(), 0));
   return [
-    { key: "7", label: "近 7 天", start: isoDate(start7), end, month: start7 },
+    { key: "7", label: "近 7 天", start: toISODate(start7), end, month: start7 },
     { key: "month", label: "本月", start: monthStart, end: monthEnd, month: new Date(base.getFullYear(), base.getMonth(), 1) },
     { key: "prev", label: "上月", start: prevStart, end: prevEnd, month: new Date(base.getFullYear(), base.getMonth() - 1, 1) }
   ];
@@ -96,7 +52,7 @@ const activePreset = computed(() => presets.value.find((p) => p.start === props.
 const rangeDays = computed(() => {
   const { start, end } = props.modelValue;
   if (!start || !end) return 0;
-  const diff = parseISO(end).getTime() - parseISO(start).getTime();
+  const diff = parseISODate(end).getTime() - parseISODate(start).getTime();
   return diff >= 0 ? Math.round(diff / 86400000) + 1 : 0;
 });
 const rangeSummary = computed(() => {
@@ -136,15 +92,14 @@ function updatePosition() {
   }
 }
 function visibleContains(iso: string) {
-  const d = parseISO(iso);
+  const d = parseISODate(iso);
   const start = view.value;
-  const end = nextMonth.value;
-  return d >= start && d < new Date(end.getFullYear(), end.getMonth() + 1, 1);
+  const end = addMonths(view.value, 2);
+  return d >= start && d < end;
 }
 function ensureVisible(iso: string) {
   if (!iso || visibleContains(iso)) return;
-  const d = parseISO(iso);
-  view.value = monthStart(d);
+  view.value = startOfMonth(parseISODate(iso));
 }
 function toggleOpen() {
   open.value = !open.value;
@@ -158,7 +113,7 @@ function toggleOpen() {
 function close() { open.value = false; hoverDate.value = ""; syncAria(); }
 function update(value: DateRangeValue) { emit("update:modelValue", value); }
 function goMonth(delta: number) {
-  view.value = new Date(view.value.getFullYear(), view.value.getMonth() + delta, 1);
+  view.value = addMonths(view.value, delta);
   hoverDate.value = "";
 }
 function pickPreset(preset: typeof presets.value[number]) {
@@ -171,7 +126,7 @@ function clearRange() {
   hoverDate.value = "";
 }
 function pickDay(cell: CalendarCell) {
-  if (!cell.iso || cell.muted) return;
+  if (!cell.iso) return;
   const iso = cell.iso;
   const current = props.modelValue;
   if (!current.start || (current.start && current.end)) {
@@ -185,10 +140,9 @@ function pickDay(cell: CalendarCell) {
     window.setTimeout(close, 160);
   }
 }
-function onDayEnter(cell: CalendarCell) {
-  if (!cell.iso || cell.muted) return;
+function onDayHover(iso: string) {
   const current = props.modelValue;
-  hoverDate.value = current.start && !current.end ? cell.iso : "";
+  hoverDate.value = current.start && !current.end ? iso : "";
 }
 function onDayLeave() {
   if (props.modelValue.start && !props.modelValue.end) hoverDate.value = "";
@@ -211,7 +165,7 @@ onBeforeUnmount(() => {
 watch(() => props.modelValue.start, (value) => {
   if (!value) return;
   if (open.value) ensureVisible(value);
-  else view.value = monthStart(parseISO(value));
+  else view.value = startOfMonth(parseISODate(value));
 });
 </script>
 
@@ -252,22 +206,16 @@ watch(() => props.modelValue.start, (value) => {
           :key="month.key"
           class="date-range__month"
           :class="{ 'date-range__month--next': month.next }"
+          :aria-label="month.label"
         >
-          <div class="calendar__grid" role="grid" :aria-label="month.label">
-            <span v-for="dow in ['一', '二', '三', '四', '五', '六', '日']" :key="dow" class="calendar__dow">{{ dow }}</span>
-            <template v-for="cell in month.cells" :key="cell.key">
-              <button v-if="cell.muted" class="calendar__day is-muted" type="button" disabled>{{ cell.day }}</button>
-              <button
-                v-else
-                :class="cell.classes"
-                type="button"
-                :aria-pressed="cell.pressed"
-                :aria-label="cell.label"
-                @click="pickDay(cell)"
-                @mouseenter="onDayEnter(cell)"
-              >{{ cell.day }}</button>
-            </template>
-          </div>
+          <LumaCalendarGrid
+            :month="month.month"
+            :start="modelValue.start"
+            :end="modelValue.end"
+            :hover-date="hoverDate"
+            @pick="pickDay"
+            @hover="onDayHover"
+          />
         </div>
       </div>
       <div class="date-range__foot">
