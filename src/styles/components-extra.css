@@ -1456,7 +1456,8 @@ body.viewer-open { overflow: hidden; }
 .tpl-acct-inset { display: flex; align-items: center; gap: 10px; margin-top: 12px; padding: 11px 12px; border: 1px solid var(--line-soft); border-radius: 12px; background: var(--surface-chip); }
 .tpl-acct-inset > .icon-tile { width: 34px; height: 34px; border-radius: 10px; flex: none; }
 .tpl-acct-inset b { display: block; color: var(--ink-900); font-size: 12px; font-weight: 650; }
-.tpl-acct-inset span { display: block; margin-top: 2px; color: var(--text-tertiary); font-size: 10.5px; }
+.tpl-acct-inset > div > span { display: block; margin-top: 2px; color: var(--text-tertiary); font-size: 10.5px; }
+.tpl-acct-inset > .icon-tile { display: inline-grid; place-items: center; margin-top: 0; }
 .tpl-acct-otp { display: flex; align-items: center; gap: 6px; margin-top: 12px; flex-wrap: wrap; }
 .tpl-acct-otp span { display: grid; place-items: center; width: 32px; height: 34px; border: 1px solid var(--line); border-radius: 9px; background: var(--surface-chip); color: var(--ink-900); font-size: 13px; font-weight: 720; font-variant-numeric: tabular-nums; }
 .tpl-acct-otp span:nth-child(5) { width: 18px; border: 0; background: transparent; color: var(--text-tertiary); }
