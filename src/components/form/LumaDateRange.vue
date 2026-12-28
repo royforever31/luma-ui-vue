@@ -16,6 +16,7 @@ const open = ref(false);
 const root = ref<HTMLElement | null>(null);
 const hoverDate = ref("");
 const alignEnd = ref(false);
+const compact = ref(false);
 
 function pad2(n: number) { return n < 10 ? `0${n}` : String(n); }
 function isoDate(d: Date) { return `${d.getFullYear()}-${pad2(d.getMonth() + 1)}-${pad2(d.getDate())}`; }
@@ -109,9 +110,30 @@ function syncAria() {
   root.value?.querySelectorAll<HTMLElement>("[data-range-open]").forEach((btn) => btn.setAttribute("aria-expanded", open.value ? "true" : "false"));
 }
 function updatePosition() {
-  const rect = root.value?.getBoundingClientRect();
-  if (!rect) return;
-  alignEnd.value = rect.left + 580 > window.innerWidth - 12;
+  const el = root.value;
+  const rect = el?.getBoundingClientRect();
+  if (!el || !rect) return;
+  const TWO_MONTHS = 568;
+  const SINGLE_MONTH = 276;
+  const host = el.closest<HTMLElement>(".browser__viewport, .tpl-viewport, .app-content");
+  const hostRect = host?.getBoundingClientRect();
+  const boundsLeft = Math.max(12, hostRect ? hostRect.left + 6 : 12);
+  const boundsRight = Math.min(window.innerWidth - 12, hostRect ? hostRect.right - 6 : window.innerWidth - 12);
+  const available = Math.max(0, boundsRight - boundsLeft);
+  if (available < TWO_MONTHS + 8) {
+    compact.value = true;
+    alignEnd.value = rect.left + SINGLE_MONTH > boundsRight;
+    return;
+  }
+  compact.value = false;
+  if (rect.left + TWO_MONTHS <= boundsRight) {
+    alignEnd.value = false;
+  } else if (rect.right - TWO_MONTHS >= boundsLeft) {
+    alignEnd.value = true;
+  } else {
+    compact.value = true;
+    alignEnd.value = rect.left + SINGLE_MONTH > boundsRight;
+  }
 }
 function visibleContains(iso: string) {
   const d = parseISO(iso);
@@ -194,7 +216,7 @@ watch(() => props.modelValue.start, (value) => {
 </script>
 
 <template>
-  <div ref="root" v-click-outside="close" class="dropdown date-range luma-date-range" :class="{ 'is-open': open, 'is-end': alignEnd }">
+  <div ref="root" v-click-outside="close" class="dropdown date-range luma-date-range" :class="{ 'is-open': open, 'is-end': alignEnd, 'is-compact': compact }">
     <div class="date-range__inputs" data-date-range-input @click="toggleOpen">
       <LumaIcon class="date-range__icon" name="calendar" />
       <button class="date-range__segment" type="button" data-range-open aria-haspopup="dialog" :aria-expanded="open ? 'true' : 'false'" :aria-label="`${ariaLabel}：开始日期`">

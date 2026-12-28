@@ -175,6 +175,14 @@ describe("date and time components", () => {
     await june.find('[aria-label="2025 年 6 月 10 日"]').trigger("click");
     expect(wrapper.emitted("update:modelValue")?.[1]).toEqual([{ start: "2025-05-20", end: "2025-06-10" }]);
     wrapper.unmount();
+   }); it("date range falls back to compact single-month mode when viewport is narrow", async () => {
+    const original = window.innerWidth;
+    Object.defineProperty(window, "innerWidth", { configurable: true, value: 500 });
+    const wrapper = mount(LumaDateRange, { attachTo: document.body, props: { modelValue: { start: "2025-05-06", end: "2025-06-15" } } });
+    await wrapper.find("[data-range-open]").trigger("click");
+    expect(wrapper.classes()).toContain("is-compact");
+    wrapper.unmount();
+    Object.defineProperty(window, "innerWidth", { configurable: true, value: original });
   });
 
   it("time range calculates duration and validates order", async () => {

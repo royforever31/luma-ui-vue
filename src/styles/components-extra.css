@@ -2763,3 +2763,11 @@ body.viewer-open { overflow: hidden; }
 .tpl-viewport.is-mobile .luma-date-range .date-range__title--next { display: none; }
 .tpl-viewport.is-mobile .luma-date-range .date-range__months { grid-template-columns: 1fr; }
 .tpl-viewport.is-mobile .luma-date-range .date-range__month--next { display: none; }
+
+/* Adaptive date range: switch to single month whenever two months do not fit */
+.luma-date-range.is-compact > .date-range__menu { width: 276px; max-width: calc(100vw - 24px); }
+.luma-date-range.is-compact .date-range__head { grid-template-columns: 26px minmax(0, 1fr) 26px; }
+.luma-date-range.is-compact .date-range__title--next { display: none; }
+.luma-date-range.is-compact .date-range__months { grid-template-columns: 1fr; }
+.luma-date-range.is-compact .date-range__month--next { display: none; }
+.luma-date-range.is-compact .date-range__month:first-child { padding: 0 3px; }
