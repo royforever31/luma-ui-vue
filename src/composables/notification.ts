@@ -1,4 +1,4 @@
-import { computed, reactive, readonly } from "vue";
+import { computed, reactive, readonly, type ComputedRef, type DeepReadonly } from "vue";
 
 export interface NotificationItem {
   id: number;
@@ -59,7 +59,17 @@ export function markAllNotificationsRead(): void {
 export function clearNotifications(): void {
   items.splice(0, items.length);
 }
-export function useNotifications() {
+export interface NotificationsStore {
+  notifications: DeepReadonly<NotificationItem[]>;
+  unreadCount: ComputedRef<number>;
+  showNotification: typeof showNotification;
+  dismissNotification: typeof dismissNotification;
+  markNotificationRead: typeof markNotificationRead;
+  markAllNotificationsRead: typeof markAllNotificationsRead;
+  clearNotifications: typeof clearNotifications;
+}
+
+export function useNotifications(): NotificationsStore {
   return {
     notifications: readonly(items),
     unreadCount: unreadNotificationCount,

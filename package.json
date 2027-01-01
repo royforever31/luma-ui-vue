@@ -1,20 +1,39 @@
 {
-  "name": "luma-ui-vue",
-  "version": "1.0.0",
+  "name": "@qq/luma-ui",
+  "version": "1.3.0",
   "private": false,
   "description": "Luma Design System rebuilt with Vue 3 + Vite + TypeScript",
   "type": "module",
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./style.css": "./dist/style.css"
+  },
+  "files": [
+    "dist"
+  ],
   "scripts": {
     "dev": "vite",
     "build": "vue-tsc --noEmit && vite build",
+    "build:lib": "vite build -c vite.lib.config.ts && vue-tsc -p tsconfig.lib.json --declaration --emitDeclarationOnly --outDir dist",
     "preview": "vite preview",
     "typecheck": "vue-tsc --noEmit",
     "test": "vitest run",
-    "test:watch": "vitest"
+    "test:watch": "vitest",
+    "pack:ui": "node scripts/pack-ui.mjs",
+    "sync:matrix": "node scripts/sync-to-matrix.mjs"
   },
-  "dependencies": {
-    "vue": "^3.5.13",
-    "vue-router": "^4.5.0"
+  "peerDependencies": {
+    "vue": "^3.5.0",
+    "vue-router": "^4.5.0 || ^5.0.0"
   },
   "devDependencies": {
     "@types/node": "^22.10.0",
@@ -24,6 +43,8 @@
     "typescript": "~5.7.2",
     "vite": "^6.0.5",
     "vitest": "^2.1.8",
+    "vue": "^3.5.13",
+    "vue-router": "^4.5.0",
     "vue-tsc": "^2.2.0"
   }
 }

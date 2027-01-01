@@ -6,10 +6,11 @@ import { clickOutside } from "@/directives/clickOutside";
 import { useTheme } from "@/composables/theme";
 import { useNotifications } from "@/composables/notification";
 import { showToast } from "@/composables/toast";
-import router from "@/router";
+import { useRouter } from "vue-router";
 
 const { state, schemes, applyPrimary, applyTheme } = useTheme();
 const { unreadCount } = useNotifications();
+const router = useRouter();
 const open = ref(false);
 const root = ref<HTMLElement | null>(null);
 const themeOptions = [
@@ -40,7 +41,7 @@ function runAction(action: typeof actions[number] | { label: "退出登录"; ico
 }
 function openNotifications() {
   close();
-  router.push({ path: "/templates", query: { template: "notifications" } });
+  void router?.push({ path: "/templates", query: { template: "notifications" } });
 }
 function onKeydown(event: KeyboardEvent) {
   if (event.key === "Escape" && open.value) {
