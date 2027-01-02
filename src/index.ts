@@ -25,6 +25,7 @@ import LumaColorPicker from "./components/form/LumaColorPicker.vue";
 import LumaDatePicker from "./components/form/LumaDatePicker.vue";
 import LumaDateRange from "./components/form/LumaDateRange.vue";
 import LumaDateTimePicker from "./components/form/LumaDateTimePicker.vue";
+import LumaDateTimeSecondsPicker from "./components/form/LumaDateTimeSecondsPicker.vue";
 import LumaForm from "./components/form/LumaForm.vue";
 import LumaFormItem from "./components/form/LumaFormItem.vue";
 import LumaInput from "./components/form/LumaInput.vue";
@@ -142,6 +143,8 @@ export {
   LumaDatePicker,
   LumaDateRange,
   LumaDateTimePicker,
+  LumaDateTimeSecondsPicker,
+  LumaDateTimeSecondsPicker as DateTimeSecondsPicker,
   LumaForm,
   LumaFormItem,
   LumaInput,
@@ -275,6 +278,7 @@ export * from "./icons/icons";
 export * from "./utils/format";
 export * from "./utils/count";
 export * from "./utils/upload";
+export * from "./utils/datetime";
 export * from "./components/form/formContext";
 export { clickOutside };
 
@@ -314,6 +318,7 @@ export const components: Record<string, Component> = {
   LumaDatePicker,
   LumaDateRange,
   LumaDateTimePicker,
+  LumaDateTimeSecondsPicker,
   LumaForm,
   LumaFormItem,
   LumaInput,
@@ -425,6 +430,7 @@ export const lumaComponents: Record<string, Component> = {
   LumaDatePicker,
   LumaDateRange,
   LumaDateTimePicker,
+  LumaDateTimeSecondsPicker,
   LumaForm,
   LumaFormItem,
   LumaInput,
