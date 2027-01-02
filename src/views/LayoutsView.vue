@@ -10,6 +10,7 @@ import LumaEmpty from "@/components/ui/LumaEmpty.vue";
 import LumaButton from "@/components/ui/LumaButton.vue";
 import LumaIconButton from "@/components/ui/LumaIconButton.vue";
 import LumaCard from "@/components/ui/LumaCard.vue";
+import LumaTableCard from "@/components/ui/LumaTableCard.vue";
 import LumaAvatar from "@/components/ui/LumaAvatar.vue";
 import LumaIcon from "@/components/ui/LumaIcon.vue";
 import LumaBadge from "@/components/ui/LumaBadge.vue";
@@ -456,14 +457,24 @@ onBeforeUnmount(() => {
                             </LumaCard>
                           </section>
 
-                          <LumaCard variant="default" padding="none" class="dash-bottom" aria-label="今日发布计划">
-                            <div class="card__head">
-                              <div>
-                                <div class="card__title"><LumaIcon name="calendar" />今日发布计划</div>
-                                <p class="card__desc">共 84 条 · 已按计划发布</p>
-                              </div>
-                              <LumaButton variant="link" class="btn--sm" iconRight="arrow-right" data-toast-title="已跳转到发布计划" data-toast-message="演示环境：这里会打开完整的发布计划列表。" data-toast-tone="brand">查看全部</LumaButton>
-                            </div>
+                          <LumaTableCard
+                            class="dash-bottom"
+                            icon="calendar"
+                            :show-toolbar="false"
+                            title="今日发布计划"
+                          >
+                            <template #extra>
+                              <LumaIconButton
+                                class="dash-more-btn"
+                                icon="arrow-up-right"
+                                label="查看全部发布计划"
+                                surface
+                                tooltip="查看全部发布计划"
+                                data-toast-title="已跳转到发布计划"
+                                data-toast-message="演示环境：这里会打开完整的发布计划列表。"
+                                data-toast-tone="brand"
+                              />
+                            </template>
                             <LumaDataTable
                               compact
                               :show-header="false"
@@ -486,7 +497,7 @@ onBeforeUnmount(() => {
                                 <LumaBadge :tone="String(row.statusTone)" dot>{{ row.status }}</LumaBadge>
                               </template>
                             </LumaDataTable>
-                          </LumaCard>
+                          </LumaTableCard>
       </WorkspaceShell>
     </BrowserFrame>
 </section>

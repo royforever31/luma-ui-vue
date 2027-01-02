@@ -1,4 +1,4 @@
-import { reactive, readonly } from "vue";
+import { reactive, readonly, type DeepReadonly } from "vue";
 
 export type Tone = "brand" | "blue" | "green" | "gold" | "red" | "pink" | "neutral";
 
@@ -62,6 +62,13 @@ export function dismissToast(id: number): void {
   }, 210);
 }
 
-export function useToast() {
+export interface ToastStore {
+  toasts: DeepReadonly<ToastItem[]>;
+  showToast: typeof showToast;
+  dismissToast: typeof dismissToast;
+  icons: Record<string, string>;
+}
+
+export function useToast(): ToastStore {
   return { toasts: readonly(items), showToast, dismissToast, icons: TOAST_ICONS };
 }

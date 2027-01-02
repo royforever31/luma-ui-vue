@@ -826,7 +826,6 @@ body.preview-open {
 
 .dash-panel {
   padding: 16px 17px;
-  border-radius: 18px;
 }
 
 .dash-grid > .dash-panel {
@@ -1003,7 +1002,6 @@ body.preview-open {
 
 .dash-bottom {
   padding: 14px 17px 8px;
-  border-radius: 18px;
 }
 
 .dash-bottom .card__head {
@@ -1018,6 +1016,86 @@ body.preview-open {
 .dash-bottom .card__title .icon {
   width: 15px;
   height: 15px;
+}
+
+/* 今日发布计划：右侧「查看全部」改为圆形图标按钮 */
+.dash-bottom .card__head > .dash-more-btn {
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  flex: none;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--text-secondary);
+  background: linear-gradient(165deg, var(--surface) 0%, var(--surface-2) 100%);
+  box-shadow: var(--shadow-xs);
+  transition:
+    background-color var(--dur) var(--ease-out),
+    color var(--dur) var(--ease-out),
+    border-color var(--dur) var(--ease-out),
+    box-shadow var(--dur) var(--ease-out),
+    transform var(--dur) var(--ease-out);
+}
+
+.dash-bottom .card__head > .dash-more-btn .icon {
+  width: 15px;
+  height: 15px;
+}
+
+.dash-bottom .card__head > .dash-more-btn:hover,
+.dash-bottom .card__head > .dash-more-btn:focus-visible {
+  color: var(--brand-deep);
+  border-color: var(--brand-line);
+  background: linear-gradient(155deg, var(--surface) 0%, var(--brand-soft) 100%);
+  box-shadow: var(--shadow-sm);
+  transform: translateY(-1px);
+}
+
+.dash-bottom .card__head > .dash-more-btn:active {
+  transform: scale(.95);
+}
+
+.dash-bottom .card__head > .dash-more-btn:focus-visible {
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(var(--primary-rgb), .18), var(--shadow-xs);
+}
+
+/* Tooltip 放在按钮左侧，避免顶到卡片右边缘 */
+.dash-bottom .card__head > .dash-more-btn[data-tip]::after {
+  top: 50%;
+  right: calc(100% + 10px);
+  bottom: auto;
+  left: auto;
+  padding: 5px 8px;
+  border-radius: 7px;
+  font-size: 11px;
+  transform: translateY(-50%) translateX(4px) scale(.96);
+  transform-origin: 100% 50%;
+  transition:
+    opacity var(--dur-fast) var(--ease-out),
+    transform var(--dur-fast) var(--ease-out);
+}
+
+.dash-bottom .card__head > .dash-more-btn[data-tip]::before {
+  top: 50%;
+  right: calc(100% + 2px);
+  bottom: auto;
+  left: auto;
+  border: 4px solid transparent;
+  border-right-width: 0;
+  border-top-color: transparent;
+  border-left-color: var(--tooltip-bg);
+  transform: translateY(-50%) translateX(4px);
+}
+
+.dash-bottom .card__head > .dash-more-btn[data-tip]:hover::after,
+.dash-bottom .card__head > .dash-more-btn[data-tip]:focus-visible::after {
+  transform: translateY(-50%) translateX(0) scale(1);
+}
+
+.dash-bottom .card__head > .dash-more-btn[data-tip]:hover::before,
+.dash-bottom .card__head > .dash-more-btn[data-tip]:focus-visible::before {
+  transform: translateY(-50%) translateX(0);
 }
 
 .table--compact {
@@ -3007,14 +3085,12 @@ body.preview-open {
   }
   .dash-panel {
     padding: 14px;
-    border-radius: 16px;
   }
   .donut-wrap {
     gap: 12px;
   }
   .dash-bottom {
     padding: 13px 14px 6px;
-    border-radius: 16px;
   }
   .table-main {
     padding: 15px 14px 20px;

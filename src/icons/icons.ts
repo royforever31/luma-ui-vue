@@ -90,7 +90,8 @@ export const ICONS: Record<string, string> = {
   "type": "<path d=\"M4 7V5h16v2M9 19h6M12 5v14\"/>",
   "ruler": "<path d=\"M4 15.5L15.5 4 20 8.5 8.5 20z\"/><path d=\"M8 11l2 2M11 8l2 2M14 5l2 2\"/>",
   "box": "<path d=\"M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3z\"/><path d=\"M4 7.5l8 4.5 8-4.5M12 12v9\"/>",
-  "mouse-pointer": "<path d=\"M5.5 3.5l13 7-5.8 1.7-2.4 5.6z\"/><path d=\"M13 13.5l4.5 5\"/>"
+  "mouse-pointer": "<path d=\"M5.5 3.5l13 7-5.8 1.7-2.4 5.6z\"/><path d=\"M13 13.5l4.5 5\"/>",
+  "key": "<circle cx=\"7.5\" cy=\"15.5\" r=\"4.5\"/><path d=\"M10.7 12.3L20.5 2.5\"/><path d=\"M16.5 6.5l3 3M19 4l2 2\"/>"
 };
 
 export const iconNames = Object.keys(ICONS);

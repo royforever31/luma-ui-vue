@@ -2,7 +2,9 @@ import { describe, expect, it } from "vitest";
 import { mount } from "@vue/test-utils";
 import LumaPageHeader from "@/components/ui/LumaPageHeader.vue";
 import LumaHeroPanel from "@/components/ui/LumaHeroPanel.vue";
+import LumaColumnPicker from "@/components/ui/LumaColumnPicker.vue";
 import LumaTableFilterBar from "@/components/ui/LumaTableFilterBar.vue";
+import LumaDataTable from "@/components/data/LumaDataTable.vue";
 import LumaCalendar from "@/components/ui/LumaCalendar.vue";
 import LumaList from "@/components/ui/LumaList.vue";
 import LumaListItem from "@/components/ui/LumaListItem.vue";
@@ -26,6 +28,88 @@ describe("shared layout & template components", () => {
     expect(wrapper.find(".luma-filter-bar__fields").exists()).toBe(true);
     await wrapper.find(".tpl-filter-actions .btn").trigger("click");
     expect(wrapper.emitted("query")).toHaveLength(1);
+  });
+
+  it("column picker reflects visible columns with checkboxes and toggles hidden state", async () => {
+    const columns = [
+      { key: "account", label: "昵称 / 账号 ID" },
+      { key: "uid", label: "UID" },
+      { key: "status", label: "状态" },
+    ];
+    const wrapper = mount(LumaColumnPicker, {
+      attachTo: document.body,
+      props: { columns, hiddenKeys: ["uid"] },
+    });
+    await wrapper.find(".luma-column-picker .icon-btn").trigger("click");
+    const inputs = wrapper.findAll<HTMLInputElement>(".luma-column-picker__item input[type='checkbox']");
+    expect(inputs).toHaveLength(3);
+    expect(inputs[0]!.element.checked).toBe(true);
+    expect(inputs[1]!.element.checked).toBe(false);
+    expect(inputs[2]!.element.checked).toBe(true);
+    expect(wrapper.findAll(".luma-column-picker__item .check__box")).toHaveLength(3);
+
+    await inputs[1]!.setValue(true);
+    expect(wrapper.emitted("update:hiddenKeys")?.[0]).toEqual([[]]);
+    expect(wrapper.emitted("toggle-column")?.[0]).toEqual(["uid"]);
+
+    await inputs[0]!.setValue(false);
+    expect(wrapper.emitted("update:hiddenKeys")?.[1]).toEqual([["uid", "account"]]);
+    expect(wrapper.emitted("toggle-column")?.[1]).toEqual(["account"]);
+    wrapper.unmount();
+  });
+
+  it("column picker protects last visible and locked columns", async () => {
+    const wrapper = mount(LumaColumnPicker, {
+      attachTo: document.body,
+      props: {
+        columns: [{ key: "only", label: "唯一列" }],
+        hiddenKeys: [],
+      },
+    });
+    await wrapper.find(".luma-column-picker .icon-btn").trigger("click");
+    const input = wrapper.find<HTMLInputElement>(".luma-column-picker__item input[type='checkbox']");
+    expect(input.element.disabled).toBe(true);
+    await input.trigger("change");
+    expect(wrapper.emitted("toggle-column")).toBeUndefined();
+
+    await wrapper.setProps({ columns: [{ key: "a", label: "A" }, { key: "b", label: "B", locked: true }] });
+    const locked = wrapper.findAll<HTMLInputElement>(".luma-column-picker__item input[type='checkbox']")[1]!;
+    expect(locked.element.disabled).toBe(true);
+    wrapper.unmount();
+  });
+
+  it("filter bar and data table share the column picker component", async () => {
+    const filter = mount(LumaTableFilterBar, {
+      props: { columns: [{ key: "name", label: "名称" }, { key: "type", label: "类型" }], hiddenKeys: ["name"] },
+    });
+    expect(filter.findComponent(LumaColumnPicker).exists()).toBe(true);
+    expect(filter.find("use[href='#i-check-square']").exists()).toBe(false);
+    await filter.find(".luma-column-picker .icon-btn").trigger("click");
+    const filterCheckboxes = filter.findAll<HTMLInputElement>(".luma-column-picker__item input[type='checkbox']");
+    expect(filterCheckboxes[0]!.element.checked).toBe(false);
+    expect(filterCheckboxes[1]!.element.checked).toBe(true);
+    await filterCheckboxes[0]!.setValue(true);
+    expect(filter.emitted("toggle-column")?.[0]).toEqual(["name"]);
+
+    const table = mount(LumaDataTable, {
+      attachTo: document.body,
+      props: {
+        columns: [{ key: "name", label: "名称" }, { key: "type", label: "类型" }],
+        rows: [{ id: 1, name: "A", type: "T" }],
+        columnSettings: true,
+        selectable: false,
+        searchable: false,
+      },
+    });
+    expect(table.findComponent(LumaColumnPicker).exists()).toBe(true);
+    await table.find(".luma-column-picker .icon-btn").trigger("click");
+    const tableCheckboxes = table.findAll<HTMLInputElement>(".luma-column-picker__item input[type='checkbox']");
+    expect(tableCheckboxes).toHaveLength(2);
+    expect(tableCheckboxes[0]!.element.checked).toBe(true);
+    await tableCheckboxes[0]!.setValue(false);
+    expect(table.emitted("update:hiddenColumnKeys")?.[0]).toEqual([["name"]]);
+    expect(table.findAll("thead th")).toHaveLength(1);
+    table.unmount();
   });
 
   it("renders calendar cells and selects a date", async () => {

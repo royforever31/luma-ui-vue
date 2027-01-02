@@ -764,7 +764,6 @@ body.preview-open {
 
 .dash-panel {
   padding: 16px 17px;
-  border-radius: 18px;
 }
 
 .dash-grid > .dash-panel {
@@ -941,7 +940,6 @@ body.preview-open {
 
 .dash-bottom {
   padding: 14px 17px 8px;
-  border-radius: 18px;
 }
 
 .dash-bottom .card__head {
@@ -2945,14 +2943,12 @@ body.preview-open {
   }
   .dash-panel {
     padding: 14px;
-    border-radius: 16px;
   }
   .donut-wrap {
     gap: 12px;
   }
   .dash-bottom {
     padding: 13px 14px 6px;
-    border-radius: 16px;
   }
   .table-main {
     padding: 15px 14px 20px;

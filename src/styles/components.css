@@ -3268,9 +3268,10 @@
    8. 卡片 / KPI 指标卡
    -------------------------------------------------------------------------- */
 .card {
+  --card-radius: var(--r-lg);
   position: relative;
   border: 1px solid var(--line);
-  border-radius: var(--r-lg);
+  border-radius: var(--card-radius);
   background: var(--surface);
   box-shadow: var(--shadow-sm);
 }

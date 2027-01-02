@@ -6,6 +6,8 @@ import LumaBadge from "@/components/ui/LumaBadge.vue";
 import LumaAvatar from "@/components/ui/LumaAvatar.vue";
 import LumaTabs from "@/components/ui/LumaTabs.vue";
 import LumaIconButton from "@/components/ui/LumaIconButton.vue";
+import LumaTableActions from "@/components/ui/LumaTableActions.vue";
+import LumaTableActionButton from "@/components/ui/LumaTableActionButton.vue";
 import LumaModal from "@/components/overlay/LumaModal.vue";
 import LumaForm from "@/components/form/LumaForm.vue";
 import LumaFormItem from "@/components/form/LumaFormItem.vue";
@@ -18,6 +20,7 @@ import LumaProgress from "@/components/feedback/LumaProgress.vue";
 import type { FormRule } from "@/components/form/formContext";
 import { showToast } from "@/composables/toast";
 import LumaCard from "@/components/ui/LumaCard.vue";
+import LumaTableCard from "@/components/ui/LumaTableCard.vue";
 
 const tab = ref("profile");
 const tabs = [
@@ -203,23 +206,37 @@ const permissionRows: DataRow[] = [
           <div class="tpl-team-head">
             <div><b>团队成员 · 6 / 10</b><span>团队版支持最多 10 位成员协作，当前已加入 6 位成员。</span></div>
           </div>
-          <LumaCard variant="default" padding="none" class="tpl-member-card">
-            <LumaDataTable :columns="memberColumns" :rows="memberRows" title="成员列表" subtitle="管理成员角色、团队归属与访问状态" :searchable="true" :selectable="false">
-              <template #cell-name="{ row }"><span class="owner-cell"><LumaAvatar :name="String(row.initial)" :tone="String(row.tone)" size="sm" /><span class="tpl-member-cell"><b>{{ row.name }}</b><small>{{ row.email }}</small></span></span></template>
-              <template #cell-role="{ row }"><LumaBadge :tone="String(row.roleTone)" dot>{{ row.role }}</LumaBadge></template>
-              <template #cell-status="{ row }"><LumaBadge :tone="String(row.statusTone)" dot>{{ row.status }}</LumaBadge></template>
-              <template #cell-action="{ row }">
-                <span class="tpl-row-actions"><LumaIconButton icon="edit" label="编辑成员" /><LumaIconButton v-if="row.id !== 'm1'" icon="trash" label="移除成员" @click="removeMember" /></span>
-              </template>
-            </LumaDataTable>
-          </LumaCard>
-          <LumaCard variant="default" padding="none" class="tpl-permission-card">
-            <LumaDataTable :columns="permissionColumns" :rows="permissionRows" title="角色权限矩阵" subtitle="管理员 / 编辑者 / 只读成员权限对比" :searchable="false" :selectable="false">
+          <LumaTableCard
+            class="tpl-member-card"
+            :columns="memberColumns"
+            icon="users"
+            search-placeholder="搜索成员…"
+            title="成员列表"
+          >
+            <template #default="{ search }">
+              <LumaDataTable :columns="memberColumns" :rows="memberRows" :show-header="false" :searchable="false" :search-value="search" :selectable="false">
+                <template #cell-name="{ row }"><span class="owner-cell"><LumaAvatar :name="String(row.initial)" :tone="String(row.tone)" size="sm" /><span class="tpl-member-cell"><b>{{ row.name }}</b><small>{{ row.email }}</small></span></span></template>
+                <template #cell-role="{ row }"><LumaBadge :tone="String(row.roleTone)" dot>{{ row.role }}</LumaBadge></template>
+                <template #cell-status="{ row }"><LumaBadge :tone="String(row.statusTone)" dot>{{ row.status }}</LumaBadge></template>
+                <template #cell-action="{ row }">
+                  <LumaTableActions><LumaTableActionButton icon="edit" label="编辑成员" /><LumaTableActionButton v-if="row.id !== 'm1'" icon="trash" label="移除成员" tone="danger" @click="removeMember" /></LumaTableActions>
+                </template>
+              </LumaDataTable>
+            </template>
+          </LumaTableCard>
+          <LumaTableCard
+            class="tpl-permission-card"
+            :columns="permissionColumns"
+            icon="shield"
+            :show-toolbar="false"
+            title="角色权限矩阵"
+          >
+            <LumaDataTable :columns="permissionColumns" :rows="permissionRows" :show-header="false" :searchable="false" :selectable="false">
               <template #cell-admin="{ row }"><LumaIcon :name="row.admin ? 'check-circle' : 'x'" :class="row.admin ? 'perm-yes' : 'perm-no'" /></template>
               <template #cell-editor="{ row }"><LumaIcon :name="row.editor ? 'check-circle' : 'x'" :class="row.editor ? 'perm-yes' : 'perm-no'" /></template>
               <template #cell-viewer="{ row }"><LumaIcon :name="row.viewer ? 'check-circle' : 'x'" :class="row.viewer ? 'perm-yes' : 'perm-no'" /></template>
             </LumaDataTable>
-          </LumaCard>
+          </LumaTableCard>
         </template>
 
         <!-- 账号安全 -->
@@ -351,12 +368,18 @@ const permissionRows: DataRow[] = [
               </div>
               <div class="tpl-head__actions" style="margin-top:14px"><LumaButton variant="outline" icon="card">管理套餐</LumaButton><LumaButton variant="ghost">查看用量明细</LumaButton></div>
             </LumaCard>
-            <LumaCard variant="default" padding="none" class="tpl-invoices-card">
-              <LumaDataTable :columns="invoiceColumns" :rows="invoices" title="发票与账单" subtitle="历史账单与发票记录" :searchable="false" :selectable="false">
+            <LumaTableCard
+              class="tpl-invoices-card"
+              :columns="invoiceColumns"
+              icon="card"
+              :show-toolbar="false"
+              title="发票与账单"
+            >
+              <LumaDataTable :columns="invoiceColumns" :rows="invoices" :show-header="false" :searchable="false" :selectable="false">
                 <template #cell-amount="{ row }"><span class="cell-num">{{ row.amount }}</span></template>
                 <template #cell-status="{ row }"><LumaBadge :tone="String(row.tone)" dot>{{ row.status }}</LumaBadge></template>
               </LumaDataTable>
-            </LumaCard>
+            </LumaTableCard>
           </div>
         </template>
       </div>

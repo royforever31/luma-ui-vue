@@ -1,0 +1,22 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "noEmit": false,
+    "declaration": true,
+    "emitDeclarationOnly": true,
+    "outDir": "dist",
+    "rootDir": "src",
+    "skipLibCheck": true
+  },
+  "include": [
+    "src/index.ts",
+    "src/env.d.ts",
+    "src/components/**/*.ts",
+    "src/components/**/*.vue",
+    "src/composables/**/*.ts",
+    "src/directives/**/*.ts",
+    "src/icons/**/*.ts",
+    "src/utils/**/*.ts"
+  ],
+  "exclude": ["node_modules", "dist", "tests", "src/views", "src/router", "src/App.vue", "src/main.ts"]
+}

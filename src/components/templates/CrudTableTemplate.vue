@@ -1,22 +1,19 @@
 <script setup lang="ts">
 import { computed, reactive, ref } from "vue";
 import LumaIcon from "@/components/ui/LumaIcon.vue";
-import LumaTableFilterBar from "@/components/ui/LumaTableFilterBar.vue";
+import LumaTableCard from "@/components/ui/LumaTableCard.vue";
 import LumaButton from "@/components/ui/LumaButton.vue";
 import LumaBadge from "@/components/ui/LumaBadge.vue";
 import LumaAvatar from "@/components/ui/LumaAvatar.vue";
-import LumaIconButton from "@/components/ui/LumaIconButton.vue";
+import LumaTableActions from "@/components/ui/LumaTableActions.vue";
+import LumaTableActionButton from "@/components/ui/LumaTableActionButton.vue";
 import LumaPopconfirm from "@/components/overlay/LumaPopconfirm.vue";
-import LumaSearchInput from "@/components/form/LumaSearchInput.vue";
 import LumaSelect from "@/components/form/LumaSelect.vue";
 import LumaDateRange from "@/components/form/LumaDateRange.vue";
 import LumaDataTable, { type DataColumn, type DataRow } from "@/components/data/LumaDataTable.vue";
 import { showToast } from "@/composables/toast";
-import { clickOutside } from "@/directives/clickOutside";
-import LumaCard from "@/components/ui/LumaCard.vue";
 import LumaTag from "@/components/ui/LumaTag.vue";
 
-const search = ref("");
 const status = ref("all");
 const region = ref("all");
 const dateRange = ref({ start: "2025-05-01", end: "2025-05-31" });
@@ -24,8 +21,6 @@ const applied = reactive({ status: "all", region: "all" });
 const pageSize = ref(5);
 const selected = ref<Array<string | number>>([]);
 const loading = ref(false);
-const colMenuOpen = ref(false);
-const hiddenColumns = ref<string[]>([]);
 
 const statusOptions = [
   { value: "all", label: "全部状态", icon: "layers" },
@@ -71,7 +66,6 @@ function applyFilters() {
 function resetFilters() {
   status.value = "all";
   region.value = "all";
-  search.value = "";
   dateRange.value = { start: "2025-05-01", end: "2025-05-31" };
   applied.status = "all";
   applied.region = "all";
@@ -84,14 +78,6 @@ function refresh() {
 function batchDelete() {
   showToast({ title: "批量操作已执行", message: `已处理 ${selected.value.length} 条记录（演示环境）。`, tone: "red" });
   selected.value = [];
-}
-function toggleColumn(key: string) {
-  if (hiddenColumns.value.includes(key)) {
-    hiddenColumns.value = hiddenColumns.value.filter((item) => item !== key);
-  } else {
-    if (columns.length - hiddenColumns.value.length <= 1) return;
-    hiddenColumns.value = [...hiddenColumns.value, key];
-  }
 }
 </script>
 
@@ -109,11 +95,17 @@ function toggleColumn(key: string) {
       </div>
     </header>
 
-    <LumaCard variant="default" padding="none" class="tpl-crud-card">
-      <LumaTableFilterBar :columns="columns" :hidden-keys="hiddenColumns" :loading="loading" @query="applyFilters" @reset="resetFilters" @refresh="refresh" @toggle-column="toggleColumn">
-        <div class="field luma-filter-bar__field luma-filter-bar__field--search">
-          <LumaSearchInput v-model="search" placeholder="搜索计划…" />
-        </div>
+    <LumaTableCard
+      :columns="columns"
+      icon="table"
+      :loading="loading"
+      @query="applyFilters"
+      @reset="resetFilters"
+      @refresh="refresh"
+      search-placeholder="搜索计划…"
+      title="投放计划列表"
+    >
+      <template #filters>
         <div class="field luma-filter-bar__field luma-filter-bar__field--select">
           <LumaSelect v-model="status" :options="statusOptions" aria-label="投放状态" />
         </div>
@@ -123,13 +115,14 @@ function toggleColumn(key: string) {
         <div class="field luma-filter-bar__field luma-filter-bar__field--date">
           <LumaDateRange v-model="dateRange" aria-label="投放周期" />
         </div>
-      </LumaTableFilterBar>
-      <LumaDataTable
+      </template>
+      <template #default="{ hiddenKeys, search }">
+        <LumaDataTable
         v-model:page-size="pageSize"
         :columns="columns"
         :rows="filteredRows"
         :show-header="false"
-        :hidden-column-keys="hiddenColumns"
+        :hidden-column-keys="hiddenKeys"
         :searchable="false"
         :search-value="search"
         :search-keys="['name', 'code', 'channel', 'statusLabel', 'owner', 'hidden']"
@@ -155,7 +148,9 @@ function toggleColumn(key: string) {
         <template #cell-roi="{ row }"><span class="cell-num" style="color:var(--brand-deep);font-weight:650">{{ row.roi }}</span></template>
         <template #cell-owner="{ row }"><span class="owner-cell"><LumaAvatar :name="String(row.ownerName)" :tone="String(row.ownerTone)" size="sm" />{{ row.owner }}</span></template>
         <template #cell-action>
-          <LumaIconButton icon="more-horizontal" label="更多操作" />
+          <LumaTableActions>
+            <LumaTableActionButton icon="more-horizontal" label="更多操作" />
+          </LumaTableActions>
         </template>
         <template #expand="{ row }">
           <div class="tpl-expand-row">
@@ -174,7 +169,8 @@ function toggleColumn(key: string) {
           </LumaPopconfirm>
           <LumaButton variant="outline" icon="download" data-toast-title="已导出选中项" data-toast-message="已将选中的计划导出为表格。" data-toast-tone="green">导出选中</LumaButton>
         </template>
-      </LumaDataTable>
-    </LumaCard>
+        </LumaDataTable>
+      </template>
+    </LumaTableCard>
   </div>
 </template>

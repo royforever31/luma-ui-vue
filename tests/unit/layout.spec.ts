@@ -54,7 +54,7 @@ describe("user menu notification center", () => {
 
   it("routes the notification entry to the notification center page", async () => {
     const push = vi.spyOn(router, "push").mockResolvedValue(undefined as never);
-    const wrapper = mount(UserMenu, { attachTo: document.body });
+    const wrapper = mount(UserMenu, { attachTo: document.body, global: { plugins: [router] } });
     await wrapper.find(".user-trigger").trigger("click");
     await nextTick();
     expect(wrapper.find(".user-menu__notice-count").text()).toBe("0");

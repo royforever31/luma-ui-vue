@@ -2,7 +2,8 @@
 import { ref } from "vue";
 import LumaIcon from "@/components/ui/LumaIcon.vue";
 import LumaButton from "@/components/ui/LumaButton.vue";
-import LumaIconButton from "@/components/ui/LumaIconButton.vue";
+import LumaTableActions from "@/components/ui/LumaTableActions.vue";
+import LumaTableActionButton from "@/components/ui/LumaTableActionButton.vue";
 import LumaBadge from "@/components/ui/LumaBadge.vue";
 import LumaSegmented from "@/components/ui/LumaSegmented.vue";
 import LumaDateRange from "@/components/form/LumaDateRange.vue";
@@ -12,6 +13,7 @@ import LumaProgress from "@/components/feedback/LumaProgress.vue";
 import LumaDataTable, { type DataColumn, type DataRow } from "@/components/data/LumaDataTable.vue";
 import { showToast } from "@/composables/toast";
 import LumaCard from "@/components/ui/LumaCard.vue";
+import LumaTableCard from "@/components/ui/LumaTableCard.vue";
 import LumaTag from "@/components/ui/LumaTag.vue";
 
 const dateRange = ref({ start: "2025-05-18", end: "2025-05-24" });
@@ -147,8 +149,13 @@ function exportReport() { showToast({ title: "报表导出中", message: "正在
       </LumaCard>
     </div>
 
-    <LumaCard variant="default" padding="none" class="tpl-campaign-table">
-      <LumaDataTable :columns="campaignColumns" :rows="campaigns" title="素材表现排行" subtitle="按 ROI 排序 · 展示消耗进度" :searchable="false" sortable expandable>
+    <LumaTableCard
+      :columns="campaignColumns"
+      icon="chart"
+      :show-toolbar="false"
+      title="素材表现排行"
+    >
+      <LumaDataTable :columns="campaignColumns" :rows="campaigns" :show-header="false" :searchable="false" sortable expandable>
         <template #cell-name="{ row }">
           <div class="cell-main"><span class="thumb" :data-tone="String(row.tone)"><LumaIcon name="image" /></span><div><span class="cell-title">{{ row.name }}</span><span class="cell-sub">进行中 · 目标 ROI 4.0</span></div></div>
         </template>
@@ -156,7 +163,7 @@ function exportReport() { showToast({ title: "报表导出中", message: "正在
         <template #cell-cost="{ row }"><span class="cell-num">{{ row.cost }}</span></template>
         <template #cell-roi="{ row }"><span class="cell-num" style="color:var(--brand-deep);font-weight:650">{{ row.roi }}</span></template>
         <template #cell-progress="{ row }"><LumaProgress :value="Number(row.progress)" :tone="String(row.tone)" small /></template>
-        <template #cell-action><LumaIconButton icon="more-horizontal" label="更多操作" /></template>
+        <template #cell-action><LumaTableActions><LumaTableActionButton icon="more-horizontal" label="更多操作" /></LumaTableActions></template>
         <template #expand="{ row }">
           <div class="tpl-expand-row">
             <div class="tpl-expand-item"><span>投放渠道</span><b>{{ row.channel }}</b></div>
@@ -167,6 +174,6 @@ function exportReport() { showToast({ title: "报表导出中", message: "正在
           </div>
         </template>
       </LumaDataTable>
-    </LumaCard>
+    </LumaTableCard>
   </div>
 </template>

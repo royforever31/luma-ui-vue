@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, ref, watch } from "vue";
 import LumaIcon from "../ui/LumaIcon.vue";
+import LumaColumnPicker from "../ui/LumaColumnPicker.vue";
 import LumaPagination from "./LumaPagination.vue";
 import { clickOutside } from "@/directives/clickOutside";
 
@@ -41,6 +42,7 @@ const props = withDefaults(defineProps<{
   showHeader?: boolean;
   hiddenColumnKeys?: string[];
   compact?: boolean;
+  icon?: string;
 }>(), {
   title: "素材表现明细",
   subtitle: "",
@@ -61,7 +63,8 @@ const props = withDefaults(defineProps<{
   showPageSize: false,
   showHeader: true,
   hiddenColumnKeys: () => [],
-  compact: false
+  compact: false,
+  icon: "table"
 });
 
 const emit = defineEmits<{
@@ -69,6 +72,7 @@ const emit = defineEmits<{
   "row-click": [row: DataRow];
   "update:pageSize": [size: number];
   "sort-change": [payload: { key: string; order: "asc" | "desc" | null }];
+  "update:hiddenColumnKeys": [keys: string[]];
 }>();
 
 const query = ref(props.searchValue);
@@ -81,15 +85,20 @@ const sortKey = ref("");
 const sortOrder = ref<"asc" | "desc" | null>(null);
 const expanded = ref<Array<string | number>>([]);
 const visibleKeys = ref<string[]>(props.columns.map((column) => column.key));
-const colMenuOpen = ref(false);
-const colMenu = ref<HTMLElement | null>(null);
 watch(() => props.columns, (cols) => {
   const keys = cols.map((column) => column.key);
   visibleKeys.value = keys.filter((key) => visibleKeys.value.includes(key));
   if (!visibleKeys.value.length) visibleKeys.value = keys;
 }, { deep: true });
 
-const visibleColumns = computed(() => props.columns.filter((column) => visibleKeys.value.includes(column.key) && !props.hiddenColumnKeys.includes(column.key)));
+const effectiveHiddenKeys = computed(() =>
+  props.columns
+    .filter((column) => !visibleKeys.value.includes(column.key) || props.hiddenColumnKeys.includes(column.key))
+    .map((column) => column.key)
+);
+const visibleColumns = computed(() =>
+  props.columns.filter((column) => !effectiveHiddenKeys.value.includes(column.key))
+);
 const filtered = computed(() => {
   const q = query.value.trim().toLowerCase();
   if (!q) return props.rows;
@@ -160,10 +169,17 @@ function toggleExpand(row: DataRow) {
   expanded.value = expanded.value.includes(row.id) ? expanded.value.filter((id) => id !== row.id) : [...expanded.value, row.id];
 }
 function toggleColumn(key: string) {
-  if (visibleKeys.value.includes(key)) {
-    if (visibleKeys.value.length <= 1) return;
-    visibleKeys.value = visibleKeys.value.filter((item) => item !== key);
-  } else visibleKeys.value = [...visibleKeys.value, key];
+  const currentlyHidden = effectiveHiddenKeys.value.includes(key);
+  if (currentlyHidden) {
+    const nextHidden = effectiveHiddenKeys.value.filter((item) => item !== key);
+    visibleKeys.value = props.columns.filter((column) => !nextHidden.includes(column.key)).map((column) => column.key);
+    emit("update:hiddenColumnKeys", nextHidden);
+    return;
+  }
+  if (visibleColumns.value.length <= 1) return;
+  const nextHidden = [...effectiveHiddenKeys.value, key];
+  visibleKeys.value = props.columns.filter((column) => !nextHidden.includes(column.key)).map((column) => column.key);
+  emit("update:hiddenColumnKeys", nextHidden);
 }
 function formatCell(value: unknown) { return value === null || value === undefined ? "" : String(value); }
 </script>
@@ -172,24 +188,24 @@ function formatCell(value: unknown) { return value === null || value === undefin
   <div class="data-table luma-data-table" :class="{ 'luma-data-table--with-head': showHeader }">
     <div v-if="showHeader" class="table-demo-head luma-data-table__head">
       <div class="table-demo-head__title">
-        <b>{{ title }}</b>
-        <span>{{ subtitle || `共 ${filtered.length} 条示例数据 · 点击表头可全选` }}</span>
+        <div class="card__title">
+          <LumaIcon v-if="icon" :name="icon" />
+          <b>{{ title }}</b>
+        </div>
+        <p v-if="subtitle" class="card__desc">{{ subtitle }}</p>
       </div>
       <div class="luma-data-table__tools">
+        <slot name="head-actions" />
         <div v-if="searchable" class="table-demo-search search-box">
           <LumaIcon class="input__icon" name="search" />
           <input v-model="query" class="input" type="search" :placeholder="searchPlaceholder" aria-label="搜索表格">
         </div>
-        <div v-if="columnSettings" ref="colMenu" v-click-outside="() => (colMenuOpen = false)" class="dropdown dropdown--end luma-table-cols" :class="{ 'is-open': colMenuOpen }">
-          <button class="icon-btn icon-btn--surface" type="button" aria-label="列设置" data-tip="列设置" :aria-expanded="colMenuOpen ? 'true' : 'false'" @click="colMenuOpen = !colMenuOpen"><LumaIcon name="sliders" /></button>
-          <div v-show="colMenuOpen" class="menu menu--sm luma-table-cols__menu" role="menu">
-            <div class="menu__label">显示列</div>
-            <label v-for="column in columns" :key="column.key" class="luma-table-cols__item">
-              <input type="checkbox" :checked="visibleKeys.includes(column.key)" @change="toggleColumn(column.key)">
-              <span>{{ column.label }}</span>
-            </label>
-          </div>
-        </div>
+        <LumaColumnPicker
+          v-if="columnSettings"
+          :columns="columns"
+          :hidden-keys="effectiveHiddenKeys"
+          @toggle-column="toggleColumn"
+        />
       </div>
     </div>
     <div v-if="batchActions && selected.length" class="luma-table__batch">
@@ -263,7 +279,8 @@ function formatCell(value: unknown) { return value === null || value === undefin
       </table>
     </div>
     <div v-if="!compact" class="table-foot">
-      <span>已选 <b style="color:var(--ink-900)">{{ selected.length }}</b> 项</span>
+      <span v-if="selectable">已选 <b style="color:var(--ink-900)">{{ selected.length }}</b> 项</span>
+      <span v-else>共 <b style="color:var(--ink-900)">{{ filtered.length }}</b> 条</span>
       <LumaPagination
         v-if="totalPages > 1 || showPageSize"
         v-model="page"

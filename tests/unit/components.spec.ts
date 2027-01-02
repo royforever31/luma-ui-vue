@@ -16,6 +16,13 @@ import LumaDataTable from "@/components/data/LumaDataTable.vue";
 import LumaPagination from "@/components/data/LumaPagination.vue";
 import LumaKpiExt from "@/components/data/LumaKpiExt.vue";
 import { showToast } from "@/composables/toast";
+import { iconNames } from "@/icons/icons";
+
+describe("LumaIcon", () => {
+  it("defines the key icon used by activation-code actions", () => {
+    expect(iconNames).toContain("key");
+  });
+});
 
 describe("LumaButton", () => {
   it("renders variants and blocks click while loading", async () => {

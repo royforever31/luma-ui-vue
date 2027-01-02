@@ -80,6 +80,46 @@ describe("advanced form controls", () => {
     expect(wrapper.emitted("update:modelValue")?.[0]).toEqual([["a", "b"]]);
     wrapper.unmount();
   });
+
+  it("MultiSelect collapses selected summary and supports bulk actions", async () => {
+    const options = [
+      { value: "a", label: "抖音" },
+      { value: "b", label: "小红书" },
+      { value: "c", label: "视频号", description: "微信视频号" },
+      { value: "d", label: "B站", description: "哔哩哔哩", disabled: true }
+    ];
+    const wrapper = mount(LumaMultiSelect, {
+      attachTo: document.body,
+      props: { modelValue: ["a", "b", "c"], options, selectedUnit: "条成片" }
+    });
+    expect(wrapper.find(".select-label").text()).toBe("已选 3 条成片 · 抖音、小红书 等");
+    expect(wrapper.find(".select-trigger").attributes("title")).toBe("抖音、小红书、视频号");
+    await wrapper.find(".select-trigger").trigger("click");
+    expect(wrapper.find(".luma-multi-select__count").text()).toBe("已选 3 条成片");
+    expect(wrapper.findAll(".luma-multi-select__option small").map((node) => node.text())).toContain("微信视频号");
+    await wrapper.setProps({ modelValue: ["a"] });
+    await wrapper.find('.luma-multi-select__search input').setValue("小红");
+    await wrapper.findAll(".luma-multi-select__foot-btn")[0].trigger("click");
+    expect(wrapper.emitted("update:modelValue")?.[0]).toEqual([["a", "b"]]);
+    await wrapper.find('.luma-multi-select__search input').setValue("");
+    await wrapper.findAll(".luma-multi-select__foot-btn")[0].trigger("click");
+    expect(wrapper.emitted("update:modelValue")?.[1]).toEqual([["a", "b", "c"]]);
+    await wrapper.findAll(".luma-multi-select__foot-btn")[1].trigger("click");
+    expect(wrapper.emitted("update:modelValue")?.[2]).toEqual([[]]);
+    wrapper.unmount();
+  });
+
+  it("MultiSelect can hide bulk action footer", () => {
+    const wrapper = mount(LumaMultiSelect, {
+      props: {
+        modelValue: [],
+        options: [{ value: "a", label: "抖音" }],
+        bulkActions: false
+      }
+    });
+    expect(wrapper.find(".luma-multi-select__foot").exists()).toBe(false);
+    wrapper.unmount();
+  });
 });
 
 describe("advanced data & overlay components", () => {

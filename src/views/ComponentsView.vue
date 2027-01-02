@@ -12,6 +12,9 @@ import LumaOtpInput from "@/components/form/LumaOtpInput.vue";
 import LumaKanbanBoard from "@/components/ui/LumaKanbanBoard.vue";
 import LumaMediaCard from "@/components/ui/LumaMediaCard.vue";
 import LumaTableFilterBar from "@/components/ui/LumaTableFilterBar.vue";
+import LumaTableCard from "@/components/ui/LumaTableCard.vue";
+import LumaTableActions from "@/components/ui/LumaTableActions.vue";
+import LumaTableActionButton from "@/components/ui/LumaTableActionButton.vue";
 
 
 import LumaTooltip from "@/components/ui/LumaTooltip.vue";
@@ -234,7 +237,6 @@ const tableRows: DataRow[] = [
   { id: "s4", name: "周末露营清单 · 合集", code: "S-0229", platform: "小红书", status: "已排期", statusTone: "blue", date: "2025-05-19", cost: "¥2,910.00", roi: "3.42", owner: "周予", ownerTone: "blue", ownerName: "周", thumbTone: "pink", thumbIcon: "image", hidden: "已排期 小红书 露营 周予 已排期" },
   { id: "s5", name: "新品尝鲜 · 图文", code: "S-0224", platform: "抖音", status: "草稿", statusTone: "neutral", date: "2025-05-17", cost: "¥0.00", roi: "—", owner: "苏禾", ownerTone: "pink", ownerName: "苏", thumbTone: "neutral", thumbIcon: "image", hidden: "草稿 抖音 新品 苏禾 草稿" }
 ];
-const tableSearch = ref("");
 const tableStatus = ref("all");
 const tablePlatform = ref("all");
 const tableDateRange = ref({ start: "2025-05-01", end: "2025-05-31" });
@@ -259,9 +261,6 @@ const tableRowsFiltered = computed(() => tableRows.filter((row) => {
   if (appliedTable.dateRange.end && String(row.date) > appliedTable.dateRange.end) return false;
   return true;
 }));
-const tableHidden = ref<string[]>([]);
-const tableColMenuOpen = ref(false);
-const tableColMenu = ref<HTMLElement | null>(null);
 const tableLoading = ref(false);
 const tableSelected = ref<Array<string | number>>([]);
 const tablePageSize = ref(5);
@@ -272,7 +271,6 @@ function applyTableFilters() {
   showToast({ title: "筛选已应用", message: `当前匹配 ${tableRowsFiltered.value.length} 条素材。`, tone: "blue" });
 }
 function resetTableFilters() {
-  tableSearch.value = "";
   tableStatus.value = "all";
   tablePlatform.value = "all";
   tableDateRange.value = { start: "2025-05-01", end: "2025-05-31" };
@@ -284,13 +282,6 @@ function resetTableFilters() {
 function refreshTableData() {
   tableLoading.value = true;
   window.setTimeout(() => { tableLoading.value = false; showToast({ title: "数据已刷新", message: "最新素材数据已同步。", tone: "green" }); }, 650);
-}
-function toggleTableColumn(key: string) {
-  if (tableHidden.value.includes(key)) tableHidden.value = tableHidden.value.filter((item) => item !== key);
-  else {
-    if (tableColumns.length - tableHidden.value.length <= 1) return;
-    tableHidden.value = [...tableHidden.value, key];
-  }
 }
 function toast(title = "操作完成", message = "这是演示环境的轻提示反馈。", tone = "brand") {
   showToast({ title, message, tone: tone as "brand" });
@@ -1329,11 +1320,18 @@ const compactStepItems = [
                     <span class="demo__meta">filter / select / sort / pagination</span>
                   </header>
                   <div class="demo__stage demo__stage--flush dt-demo-stage">
-                    <section class="card tpl-crud-card dt-demo-card">
-                      <LumaTableFilterBar :columns="tableColumns" :hidden-keys="tableHidden" :loading="tableLoading" @query="applyTableFilters" @reset="resetTableFilters" @refresh="refreshTableData" @toggle-column="toggleTableColumn">
-                        <div class="field luma-filter-bar__field luma-filter-bar__field--search">
-                          <LumaSearchInput v-model="tableSearch" placeholder="搜索素材…" aria-label="搜索素材" />
-                        </div>
+                    <LumaTableCard
+                      class="dt-demo-card"
+                      :columns="tableColumns"
+                      icon="table"
+                      :loading="tableLoading"
+                      @query="applyTableFilters"
+                      @reset="resetTableFilters"
+                      @refresh="refreshTableData"
+                      search-placeholder="搜索素材…"
+                      title="素材列表"
+                    >
+                      <template #filters>
                         <div class="field luma-filter-bar__field luma-filter-bar__field--select">
                           <LumaSelect v-model="tableStatus" :options="tableStatusOptions" aria-label="投放状态" />
                         </div>
@@ -1343,8 +1341,9 @@ const compactStepItems = [
                         <div class="field luma-filter-bar__field luma-filter-bar__field--date">
                           <LumaDateRange v-model="tableDateRange" aria-label="投放周期" />
                         </div>
-                      </LumaTableFilterBar>
-                      <LumaDataTable v-model:page-size="tablePageSize" :columns="tableColumns" :rows="tableRowsFiltered" :show-header="false" :hidden-column-keys="tableHidden" :searchable="false" :search-value="tableSearch" :search-keys="['name', 'code', 'platform', 'owner', 'status', 'hidden']" :page-sizes="[5, 10, 20]" :loading="tableLoading" sortable expandable show-page-size @selection-change="tableSelected = $event">
+                      </template>
+                      <template #default="{ hiddenKeys, search }">
+                        <LumaDataTable v-model:page-size="tablePageSize" :columns="tableColumns" :rows="tableRowsFiltered" :show-header="false" :hidden-column-keys="hiddenKeys" :searchable="false" :search-value="search" :search-keys="['name', 'code', 'platform', 'owner', 'status', 'hidden']" :page-sizes="[5, 10, 20]" :loading="tableLoading" sortable expandable show-page-size @selection-change="tableSelected = $event">
                       <template #cell-name="{ row }">
                         <div class="cell-main">
                           <span class="thumb" :data-tone="row.thumbTone"><LumaIcon :name="String(row.thumbIcon)" /></span>
@@ -1359,7 +1358,9 @@ const compactStepItems = [
                         <span class="owner-cell"><LumaAvatar :name="String(row.ownerName)" :tone="String(row.ownerTone)" size="sm" />{{ row.owner }}</span>
                       </template>
                       <template #cell-action>
-                        <LumaIconButton icon="more-horizontal" label="更多操作" />
+                        <LumaTableActions>
+                          <LumaTableActionButton icon="more-horizontal" label="更多操作" />
+                        </LumaTableActions>
                       </template>
                       <template #expand="{ row }">
                         <div class="tpl-expand-row">
@@ -1371,8 +1372,9 @@ const compactStepItems = [
                           <div class="tpl-expand-item"><span>消耗 / ROI</span><b>{{ row.cost }} · {{ row.roi }}</b></div>
                         </div>
                       </template>
-                      </LumaDataTable>
-                    </section>
+                        </LumaDataTable>
+                      </template>
+                    </LumaTableCard>
                   </div>
                 </article>
 
